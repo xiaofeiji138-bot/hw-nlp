@@ -33,6 +33,7 @@ class Reply:
     citations: list[dict] = field(default_factory=list)
     prompt_tokens: int = 0
     raw: str = ""
+    peak_memory_gb: float | None = None
 
 
 def message(role, content):
@@ -130,7 +131,8 @@ class Assistant:
             text = "\n\n".join(row["text"] for row in selected)
         status = "answered" if text and (mode == "baseline" or selected) else "refused"
         return Reply(status, text if status == "answered" else REFUSAL,
-                     selected if status == "answered" else [], result.prompt_tokens, result.text)
+                     selected if status == "answered" else [], result.prompt_tokens, result.text,
+                     result.peak_memory_gb)
 
     def exam(self, row, mode, top_k=5):
         question = row["question"]

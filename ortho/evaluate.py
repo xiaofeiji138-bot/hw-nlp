@@ -1,11 +1,12 @@
 import argparse
 import json
+import os
 import platform
 import time
 
 from .data import save_json
 from .rag import Assistant, message
-from .settings import CONTEXT_TOKENS, DATA, EXPERIMENTS, MODEL, MODEL_REVISION, SOURCES
+from .settings import CONTEXT_TOKENS, DATA, EMBEDDING_MODEL, EMBEDDING_REVISION, EXPERIMENTS, MODEL, MODEL_REVISION, SOURCES
 from .text import key
 
 MODES = ("baseline", "optimized")
@@ -78,10 +79,13 @@ def long_context(assistant):
     planned = len(assistant.model.tokenize([message("user", notes)]))
     if planned:
         notes = unit * max(1, int(790 * 34500 / planned))
+    started = time.perf_counter()
     answer = assistant.answer(question, history=history, notes=notes)
     return {
         "prompt_tokens": answer.prompt_tokens, "context_budget": CONTEXT_TOKENS,
         "status": answer.status, "citations": [cite["id"] for cite in answer.citations],
+        "peak_memory_gb": answer.peak_memory_gb,
+        "seconds": round(time.perf_counter() - started, 2),
         "passed": 32768 < answer.prompt_tokens < CONTEXT_TOKENS
         and answer.status == "answered" and "OST-1" in {cite["id"] for cite in answer.citations},
     }
@@ -94,7 +98,12 @@ def main():
     args = parser.parse_args()
     assistant = Assistant()
     rows = json.loads((SOURCES / "eval-edu.json").read_text(encoding="utf-8"))
-    result = {"model": MODEL, "model_revision": MODEL_REVISION, "platform": platform.platform(),
+    override = bool(os.getenv("ORTHO_MODEL"))
+    result = {"model": "ORTHO_MODEL override" if override else MODEL,
+              "model_revision": None if override else MODEL_REVISION,
+              "adapter_enabled": bool(os.getenv("ORTHO_ADAPTER")),
+              "embedding_model": EMBEDDING_MODEL, "embedding_revision": EMBEDDING_REVISION,
+              "platform": platform.platform(),
               "dataset": json.loads((DATA / "stats.json").read_text(encoding="utf-8")), "modes": {}}
     started = time.perf_counter()
     if args.section in ("all", "long"):

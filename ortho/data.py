@@ -6,7 +6,7 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
-from .settings import DATA, SOURCES
+from .settings import DATA, INDEX, SOURCES
 from .text import chunks, clean, key, redact
 
 CMB_URL = "https://github.com/FreedomIntelligence/CMB"
@@ -114,7 +114,7 @@ def main():
     args = parser.parse_args()
     records, exam, stats = prepare(args.source or fetch_cmb())
     DATA.mkdir(exist_ok=True)
-    build(records, DATA / "ortho.sqlite")
+    build(records, INDEX)
     save_json(DATA / "stats.json", stats)
     save_json(DATA / "cmb-test.json", exam)
     print(json.dumps(stats, ensure_ascii=False, indent=2))

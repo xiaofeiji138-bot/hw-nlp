@@ -55,7 +55,8 @@ def main():
         "--train", "--fine-tune-type", "lora", "--mask-prompt", "--seed", "42",
         "--num-layers", "4", "--batch-size", "1", "--iters", str(args.iters),
         "--val-batches", "2", "--steps-per-report", "1", "--steps-per-eval", str(args.iters),
-        "--adapter-path", str(DATA / "adapters"), "--max-seq-length", "1024",
+        "--adapter-path", str(DATA / "adapters-qwen35-9b"), "--max-seq-length", "1024",
+        "--grad-checkpoint",
     ], check=True)
 
 
