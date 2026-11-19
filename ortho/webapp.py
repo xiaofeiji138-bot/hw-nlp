@@ -3,6 +3,7 @@ import logging
 from asyncio import sleep
 from contextlib import asynccontextmanager
 from os import getenv
+from pathlib import Path
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
@@ -11,10 +12,11 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 from starlette.concurrency import run_in_threadpool
 
+from .presentation import answer_blocks
 from .rag import Assistant, Reply
 from .settings import EMBEDDING_MODEL, MODEL
 
-WEB = __file__.replace("webapp.py", "web")
+WEB = Path(__file__).with_name("web")
 logger = logging.getLogger(__name__)
 
 
@@ -57,7 +59,10 @@ app.mount("/assets", StaticFiles(directory=WEB), name="assets")
 
 @app.get("/", include_in_schema=False)
 def home():
-    return FileResponse(f"{WEB}/index.html")
+    entry = WEB / "app" / "index.html"
+    if not entry.is_file():
+        raise HTTPException(status_code=503, detail="前端尚未构建，请运行 ./scripts/start.sh。")
+    return FileResponse(entry, headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/api/health")
@@ -101,13 +106,18 @@ async def chat_events(body: Query):
         yield event("error", message="问答服务未能返回结果，请重试。")
         return
 
+    blocks = answer_blocks(result)
+    yield event("outline", **reply_metadata(result), blocks=[
+        {"section": block["section"], "citation": block["citation"]} for block in blocks
+    ])
     if result.status == "answered":
-        for start in range(0, len(result.answer), 5):
-            if start:
-                await sleep(0.04)
-            yield event("delta", text=result.answer[start:start + 5])
+        for index, block in enumerate(blocks):
+            for start in range(0, len(block["text"]), 5):
+                if index or start:
+                    await sleep(0.04)
+                yield event("delta", block=index, text=block["text"][start:start + 5])
     else:
-        yield event("delta", text=result.answer)
+        yield event("delta", block=0, text=result.answer)
     yield event("done", **reply_metadata(result))
 
 

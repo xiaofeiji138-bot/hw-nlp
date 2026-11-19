@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>骨科问答 · 循证工作台</title>
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem("ortho-theme") || "light"
+        document.documentElement.dataset.motion = localStorage.getItem("ortho-motion") || "play"
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
