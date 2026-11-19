@@ -1,0 +1,8 @@
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.9.1
+sqlite-vec==0.1.9
+fastapi==0.165.0
+uvicorn==0.54.0
+matplotlib==3.11.2
+mlx-lm==0.32.2; platform_system == "Darwin" and platform_machine == "arm64"
