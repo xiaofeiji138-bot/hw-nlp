@@ -1,6 +1,5 @@
 const byId = (id) => document.getElementById(id);
 const conversation = byId("conversation");
-const initial = conversation.firstElementChild.cloneNode(true);
 const question = byId("question");
 const form = byId("form");
 const send = byId("send");
@@ -16,7 +15,6 @@ let notes = "";
 let fileVersion = 0;
 
 function entry(label, text, kind) {
-  conversation.querySelector(".welcome")?.remove();
   const article = document.createElement("article");
   article.className = "entry " + kind;
   const title = document.createElement("h2");
@@ -94,7 +92,7 @@ function clearNotes() {
   fileVersion += 1;
   notes = "";
   fileInput.value = "";
-  fileState.textContent = "选填 · 与当前问题一起处理";
+  fileState.textContent = "选填 · 随问题一起处理";
   remove.hidden = true;
 }
 
@@ -126,13 +124,13 @@ newChat.addEventListener("click", () => {
   history = [];
   question.value = "";
   clearNotes();
-  conversation.replaceChildren(initial.cloneNode(true));
+  conversation.replaceChildren();
   activity.textContent = hint;
   question.focus();
 });
 examples.forEach((button) => {
   button.addEventListener("click", () => {
-    question.value = button.textContent.trim();
+    question.value = button.querySelector(".example-question").textContent.trim();
     form.requestSubmit();
   });
 });
@@ -178,7 +176,6 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     pending.remove();
     article?.remove();
-    if (!conversation.childElementCount) conversation.append(initial.cloneNode(true));
     if (error instanceof TypeError) {
       activity.textContent = article ? "回答传输中断，请重试。" : "无法连接本机问答服务，请确认服务已启动。";
     } else {

@@ -66,3 +66,9 @@ ORTHO_ADAPTER=data/adapters-qwen35-9b python -m ortho.ask "腕管综合征影响
 - 科普知识摘要逐条附原始链接。[AAOS OrthoInfo](https://www.orthoinfo.org/) · [NIH NIAMS](https://www.niams.nih.gov/)
 - 问答生成使用 Qwen3.5-9B 的 MLX 4-bit 版本。[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3.5-9B) · [量化权重](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit)
 - 语义检索使用 Qwen3-Embedding-0.6B 的 MLX 8-bit 版本。[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) · [量化权重](https://huggingface.co/mlx-community/Qwen3-Embedding-0.6B-8bit)
+
+## 界面插图
+
+[膝关节影像风格插图](ortho/web/knee-radiograph.jpg)由内置 ImageGen 生成，用于首页装饰。
+
+> Create a wide 3:2 hero artwork for a Chinese orthopedics question-and-answer app. An editorial, anatomically plausible lateral radiograph of one healthy human knee, with the femur, tibia and patella in profile, rendered in luminous pale ice blue on a deep midnight navy background. The joint sits on the right half, with an uncluttered dark left edge for the site's text. Fine blue radiographic grain and a subtle technical grid give it the feel of a contemporary medical atlas. No text, labels, digits, logos or watermark.

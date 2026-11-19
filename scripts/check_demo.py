@@ -18,6 +18,9 @@ with sync_playwright() as playwright:
         expect(page).to_have_url("http://127.0.0.1:7860/")
     else:
         page.goto(url)
+    expect(page.locator("#hero-title")).to_be_visible()
+    expect(page.locator(".hero-art")).to_have_js_property("complete", True)
+    assert page.locator(".hero-art").evaluate("(image) => image.naturalWidth > 0")
     page.locator(".example").first.click()
     streaming = page.locator(".entry.streaming")
     expect(streaming.locator("p")).not_to_be_empty(timeout=30000)
@@ -34,6 +37,7 @@ with sync_playwright() as playwright:
     )
     page.screenshot(path=str(root / "docs" / "demo.png"), full_page=True)
     page.get_by_role("button", name="新建对话").click()
+    expect(page.locator("#hero-title")).to_be_visible()
     page.get_by_role("textbox", name="输入骨科问题").fill("请提供某家医院明天的肩袖手术号源。")
     page.get_by_role("button", name="发送").click()
     expect(page.locator(".entry.refused")).to_contain_text("现有资料不足", timeout=30000)
