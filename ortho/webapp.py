@@ -1,16 +1,21 @@
+import json
+import logging
+from asyncio import sleep
 from contextlib import asynccontextmanager
 from os import getenv
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
+from starlette.concurrency import run_in_threadpool
 
-from .rag import Assistant
+from .rag import Assistant, Reply
 from .settings import EMBEDDING_MODEL, MODEL
 
 WEB = __file__.replace("webapp.py", "web")
+logger = logging.getLogger(__name__)
 
 
 class Turn(BaseModel):
@@ -64,10 +69,51 @@ def health():
 @app.post("/api/chat")
 def chat(body: Query):
     try:
-        result = app.state.assistant.answer(
-            body.question, [turn.model_dump() for turn in body.history], body.notes,
-        )
+        result = answer(body)
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
-    return {"status": result.status, "answer": result.answer,
-            "citations": result.citations, "prompt_tokens": result.prompt_tokens}
+    return {"answer": result.answer, **reply_metadata(result)}
+
+
+def answer(body: Query) -> Reply:
+    return app.state.assistant.answer(
+        body.question, [turn.model_dump() for turn in body.history], body.notes,
+    )
+
+
+def reply_metadata(result: Reply):
+    return {"status": result.status, "citations": result.citations, "prompt_tokens": result.prompt_tokens}
+
+
+def event(kind: str, **payload) -> str:
+    return json.dumps({"type": kind, **payload}, ensure_ascii=False) + "\n"
+
+
+async def chat_events(body: Query):
+    yield event("progress", message="正在检索并核对资料…")
+    try:
+        result = await run_in_threadpool(answer, body)
+    except ValueError as error:
+        yield event("error", message=str(error))
+        return
+    except Exception:
+        logger.exception("Streaming chat failed during retrieval or generation")
+        yield event("error", message="问答服务未能返回结果，请重试。")
+        return
+
+    if result.status == "answered":
+        for start in range(0, len(result.answer), 5):
+            if start:
+                await sleep(0.04)
+            yield event("delta", text=result.answer[start:start + 5])
+    else:
+        yield event("delta", text=result.answer)
+    yield event("done", **reply_metadata(result))
+
+
+@app.post("/api/chat/stream")
+async def chat_stream(body: Query):
+    return StreamingResponse(chat_events(body), media_type="application/x-ndjson", headers={
+        "Cache-Control": "no-store",
+        "X-Accel-Buffering": "no",
+    })

@@ -24,6 +24,8 @@ python -m ortho.data
 
 打开 [本机 Demo](http://127.0.0.1:7860)。从文件管理器打开 `ortho/web/index.html` 时，可以点击「进入本机问答」。点击侧栏的示例问题会直接发送，也可以手动输入追问。展开回答下方的引用可查看段落和发布机构原文。
 
+页面调用 `POST /api/chat/stream`。检索和选证完成后，回答以 NDJSON 文本片段逐步显示，最后附上引用和 token 数。`POST /api/chat` 可一次性返回完整 JSON。
+
 从早期作业版本升级时，运行 `python -m ortho.data` 建立 `data/ortho-qwen3.sqlite`，然后重启 Demo。
 
 侧栏支持选取 UTF-8 的 TXT 或 Markdown 笔记。模型输入和生成合计上限为 40,960 tokens，网页会显示每轮实际模型输入量。超过预算时先移除最早的完整对话，仍超预算时提示缩短本轮输入。
