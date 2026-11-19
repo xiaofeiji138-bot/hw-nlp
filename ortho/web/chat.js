@@ -9,6 +9,7 @@ const fileInput = byId("notes");
 const fileState = byId("file-state");
 const remove = byId("remove");
 const newChat = byId("new");
+const examples = document.querySelectorAll(".example");
 const hint = activity.textContent;
 let history = [];
 let notes = "";
@@ -88,10 +89,10 @@ newChat.addEventListener("click", () => {
   activity.textContent = hint;
   question.focus();
 });
-document.querySelectorAll(".example").forEach((button) => {
+examples.forEach((button) => {
   button.addEventListener("click", () => {
-    question.value = button.textContent;
-    question.focus();
+    question.value = button.textContent.trim();
+    form.requestSubmit();
   });
 });
 question.addEventListener("keydown", (event) => {
@@ -105,9 +106,10 @@ form.addEventListener("submit", async (event) => {
   const text = question.value.trim();
   if (!text || send.disabled) return;
   const usedNotes = notes;
-  entry("你", text, "user");
+  const pending = entry("你", text, "user");
   question.value = "";
   send.disabled = newChat.disabled = true;
+  examples.forEach((button) => { button.disabled = true; });
   activity.textContent = "正在检索并核对资料…";
   try {
     const response = await fetch("/api/chat", {
@@ -115,18 +117,26 @@ form.addEventListener("submit", async (event) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ history, question: text, notes: usedNotes }),
     });
-    const result = await response.json();
-    if (!response.ok) throw new Error(typeof result.detail === "string" ? result.detail : "请检查输入或重新启动本地服务。");
+    const result = await response.json().catch(() => null);
+    if (!response.ok || !result) {
+      throw new Error(typeof result?.detail === "string" ? result.detail : "问答服务未能返回结果，请重试。");
+    }
     const label = result.status === "urgent" ? "就医提示" : "骨科问答";
     const article = entry(label, result.answer, result.status, result.citations, result.prompt_tokens);
     history = [...history, { role: "user", content: text }, { role: "assistant", content: result.answer }].slice(-100);
     article.scrollIntoView({ block: "nearest" });
     activity.textContent = hint;
   } catch (error) {
-    activity.textContent = error.message;
-    question.value = text;
+    pending.remove();
+    if (!conversation.childElementCount) conversation.append(initial.cloneNode(true));
+    activity.textContent = error instanceof TypeError ? "无法连接本机问答服务，请确认服务已启动。" : error.message;
+    if (!question.value) question.value = text;
   } finally {
     send.disabled = newChat.disabled = false;
+    examples.forEach((button) => { button.disabled = false; });
     question.focus({ preventScroll: true });
   }
 });
+
+byId("launch-message").hidden = true;
+byId("app").hidden = false;

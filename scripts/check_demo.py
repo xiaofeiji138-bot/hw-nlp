@@ -13,9 +13,15 @@ with sync_playwright() as playwright:
     health = page.request.get(url + "/api/health").json()
     assert health["model"] == "mlx-community/Qwen3.5-9B-4bit", health
     assert health["embedding"] == "mlx-community/Qwen3-Embedding-0.6B-8bit", health
-    page.goto(url)
+    page.goto((root / "ortho" / "web" / "index.html").as_uri())
+    launch = page.get_by_role("link", name="进入本机问答")
+    expect(launch).to_have_attribute("href", "http://127.0.0.1:7860/")
+    expect(page.get_by_role("button", name="发送")).to_be_hidden()
+    if url.rstrip("/") == "http://127.0.0.1:7860":
+        launch.click()
+    else:
+        page.goto(url)
     page.locator(".example").first.click()
-    page.get_by_role("button", name="发送").click()
     expect(page.locator(".entry.answered")).to_contain_text("游泳", timeout=30000)
     page.get_by_role("textbox", name="输入骨科问题").fill("那拍平片一般能看到哪些改变？")
     page.get_by_role("button", name="发送").click()
@@ -35,4 +41,10 @@ with sync_playwright() as playwright:
     assert response.ok and response.json()["status"] == "urgent", response.text()
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth")
-    print("Verified two turns, source URL, refusal, urgent redirection, and mobile width")
+    expect(page.get_by_role("button", name="骨密度检查一般测哪里？")).to_be_visible()
+    page.route("**/api/chat", lambda route: route.abort())
+    page.get_by_role("textbox", name="输入骨科问题").fill("骨密度检查一般测哪里？")
+    page.get_by_role("button", name="发送").click()
+    expect(page.get_by_role("status")).to_contain_text("无法连接本机问答服务")
+    expect(page.get_by_role("textbox", name="输入骨科问题")).to_have_value("骨密度检查一般测哪里？")
+    print("Verified file launcher, example submit, manual submit, source URL, refusal, urgent redirection, mobile width, and connection errors")

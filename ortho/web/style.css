@@ -68,7 +68,11 @@ textarea::placeholder { color: #697c76; }
   .top { height: 58px; padding: 0 16px; }
   .layout { display: flex; flex-direction: column; margin-inline: 16px; }
   aside { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 12px; padding: 15px 0; border: 0; }
-  aside section:first-of-type, .model { display: none; }
+  .examples { grid-column: 1 / -1; grid-row: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+  .examples h2 { flex-basis: 100%; margin-bottom: 0; }
+  .examples .example { width: auto; padding: 7px 9px; }
+  .examples .example + .example { margin-top: 0; }
+  .model { display: none; }
   main { padding: 0 0 25px; min-height: 70vh; }
   .heading { padding: 17px; }
   .heading p { line-height: 1.6; }
