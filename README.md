@@ -1,33 +1,63 @@
-# 方向01：自然语言处理（NLP）综合作业
+# 骨科问答
 
-## 题目描述
-构建一个基于大语言模型的中文领域特定问答系统（Domain-Specific QA）。选择一个专业领域（如医疗、法律、金融或教育），收集领域数据集，实现一个支持长上下文、多轮对话的RAG（Retrieval-Augmented Generation）系统，能够准确回答专业问题并提供可解释的引用来源。
+基于本地 Qwen3.5 与 SQLite 向量检索的中文骨科健康科普系统。支持多轮追问、长笔记、可展开的原文引用和证据不足时的拒答。
 
-## 题目要求
-- **数据准备**：收集至少5k条领域QA对或文档（可使用公开数据集+爬取/合成），进行清洗、分块、构建向量数据库。
-- **模型选择与微调**：基于开源LLM（如Qwen-2.5、LLaMA-3.1或Gemma-2）实现RAG，可选LoRA/SFT微调提升领域准确率。
-- **核心功能**：支持多轮对话、长上下文（>32k tokens）、引用来源显示、拒绝不确定回答。
-- **迭代优化**：全程可更新embedding模型、检索策略、prompt或微调数据，提升在领域基准（如CMedQA、LegalBench）上的准确率。
-- **部署**：使用Gradio/Streamlit/FastAPI构建Web demo，支持实时交互。
-- **评估**：使用准确率、引用F1、幻觉率等指标，比较基线与优化后版本。
+**课程提交**　sx · jxy · 方向 01 NLP
 
-## 最后提交要求
-1. **代码提交**  
-   - 所有代码必须放在该GitHub仓库（推荐与作业PR关联）上。  
-   - 代码结构清晰，包含`README.md`说明运行环境、依赖安装和启动方式。  
-   - 必须包含完整的可复现脚本（数据处理、训练/微调、推理、评估、部署）。
+[实验报告](sx-jxy-01-NLP.md) · [作业要求](docs/assignment.md) · [Demo 截图](docs/demo.png)
 
-2. **报告提交**  
-   - 提交一份完整实验报告（推荐Markdown格式，也可PDF）。  
-   - 报告内容必须包括：项目概述、数据来源与处理、方法、实验结果（表格+曲线）、问题分析与创新点、Demo截图/链接、未来改进方向。
+## 运行环境
 
-3. **文件名命名规范**  
-   - 报告文件：`学号-姓名-01-NLP.md` 或 `学号-姓名-01-NLP.pdf`  
-   - 如有多个文件，可附加后缀，例如 `学号-姓名-01-NLP-附录.ipynb`
+- Apple 芯片 Mac，Python 3.12，Git。实验使用 Apple M5 和 16 GB 内存。
+- 首次运行需下载 CMB-Exam 和约 0.65 GB 的模型文件。之后可在本机离线运行。
+- Demo 使用 FastAPI，浏览器对话与笔记仅保存在当前会话内。适用范围为课程科普演示，个体诊断和治疗请咨询医生。
 
-4. **Pull Request 要求**    
-   - PR 标题格式：`[作业01-NLP] 学号 姓名 - 领域特定RAG问答系统`  
-   - PR 描述中必须填写 `.github/pull_request_template.md` 中的所有项，并附上代码仓库链接和Demo链接（如有）。
--在最后课程结束前都可以通过commit或者PR进行更新，通过更新次数来计算中间能力提升分数。
+## 安装与启动
 
-请严格遵守以上规范，否则将影响评分。
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m ortho.data
+./scripts/start.sh
+```
+
+打开 [本机 Demo](http://127.0.0.1:7860)。首次启动模型后可试问「膝骨关节炎有哪些低冲击活动？」，再追问「那拍平片一般能看到哪些改变？」。展开回答下方的引用可查看段落和发布机构原文。
+
+侧栏支持选取 UTF-8 的 TXT 或 Markdown 笔记。模型输入和生成合计上限为 40,960 tokens，网页会显示每轮实际模型输入量。超过预算时先移除最早的完整对话，仍超预算时提示缩短本轮输入。
+
+## 复现实验
+
+```bash
+# 一次性问答，可追加 --notes path/to/notes.txt
+python -m ortho.ask "骨密度检查一般测哪里？"
+
+# 同一版本的 Qwen 跑基线和优化版，并复测长输入
+python -m ortho.evaluate
+python -m ortho.plot
+
+# 可选 QLoRA 引用选择微调
+python -m ortho.train --iters 60
+ORTHO_ADAPTER=data/adapters python -m ortho.ask "腕管综合征影响哪条神经？"
+```
+
+可用 `--section edu|exam|long` 单跑评估，用 `--output 路径` 保存独立结果。复现提交的主实验时请使用默认模型，且不设置 `ORTHO_ADAPTER`。图中的人工复核记录对应随代码提交的默认模型输出。
+
+如已下载固定版本 CMB，可用 `python -m ortho.data --source /路径/CMB` 建库。原始数据、SQLite 索引、缓存与模型权重均由脚本获取和构建。
+
+## 文件
+
+| 路径 | 内容 |
+| --- | --- |
+| `ortho/data.py`、`ortho/retrieval.py` | 固定数据版本、清洗、分块、向量索引与混合检索 |
+| `ortho/rag.py`、`ortho/llm.py` | 多轮检索、模型推理、引用选择与上下文预算 |
+| `sources/` | AAOS 与 NIH 的中文科普要点、人工参考引文和评估题 |
+| `ortho/train.py`、`ortho/evaluate.py` | 可选 QLoRA 与可复现实验 |
+| `ortho/webapp.py`、`ortho/web/` | FastAPI 和浏览器界面 |
+| `experiments/`、`docs/` | 逐题结果、人工复核、曲线及截图 |
+
+## 数据与模型来源
+
+- 原始医学考试训练及官方测试集。[CMB-Exam 代码与数据](https://github.com/FreedomIntelligence/CMB/tree/6c8ece46097dae736c6805dd3b831e1a38c08971)
+- 科普知识摘要逐条附原始链接。[AAOS OrthoInfo](https://www.orthoinfo.org/) · [NIH NIAMS](https://www.niams.nih.gov/)
+- 本地推理使用 Qwen3.5-0.8B 的 MLX 4-bit 量化版本。[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3.5-0.8B) · [量化权重](https://huggingface.co/mlx-community/Qwen3.5-0.8B-4bit)
