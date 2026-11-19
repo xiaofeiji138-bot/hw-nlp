@@ -24,7 +24,7 @@ python -m ortho.data
 
 打开 [本机 Demo](http://127.0.0.1:7860)。首次启动模型后可试问「膝骨关节炎有哪些低冲击活动？」，再追问「那拍平片一般能看到哪些改变？」。展开回答下方的引用可查看段落和发布机构原文。
 
-从早期作业版本升级时，运行 `python -m ortho.data` 建立 `data/ortho-qwen3.sqlite`，然后重启 Demo。两种索引文件可以共存在本地。
+从早期作业版本升级时，运行 `python -m ortho.data` 建立 `data/ortho-qwen3.sqlite`，然后重启 Demo。
 
 侧栏支持选取 UTF-8 的 TXT 或 Markdown 笔记。模型输入和生成合计上限为 40,960 tokens，网页会显示每轮实际模型输入量。超过预算时先移除最早的完整对话，仍超预算时提示缩短本轮输入。
 
