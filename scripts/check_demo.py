@@ -13,12 +13,9 @@ with sync_playwright() as playwright:
     health = page.request.get(url + "/api/health").json()
     assert health["model"] == "mlx-community/Qwen3.5-9B-4bit", health
     assert health["embedding"] == "mlx-community/Qwen3-Embedding-0.6B-8bit", health
-    page.goto((root / "ortho" / "web" / "index.html").as_uri())
-    launch = page.get_by_role("link", name="进入本机问答")
-    expect(launch).to_have_attribute("href", "http://127.0.0.1:7860/")
-    expect(page.get_by_role("button", name="发送")).to_be_hidden()
     if url.rstrip("/") == "http://127.0.0.1:7860":
-        launch.click()
+        page.goto((root / "ortho" / "web" / "index.html").as_uri(), wait_until="commit")
+        expect(page).to_have_url("http://127.0.0.1:7860/")
     else:
         page.goto(url)
     page.locator(".example").first.click()
@@ -50,4 +47,4 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="发送").click()
     expect(page.get_by_role("status")).to_contain_text("无法连接本机问答服务")
     expect(page.get_by_role("textbox", name="输入骨科问题")).to_have_value("骨密度检查一般测哪里？")
-    print("Verified file launcher, incremental output, manual submit, source URL, refusal, urgent redirection, mobile width, and connection errors")
+    print("Verified direct file redirect, incremental output, manual submit, source URL, refusal, urgent redirection, mobile width, and connection errors")

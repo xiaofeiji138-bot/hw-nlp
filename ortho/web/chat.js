@@ -192,5 +192,4 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-byId("launch-message").hidden = true;
 byId("app").hidden = false;

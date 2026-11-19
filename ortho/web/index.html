@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f8f5">
   <title>骨科问答 · 中文健康科普</title>
+  <script>
+    if (location.protocol === "file:") {
+      location.replace("http://127.0.0.1:7860/");
+    }
+  </script>
   <link rel="stylesheet" href="/assets/style.css?v=2">
-  <script defer src="/assets/chat.js?v=3"></script>
+  <script defer src="/assets/chat.js?v=4"></script>
 </head>
 <body>
-  <section id="launch-message" aria-labelledby="launch-title">
-    <h1 id="launch-title">打开骨科问答</h1>
-    <p><a href="http://127.0.0.1:7860/">进入本机问答</a></p>
-    <p>问答页面需要本机服务。若无法打开，请在项目目录运行 <code>./scripts/start.sh</code>。</p>
-  </section>
   <div id="app" hidden>
     <header class="top">
       <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">＋</span><span>骨科问答</span></a>

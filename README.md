@@ -22,7 +22,7 @@ python -m ortho.data
 ./scripts/start.sh
 ```
 
-打开 [本机 Demo](http://127.0.0.1:7860)。从文件管理器打开 `ortho/web/index.html` 时，可以点击「进入本机问答」。点击侧栏的示例问题会直接发送，也可以手动输入追问。展开回答下方的引用可查看段落和发布机构原文。
+启动服务后，直接打开 `ortho/web/index.html` 会自动进入 [本机 Demo](http://127.0.0.1:7860)。点击侧栏的示例问题会直接发送，也可以手动输入追问。展开回答下方的引用可查看段落和发布机构原文。
 
 页面调用 `POST /api/chat/stream`。检索和选证完成后，回答以 NDJSON 文本片段逐步显示，最后附上引用和 token 数。`POST /api/chat` 可一次性返回完整 JSON。
 
