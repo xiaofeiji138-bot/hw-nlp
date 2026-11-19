@@ -10,6 +10,9 @@ url = os.getenv("DEMO_URL", "http://127.0.0.1:7860")
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch()
     page = browser.new_page(viewport={"width": 1320, "height": 1040})
+    health = page.request.get(url + "/api/health").json()
+    assert health["model"] == "mlx-community/Qwen3.5-9B-4bit", health
+    assert health["embedding"] == "mlx-community/Qwen3-Embedding-0.6B-8bit", health
     page.goto(url)
     page.locator(".example").first.click()
     page.get_by_role("button", name="发送").click()

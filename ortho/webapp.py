@@ -1,4 +1,5 @@
 from contextlib import asynccontextmanager
+from os import getenv
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException
@@ -7,6 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
 from .rag import Assistant
+from .settings import EMBEDDING_MODEL, MODEL
 
 WEB = __file__.replace("webapp.py", "web")
 
@@ -55,7 +57,8 @@ def home():
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok"}
+    return {"status": "ok", "model": "local override" if getenv("ORTHO_MODEL") else MODEL,
+            "embedding": EMBEDDING_MODEL}
 
 
 @app.post("/api/chat")

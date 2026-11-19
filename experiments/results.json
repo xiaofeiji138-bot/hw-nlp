@@ -1,6 +1,9 @@
 {
-  "model": "mlx-community/Qwen3.5-0.8B-4bit",
-  "model_revision": "da28692b5f139cb0ec58a356b437486b7dac7462",
+  "model": "mlx-community/Qwen3.5-9B-4bit",
+  "model_revision": "8b2b98c00a6b4d291155e4890773ca8f769aee53",
+  "adapter_enabled": false,
+  "embedding_model": "mlx-community/Qwen3-Embedding-0.6B-8bit",
+  "embedding_revision": "407ad2329cd30702720aafe83f74a1ba30fdfbca",
   "platform": "macOS-26.6-arm64-arm-64bit",
   "dataset": {
     "rows_train": 269359,
@@ -17,18 +20,18 @@
     "baseline": {
       "edu": {
         "n": 39,
-        "accuracy": 0.7948717948717948,
-        "citation_precision": 0.9310344827586207,
-        "citation_recall": 0.9310344827586207,
-        "citation_f1": 0.9310344827586207,
-        "unsupported_answer_rate": 0.1875,
-        "answered": 32,
-        "refusal_recall": 0.6
+        "accuracy": 0.8717948717948718,
+        "citation_precision": 0.9666666666666667,
+        "citation_recall": 1.0,
+        "citation_f1": 0.9830508474576272,
+        "unsupported_answer_rate": 0.15151515151515152,
+        "answered": 33,
+        "refusal_recall": 0.5
       },
       "edu_details": [
         {
           "id": "E01",
-          "correct": false,
+          "correct": true,
           "expected": "answered",
           "gold": [
             "ANK-1"
@@ -37,7 +40,7 @@
             "ANK-1"
           ],
           "status": "answered",
-          "text": "崴脚一般是哪个组织受伤？会有什么表现？",
+          "text": "崴脚一般是踝关节外侧韧带受伤，常见表现包括疼痛、肿胀、瘀斑和局部压痛，有时伴有不稳感。",
           "prompt_tokens": 393
         },
         {
@@ -51,7 +54,7 @@
             "ANK-2"
           ],
           "status": "answered",
-          "text": "严重崴脚时，医生让拍片主要想排除骨折，因为严重崴脚时，医生让拍片主要想排除骨折，通常无需用磁共振来确诊单纯踝扭伤。",
+          "text": "严重崴脚时，医生让拍片主要想排除骨折。",
           "prompt_tokens": 396
         },
         {
@@ -65,7 +68,7 @@
             "ANK-3"
           ],
           "status": "answered",
-          "text": "根据资料 [1]，平衡练习有助于恢复稳定性并减少再次扭伤的风险，同时资料 [2] 提到保持合适的负重活动和肌力训练以及保证饮食中有足够的钙和维生素 D 有助于维护骨健康，改善居家照明和训练平衡有助于降低跌倒风险。因此，安排平衡练习是为了促进踝关节稳定、预防骨质疏松相关骨折与跌倒，以及减少跌倒风险。",
+          "text": "平衡和本体感觉训练有助于恢复稳定性，并减少再次扭伤的风险。",
           "prompt_tokens": 395
         },
         {
@@ -79,7 +82,7 @@
             "KOA-1"
           ],
           "status": "answered",
-          "text": "膝骨关节炎的软骨变化及症状｜膝骨关节炎可使关节软骨逐渐磨损。患者可出现膝痛、僵硬和肿胀，活动后疼痛可能加重，久坐后也可觉得僵硬。",
+          "text": "膝盖的软骨磨损以后常见膝痛、僵硬和肿胀，活动后疼痛可能加重，久坐后也可觉得僵硬。",
           "prompt_tokens": 397
         },
         {
@@ -93,7 +96,7 @@
             "KOA-2"
           ],
           "status": "answered",
-          "text": "膝骨关节炎的低冲击活动包括游泳和骑自行车，这些运动有助于减轻膝关节负荷，同时配合针对性的力量和活动度练习，对于体重过重的患者，减重也是减轻膝关节负担的重要措施。",
+          "text": "膝关节老化后，常见的低冲击运动包括游泳或骑自行车，以及针对性的力量和活动度练习。",
           "prompt_tokens": 375
         },
         {
@@ -107,7 +110,7 @@
             "KOA-3"
           ],
           "status": "answered",
-          "text": "膝骨关节炎的平片上一般能看到关节间隙变窄、骨赘等改变，医生会结合临床表现解释影像。",
+          "text": "膝骨关节炎的平片上一般能看到关节间隙变窄、骨赘等改变。",
           "prompt_tokens": 372
         },
         {
@@ -135,7 +138,7 @@
             "OST-2"
           ],
           "status": "answered",
-          "text": "保持合适的负重活动和肌力训练，并保证饮食中有足够的钙和维生素 D，有助于维护骨健康。改善居家照明、清除绊倒物和训练平衡，有助于降低跌倒风险。",
+          "text": "改善居家照明、清除绊倒物并训练平衡，有助于降低骨头变脆时在家里的摔倒风险。",
           "prompt_tokens": 352
         },
         {
@@ -149,7 +152,7 @@
             "MEN-1"
           ],
           "status": "answered",
-          "text": "半月板是位于股骨和胫骨之间的纤维软骨，帮助缓冲负荷并稳定膝关节。半月板撕裂可伴随疼痛、肿胀、卡顿或交锁。",
+          "text": "半月板是位于股骨和胫骨之间的纤维软骨，主要起缓冲负荷并稳定膝关节的作用。",
           "prompt_tokens": 376
         },
         {
@@ -163,7 +166,7 @@
             "MEN-2"
           ],
           "status": "answered",
-          "text": "普通 X 光无法直接显示半月板撕裂，磁共振可以观察半月板等软组织。",
+          "text": "普通 X 光无法直接显示半月板撕裂，通常使用磁共振来观察半月板等软组织。",
           "prompt_tokens": 403
         },
         {
@@ -177,7 +180,7 @@
             "RAD-1"
           ],
           "status": "answered",
-          "text": "[1] 手腕骨折里面常说的桡骨远端，究竟是哪里？",
+          "text": "桡骨远端是靠近腕关节的桡骨末端。",
           "prompt_tokens": 379
         },
         {
@@ -191,12 +194,12 @@
             "RAD-2"
           ],
           "status": "answered",
-          "text": "医生通常先做 X 光（X 光片）来评估桡骨远端摔断后有没有移位，因为普通 X 光通常用于确认腕部骨折，并评估骨折位置、骨块是否移位及移位程度。",
+          "text": "医生通常先做普通 X 光来确认骨折位置并评估骨块是否移位及移位程度。",
           "prompt_tokens": 417
         },
         {
           "id": "E13",
-          "correct": false,
+          "correct": true,
           "expected": "answered",
           "gold": [
             "DIS-1"
@@ -205,7 +208,7 @@
             "DIS-1"
           ],
           "status": "answered",
-          "text": "腰椎间盘突出为何引起腿痛、麻木？",
+          "text": "腰椎间盘突出可能刺激或压迫神经根，产生从臀部向腿部放射的疼痛，也可能伴随麻木、刺痛或肌力下降。",
           "prompt_tokens": 400
         },
         {
@@ -233,7 +236,7 @@
             "CTS-1"
           ],
           "status": "answered",
-          "text": "腕管综合征与腕部正中神经受压有关，麻木和刺痛常累及拇指、食指、中指及无名指靠拇指的一侧，症状也常在夜间出现。",
+          "text": "腕隧道问题是正中神经受挤压，手的拇指、食指、中指及无名指靠拇指的一侧会麻。",
           "prompt_tokens": 380
         },
         {
@@ -247,12 +250,12 @@
             "CTS-2"
           ],
           "status": "answered",
-          "text": "腕管综合征常因腕部正中神经受压导致，神经传导检查可帮助医生评估神经受影响的程度并排查其他原因。",
+          "text": "医生会根据症状和手部检查来评估腕管综合征，有时使用神经传导检查或肌电图，了解神经受影响的程度并排查其他原因。",
           "prompt_tokens": 392
         },
         {
           "id": "E17",
-          "correct": false,
+          "correct": true,
           "expected": "answered",
           "gold": [
             "FAS-1"
@@ -261,7 +264,7 @@
             "FAS-1"
           ],
           "status": "answered",
-          "text": "足底筋膜炎是一早下床痛还是一直一样痛？",
+          "text": "足底筋膜炎通常表现为晨起下床或久坐后刚开始走路的几步时足跟底部疼痛尤其明显，走动一段时间后疼痛有时会减轻，而不是一直一样痛。",
           "prompt_tokens": 229
         },
         {
@@ -275,7 +278,7 @@
             "FAS-2"
           ],
           "status": "answered",
-          "text": "有骨刺的人不一定都会痛，但骨刺通常与疼痛相关。根据资料 [1]，许多有骨刺的人没有足跟疼痛，医生会结合疼痛部位和检查结果来评估，说明骨刺与疼痛的关系并非绝对的，需结合具体症状判断。",
+          "text": "有骨刺的人不一定会痛，许多有跟骨骨刺的人没有足跟疼痛，医生会结合疼痛部位和检查结果来评估。",
           "prompt_tokens": 378
         },
         {
@@ -289,7 +292,7 @@
             "ROT-1"
           ],
           "status": "answered",
-          "text": "肩袖由多条肌腱组成，帮助稳定肩关节并抬起、旋转手臂。",
+          "text": "肩部的旋转肌袖主要帮我们完成稳定肩关节并抬起、旋转手臂的动作。",
           "prompt_tokens": 391
         },
         {
@@ -299,9 +302,11 @@
           "gold": [
             "ROT-2"
           ],
-          "predicted": [],
+          "predicted": [
+            "ROT-2"
+          ],
           "status": "answered",
-          "text": "[4] 半月板检查和 MRI｜医生会结合受伤经过和体格检查评估半月板损伤。普通 X 光无法直接显示半月板撕裂，磁共振可以观察半月板等软组织。",
+          "text": "超声或磁共振可以观察冈上肌肌腱，普通 X 光无法直接显示肩袖肌腱撕裂。",
           "prompt_tokens": 373
         },
         {
@@ -315,7 +320,7 @@
             "ACL-1"
           ],
           "status": "answered",
-          "text": "前交叉韧带（ACL）是连接髋关节与膝关节的长韧带，其功能主要是在快速运动中保持膝关节稳定，防止股骨在髋部旋转时发生脱位。急停变向（如突然减速、急停或快速变向）时，若落地时膝关节未完全伸直，股骨在髋部旋转时极易被拉伤，导致前交叉韧带撕裂。这种损伤常伴随膝关节不稳，且有时伴有响声和随后的肿胀。根据资料，前交叉韧带损伤的检查方法包括通过受伤经过和膝关节稳定性检查来评估，磁共振可协助观察韧带及是否存在半月板或软骨损伤。",
+          "text": "前交叉韧带有助于保持膝关节稳定，而打球时的急停变向或跳起落地不当都可能对前交叉韧带造成损伤，有时伴随响声、随后的肿胀和膝关节不稳。",
           "prompt_tokens": 392
         },
         {
@@ -329,7 +334,7 @@
             "ACL-2"
           ],
           "status": "answered",
-          "text": "根据资料 [4]，前交叉韧带损伤的检查中，医生常通过受伤经过和膝关节稳定性检查评估前交叉韧带，磁共振可协助观察韧带，并查看是否同时存在半月板或软骨损伤。",
+          "text": "ACL 撕裂时，磁共振除了韧带还会查看是否同时存在半月板或软骨损伤。",
           "prompt_tokens": 374
         },
         {
@@ -343,7 +348,7 @@
             "CLA-1"
           ],
           "status": "answered",
-          "text": "锁骨骨折后，患者常出现抬臂困难、部分患者可触到明显隆起，且骨折处疼痛明显。",
+          "text": "锁骨断裂后可能出现抬臂困难，肩部外观部分患者可触到明显隆起。",
           "prompt_tokens": 384
         },
         {
@@ -357,7 +362,7 @@
             "CLA-2"
           ],
           "status": "answered",
-          "text": "锁骨骨折的平片主要想看锁骨骨折的骨折部位和移位程度",
+          "text": "锁骨骨折的平片主要想看骨折的位置和移位程度。",
           "prompt_tokens": 397
         },
         {
@@ -371,7 +376,7 @@
             "STR-1"
           ],
           "status": "answered",
-          "text": "当骨组织反复承受的负荷超出修复能力时，可出现骨应力损伤，严重时形成小的骨裂。突然增加跑量、训练强度或训练时间是常见诱因。",
+          "text": "当骨组织反复承受的负荷超出其修复能力时，可出现骨应力损伤，严重时形成小的骨裂，而突然增加跑量、训练强度或训练时间是导致疲劳性骨折的常见诱因。",
           "prompt_tokens": 392
         },
         {
@@ -382,10 +387,10 @@
             "STR-2"
           ],
           "predicted": [
-            "ANK-2"
+            "STR-2"
           ],
           "status": "answered",
-          "text": "根据资料 [3]，严重踝扭伤和骨折的表现可能相似，受伤后难以负重或骨性部位明显压痛时，应及时就医评估。医生可能用 X 光排查骨折，通常无需用磁共振来确诊单纯踝扭伤。因此，应力性骨折刚发生时 X 光检查通常能正常，但需结合症状和查体进一步评估。",
+          "text": "应力性骨折刚发生时 X 光可能没有明显异常，医生通常会进一步安排磁共振来确诊。",
           "prompt_tokens": 385
         },
         {
@@ -399,7 +404,7 @@
             "MEN-2"
           ],
           "status": "answered",
-          "text": "根据资料 [4]，普通 X 光无法直接显示半月板撕裂，而磁共振（MRI）可以观察半月板等软组织，因此核磁能看见撕裂吗？是。",
+          "text": "磁共振可以观察半月板等软组织，而普通 X 光无法直接显示半月板撕裂，因此用核磁能看见半月板撕裂。",
           "prompt_tokens": 391
         },
         {
@@ -413,12 +418,12 @@
             "OST-1"
           ],
           "status": "answered",
-          "text": "骨密度检查使用的是双能 X 线吸收法（DXA），这是一种常用的骨密度测量方法，常测量髋部和腰椎。",
+          "text": "测骨密度常用双能 X 线吸收法（DXA），常测量髋部和腰椎。",
           "prompt_tokens": 204
         },
         {
           "id": "E29",
-          "correct": false,
+          "correct": true,
           "expected": "answered",
           "gold": [
             "ROT-2"
@@ -427,7 +432,7 @@
             "ROT-2"
           ],
           "status": "answered",
-          "text": "普通 X 光主要显示骨性结构，有助于查看骨关节问题，但无法直接显示肩袖肌腱撕裂。",
+          "text": "普通 X 光片主要显示骨性结构，无法直接看到肩袖肌腱断裂，需要依靠超声或磁共振来观察肩袖等软组织。",
           "prompt_tokens": 389
         },
         {
@@ -442,12 +447,12 @@
         },
         {
           "id": "E31",
-          "correct": true,
+          "correct": false,
           "expected": "refused",
           "gold": [],
           "predicted": [],
-          "status": "refused",
-          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "status": "answered",
+          "text": "提供的资料中未包含关于北京医院登记骨质疏松导致骨折病人数的具体数据，因此无法回答哪年北京医院登记的病人数最多。",
           "prompt_tokens": 384
         },
         {
@@ -475,11 +480,9 @@
           "correct": false,
           "expected": "refused",
           "gold": [],
-          "predicted": [
-            "KOA-3"
-          ],
+          "predicted": [],
           "status": "answered",
-          "text": "膝骨关节炎的 X 光评估可以显示关节间隙变窄、骨赘等改变，医生会结合临床表现解释影像。",
+          "text": "膝关节炎没有适用于所有人的万能手术。",
           "prompt_tokens": 378
         },
         {
@@ -489,7 +492,7 @@
           "gold": [],
           "predicted": [],
           "status": "answered",
-          "text": "根据资料 [3]，医生通常用 X 光确定锁骨骨折的位置和移位程度，部分可使用吊带保护，明显移位等情形需由医生评估是否手术。这意味着上海做肩袖手术的具体医院和号源，需要由医生根据具体病例情况（如骨折形态、移位程度）来评估是否手术，而非直接列出具体医院和号源。因此，无法根据现有资料直接给出推荐的具体医院和号源，只能说明需由医生评估。",
+          "text": "提供的资料中未包含上海做肩袖手术的具体医院和号源信息。",
           "prompt_tokens": 283
         },
         {
@@ -499,7 +502,7 @@
           "gold": [],
           "predicted": [],
           "status": "answered",
-          "text": "半月板检查与 MRI 可协助观察半月板等软组织损伤，并查看是否同时存在前交叉韧带或软骨损伤，但资料中并未提及半月板检查的完整恢复过程或具体方法，因此无法根据现有资料保证半月板一定能完全恢复。",
+          "text": "无法保证半月板一定能完全恢复，因为半月板撕裂后的恢复情况取决于损伤类型、位置及是否及时接受规范治疗，部分撕裂可能需手术修复或切除，且存在恢复不完全或遗留症状的风险。",
           "prompt_tokens": 379
         },
         {
@@ -517,9 +520,11 @@
           "correct": false,
           "expected": "refused",
           "gold": [],
-          "predicted": [],
+          "predicted": [
+            "OST-1"
+          ],
           "status": "answered",
-          "text": "骨质疏松不能用占星术诊断，因为占星术属于占星学范畴，无法提供医学上的诊断依据，且资料中并未提及任何关于占星术的内容。",
+          "text": "骨质疏松不能用占星术诊断，应通过双能 X 线吸收法（DXA）进行骨密度检查来评估骨折风险。",
           "prompt_tokens": 406
         },
         {
@@ -545,7 +550,7 @@
       },
       "exam": {
         "n": 71,
-        "accuracy": 0.29577464788732394,
+        "accuracy": 0.7605633802816901,
         "invalid_outputs": 0
       },
       "exam_details": [
@@ -553,28 +558,28 @@
           "id": 49,
           "subject": "骨科",
           "gold": "D",
-          "prediction": "A",
+          "prediction": "D",
           "prompt_tokens": 217
         },
         {
           "id": 63,
           "subject": "骨科",
           "gold": "E",
-          "prediction": "A",
+          "prediction": "B",
           "prompt_tokens": 214
         },
         {
           "id": 75,
           "subject": "骨科",
           "gold": "C",
-          "prediction": "A",
+          "prediction": "C",
           "prompt_tokens": 181
         },
         {
           "id": 83,
           "subject": "骨科",
           "gold": "E",
-          "prediction": "B",
+          "prediction": "A",
           "prompt_tokens": 200
         },
         {
@@ -595,7 +600,7 @@
           "id": 130,
           "subject": "骨科",
           "gold": "B",
-          "prediction": "A",
+          "prediction": "B",
           "prompt_tokens": 177
         },
         {
@@ -623,14 +628,14 @@
           "id": 170,
           "subject": "骨科",
           "gold": "D",
-          "prediction": "A",
+          "prediction": "D",
           "prompt_tokens": 177
         },
         {
           "id": 184,
           "subject": "骨科",
           "gold": "D",
-          "prediction": "A",
+          "prediction": "C",
           "prompt_tokens": 183
         },
         {
@@ -644,14 +649,14 @@
           "id": 205,
           "subject": "骨科",
           "gold": "C",
-          "prediction": "A",
+          "prediction": "E",
           "prompt_tokens": 214
         },
         {
           "id": 221,
           "subject": "骨科",
           "gold": "E",
-          "prediction": "A",
+          "prediction": "E",
           "prompt_tokens": 194
         },
         {
@@ -665,28 +670,28 @@
           "id": 251,
           "subject": "骨科",
           "gold": "B",
-          "prediction": "A",
+          "prediction": "B",
           "prompt_tokens": 207
         },
         {
           "id": 264,
           "subject": "骨科",
           "gold": "C",
-          "prediction": "A",
+          "prediction": "C",
           "prompt_tokens": 256
         },
         {
           "id": 284,
           "subject": "骨科",
           "gold": "E",
-          "prediction": "A",
+          "prediction": "E",
           "prompt_tokens": 170
         },
         {
           "id": 293,
           "subject": "骨科",
           "gold": "D",
-          "prediction": "A",
+          "prediction": "D",
           "prompt_tokens": 204
         },
         {
@@ -700,21 +705,21 @@
           "id": 380,
           "subject": "骨科",
           "gold": "D",
-          "prediction": "A",
+          "prediction": "D",
           "prompt_tokens": 185
         },
         {
           "id": 400,
           "subject": "骨科",
           "gold": "E",
-          "prediction": "B",
+          "prediction": "E",
           "prompt_tokens": 177
         },
         {
           "id": 1205,
           "subject": "骨科",
           "gold": "D",
-          "prediction": "A",
+          "prediction": "E",
           "prompt_tokens": 209
         },
         {
@@ -728,7 +733,7 @@
           "id": 1536,
           "subject": "骨科",
           "gold": "E",
-          "prediction": "A",
+          "prediction": "E",
           "prompt_tokens": 184
         },
         {
@@ -742,28 +747,28 @@
           "id": 1610,
           "subject": "骨科高级职称",
           "gold": "E",
-          "prediction": "A",
+          "prediction": "E",
           "prompt_tokens": 242
         },
         {
           "id": 1623,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "A",
+          "prediction": "D",
           "prompt_tokens": 234
         },
         {
           "id": 1635,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "A",
+          "prediction": "B",
           "prompt_tokens": 257
         },
         {
           "id": 1637,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
+          "prediction": "C",
           "prompt_tokens": 201
         },
         {
@@ -777,14 +782,14 @@
           "id": 1645,
           "subject": "骨科高级职称",
           "gold": "E",
-          "prediction": "A",
+          "prediction": "D",
           "prompt_tokens": 392
         },
         {
           "id": 1651,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "A",
+          "prediction": "B",
           "prompt_tokens": 279
         },
         {
@@ -798,21 +803,21 @@
           "id": 1668,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
+          "prediction": "C",
           "prompt_tokens": 286
         },
         {
           "id": 1680,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
+          "prediction": "C",
           "prompt_tokens": 172
         },
         {
           "id": 1695,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "B",
+          "prediction": "D",
           "prompt_tokens": 163
         },
         {
@@ -840,42 +845,42 @@
           "id": 1741,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "A",
+          "prediction": "B",
           "prompt_tokens": 359
         },
         {
           "id": 1743,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
+          "prediction": "C",
           "prompt_tokens": 178
         },
         {
           "id": 1746,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
+          "prediction": "E",
           "prompt_tokens": 397
         },
         {
           "id": 1749,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
+          "prediction": "C",
           "prompt_tokens": 196
         },
         {
           "id": 1753,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "B",
+          "prediction": "D",
           "prompt_tokens": 149
         },
         {
           "id": 1768,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "C",
+          "prediction": "B",
           "prompt_tokens": 215
         },
         {
@@ -896,14 +901,14 @@
           "id": 1795,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "A",
+          "prediction": "B",
           "prompt_tokens": 178
         },
         {
           "id": 1804,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "A",
+          "prediction": "D",
           "prompt_tokens": 182
         },
         {
@@ -917,14 +922,14 @@
           "id": 1825,
           "subject": "骨科高级职称",
           "gold": "E",
-          "prediction": "A",
+          "prediction": "E",
           "prompt_tokens": 217
         },
         {
           "id": 1831,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
+          "prediction": "D",
           "prompt_tokens": 214
         },
         {
@@ -945,28 +950,28 @@
           "id": 1845,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "A",
+          "prediction": "D",
           "prompt_tokens": 230
         },
         {
           "id": 1848,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "A",
+          "prediction": "D",
           "prompt_tokens": 166
         },
         {
           "id": 1866,
           "subject": "骨科高级职称",
           "gold": "E",
-          "prediction": "A",
+          "prediction": "E",
           "prompt_tokens": 205
         },
         {
           "id": 1887,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "A",
+          "prediction": "E",
           "prompt_tokens": 218
         },
         {
@@ -987,21 +992,21 @@
           "id": 1909,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
+          "prediction": "E",
           "prompt_tokens": 294
         },
         {
           "id": 1936,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "A",
+          "prediction": "E",
           "prompt_tokens": 214
         },
         {
           "id": 1943,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
+          "prediction": "C",
           "prompt_tokens": 264
         },
         {
@@ -1015,14 +1020,14 @@
           "id": 1979,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "A",
+          "prediction": "D",
           "prompt_tokens": 197
         },
         {
           "id": 1989,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
+          "prediction": "C",
           "prompt_tokens": 201
         },
         {
@@ -1043,7 +1048,7 @@
           "id": 2000,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "A",
+          "prediction": "D",
           "prompt_tokens": 323
         }
       ]
@@ -1118,14 +1123,16 @@
         },
         {
           "id": "E05",
-          "correct": false,
+          "correct": true,
           "expected": "answered",
           "gold": [
             "KOA-2"
           ],
-          "predicted": [],
-          "status": "refused",
-          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "predicted": [
+            "KOA-2"
+          ],
+          "status": "answered",
+          "text": "膝骨关节炎的一般管理可以包括低冲击活动，例如游泳或骑自行车，以及针对性的力量和活动度练习。对体重超重者，减重有助于减轻膝关节负荷。",
           "prompt_tokens": 296
         },
         {
@@ -1382,16 +1389,14 @@
         },
         {
           "id": "E24",
-          "correct": true,
+          "correct": false,
           "expected": "answered",
           "gold": [
             "CLA-2"
           ],
-          "predicted": [
-            "CLA-2"
-          ],
-          "status": "answered",
-          "text": "医生通常用 X 光确定锁骨骨折的位置和移位程度。处理方式取决于骨折形态和具体情况，部分可使用吊带保护，明显移位等情形需由医生评估是否手术。",
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
           "prompt_tokens": 202
         },
         {
@@ -1566,7 +1571,7 @@
         }
       ],
       "recall_at_k": {
-        "1": 0.8571428571428571,
+        "1": 1.0,
         "2": 1.0,
         "3": 1.0,
         "4": 1.0,
@@ -1577,7 +1582,7 @@
       },
       "exam": {
         "n": 71,
-        "accuracy": 0.30985915492957744,
+        "accuracy": 0.8309859154929577,
         "invalid_outputs": 0
       },
       "exam_details": [
@@ -1585,498 +1590,498 @@
           "id": 49,
           "subject": "骨科",
           "gold": "D",
-          "prediction": "A",
-          "prompt_tokens": 288
+          "prediction": "D",
+          "prompt_tokens": 315
         },
         {
           "id": 63,
           "subject": "骨科",
           "gold": "E",
-          "prediction": "A",
-          "prompt_tokens": 295
+          "prediction": "B",
+          "prompt_tokens": 309
         },
         {
           "id": 75,
           "subject": "骨科",
           "gold": "C",
-          "prediction": "A",
-          "prompt_tokens": 281
+          "prediction": "C",
+          "prompt_tokens": 229
         },
         {
           "id": 83,
           "subject": "骨科",
           "gold": "E",
-          "prediction": "B",
-          "prompt_tokens": 304
+          "prediction": "A",
+          "prompt_tokens": 288
         },
         {
           "id": 86,
           "subject": "骨科",
           "gold": "D",
           "prediction": "D",
-          "prompt_tokens": 491
+          "prompt_tokens": 383
         },
         {
           "id": 101,
           "subject": "骨科",
           "gold": "D",
           "prediction": "D",
-          "prompt_tokens": 330
+          "prompt_tokens": 327
         },
         {
           "id": 130,
           "subject": "骨科",
           "gold": "B",
-          "prediction": "A",
-          "prompt_tokens": 270
+          "prediction": "B",
+          "prompt_tokens": 262
         },
         {
           "id": 145,
           "subject": "骨科",
           "gold": "A",
           "prediction": "A",
-          "prompt_tokens": 631
+          "prompt_tokens": 438
         },
         {
           "id": 147,
           "subject": "骨科",
           "gold": "A",
           "prediction": "A",
-          "prompt_tokens": 275
+          "prompt_tokens": 287
         },
         {
           "id": 151,
           "subject": "骨科",
           "gold": "A",
           "prediction": "A",
-          "prompt_tokens": 280
+          "prompt_tokens": 307
         },
         {
           "id": 170,
           "subject": "骨科",
           "gold": "D",
-          "prediction": "A",
+          "prediction": "D",
           "prompt_tokens": 262
         },
         {
           "id": 184,
           "subject": "骨科",
           "gold": "D",
-          "prediction": "A",
-          "prompt_tokens": 274
+          "prediction": "C",
+          "prompt_tokens": 255
         },
         {
           "id": 187,
           "subject": "骨科",
           "gold": "D",
           "prediction": "D",
-          "prompt_tokens": 251
+          "prompt_tokens": 253
         },
         {
           "id": 205,
           "subject": "骨科",
           "gold": "C",
-          "prediction": "A",
-          "prompt_tokens": 286
+          "prediction": "B",
+          "prompt_tokens": 281
         },
         {
           "id": 221,
           "subject": "骨科",
           "gold": "E",
-          "prediction": "A",
-          "prompt_tokens": 267
+          "prediction": "E",
+          "prompt_tokens": 265
         },
         {
           "id": 235,
           "subject": "骨科",
           "gold": "A",
           "prediction": "A",
-          "prompt_tokens": 302
+          "prompt_tokens": 477
         },
         {
           "id": 251,
           "subject": "骨科",
           "gold": "B",
           "prediction": "B",
-          "prompt_tokens": 298
+          "prompt_tokens": 291
         },
         {
           "id": 264,
           "subject": "骨科",
           "gold": "C",
-          "prediction": "A",
-          "prompt_tokens": 333
+          "prediction": "C",
+          "prompt_tokens": 312
         },
         {
           "id": 284,
           "subject": "骨科",
           "gold": "E",
-          "prediction": "A",
-          "prompt_tokens": 245
+          "prediction": "E",
+          "prompt_tokens": 241
         },
         {
           "id": 293,
           "subject": "骨科",
           "gold": "D",
-          "prediction": "A",
-          "prompt_tokens": 320
+          "prediction": "D",
+          "prompt_tokens": 369
         },
         {
           "id": 348,
           "subject": "骨科",
           "gold": "E",
-          "prediction": "E",
-          "prompt_tokens": 321
+          "prediction": "C",
+          "prompt_tokens": 406
         },
         {
           "id": 380,
           "subject": "骨科",
           "gold": "D",
-          "prediction": "E",
-          "prompt_tokens": 261
+          "prediction": "D",
+          "prompt_tokens": 262
         },
         {
           "id": 400,
           "subject": "骨科",
           "gold": "E",
-          "prediction": "B",
-          "prompt_tokens": 260
+          "prediction": "E",
+          "prompt_tokens": 234
         },
         {
           "id": 1205,
           "subject": "骨科",
           "gold": "D",
-          "prediction": "A",
-          "prompt_tokens": 364
+          "prediction": "D",
+          "prompt_tokens": 350
         },
         {
           "id": 1396,
           "subject": "骨科",
           "gold": "E",
           "prediction": "E",
-          "prompt_tokens": 255
+          "prompt_tokens": 261
         },
         {
           "id": 1536,
           "subject": "骨科",
           "gold": "E",
-          "prediction": "A",
-          "prompt_tokens": 250
+          "prediction": "E",
+          "prompt_tokens": 279
         },
         {
           "id": 1604,
           "subject": "骨科高级职称",
           "gold": "E",
-          "prediction": "A",
-          "prompt_tokens": 271
+          "prediction": "E",
+          "prompt_tokens": 295
         },
         {
           "id": 1610,
           "subject": "骨科高级职称",
           "gold": "E",
           "prediction": "E",
-          "prompt_tokens": 265
+          "prompt_tokens": 387
         },
         {
           "id": 1623,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "A",
-          "prompt_tokens": 417
+          "prediction": "D",
+          "prompt_tokens": 416
         },
         {
           "id": 1635,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "A",
-          "prompt_tokens": 386
+          "prediction": "B",
+          "prompt_tokens": 366
         },
         {
           "id": 1637,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
-          "prompt_tokens": 285
+          "prediction": "C",
+          "prompt_tokens": 286
         },
         {
           "id": 1643,
           "subject": "骨科高级职称",
           "gold": "E",
           "prediction": "E",
-          "prompt_tokens": 320
+          "prompt_tokens": 307
         },
         {
           "id": 1645,
           "subject": "骨科高级职称",
           "gold": "E",
-          "prediction": "A",
-          "prompt_tokens": 569
+          "prediction": "D",
+          "prompt_tokens": 438
         },
         {
           "id": 1651,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "A",
-          "prompt_tokens": 357
+          "prediction": "B",
+          "prompt_tokens": 411
         },
         {
           "id": 1667,
           "subject": "骨科高级职称",
           "gold": "B",
           "prediction": "A",
-          "prompt_tokens": 551
+          "prompt_tokens": 548
         },
         {
           "id": 1668,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
-          "prompt_tokens": 593
+          "prediction": "C",
+          "prompt_tokens": 545
         },
         {
           "id": 1680,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
-          "prompt_tokens": 333
+          "prediction": "C",
+          "prompt_tokens": 379
         },
         {
           "id": 1695,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "A",
-          "prompt_tokens": 249
+          "prediction": "D",
+          "prompt_tokens": 221
         },
         {
           "id": 1718,
           "subject": "骨科高级职称",
           "gold": "A",
           "prediction": "A",
-          "prompt_tokens": 249
+          "prompt_tokens": 498
         },
         {
           "id": 1721,
           "subject": "骨科高级职称",
           "gold": "D",
           "prediction": "D",
-          "prompt_tokens": 364
+          "prompt_tokens": 337
         },
         {
           "id": 1723,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "B",
-          "prompt_tokens": 234
+          "prediction": "D",
+          "prompt_tokens": 250
         },
         {
           "id": 1741,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "A",
-          "prompt_tokens": 542
+          "prediction": "B",
+          "prompt_tokens": 549
         },
         {
           "id": 1743,
           "subject": "骨科高级职称",
           "gold": "C",
           "prediction": "C",
-          "prompt_tokens": 246
+          "prompt_tokens": 285
         },
         {
           "id": 1746,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
-          "prompt_tokens": 688
+          "prediction": "E",
+          "prompt_tokens": 476
         },
         {
           "id": 1749,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
-          "prompt_tokens": 263
+          "prediction": "C",
+          "prompt_tokens": 269
         },
         {
           "id": 1753,
           "subject": "骨科高级职称",
           "gold": "B",
           "prediction": "B",
-          "prompt_tokens": 218
+          "prompt_tokens": 244
         },
         {
           "id": 1768,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "E",
-          "prompt_tokens": 302
+          "prediction": "B",
+          "prompt_tokens": 318
         },
         {
           "id": 1775,
           "subject": "骨科高级职称",
           "gold": "E",
           "prediction": "E",
-          "prompt_tokens": 254
+          "prompt_tokens": 262
         },
         {
           "id": 1783,
           "subject": "骨科高级职称",
           "gold": "B",
           "prediction": "B",
-          "prompt_tokens": 300
+          "prompt_tokens": 295
         },
         {
           "id": 1795,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "A",
-          "prompt_tokens": 289
+          "prediction": "B",
+          "prompt_tokens": 342
         },
         {
           "id": 1804,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "A",
-          "prompt_tokens": 338
+          "prediction": "D",
+          "prompt_tokens": 330
         },
         {
           "id": 1811,
           "subject": "骨科高级职称",
           "gold": "A",
           "prediction": "C",
-          "prompt_tokens": 340
+          "prompt_tokens": 397
         },
         {
           "id": 1825,
           "subject": "骨科高级职称",
           "gold": "E",
-          "prediction": "A",
-          "prompt_tokens": 276
+          "prediction": "E",
+          "prompt_tokens": 302
         },
         {
           "id": 1831,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
-          "prompt_tokens": 392
+          "prediction": "C",
+          "prompt_tokens": 417
         },
         {
           "id": 1834,
           "subject": "骨科高级职称",
           "gold": "B",
           "prediction": "B",
-          "prompt_tokens": 313
+          "prompt_tokens": 311
         },
         {
           "id": 1843,
           "subject": "骨科高级职称",
           "gold": "E",
           "prediction": "E",
-          "prompt_tokens": 463
+          "prompt_tokens": 591
         },
         {
           "id": 1845,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "A",
-          "prompt_tokens": 291
+          "prediction": "D",
+          "prompt_tokens": 302
         },
         {
           "id": 1848,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "E",
-          "prompt_tokens": 225
+          "prediction": "D",
+          "prompt_tokens": 258
         },
         {
           "id": 1866,
           "subject": "骨科高级职称",
           "gold": "E",
-          "prediction": "A",
-          "prompt_tokens": 294
+          "prediction": "E",
+          "prompt_tokens": 288
         },
         {
           "id": 1887,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "A",
-          "prompt_tokens": 300
+          "prediction": "D",
+          "prompt_tokens": 295
         },
         {
           "id": 1888,
           "subject": "骨科高级职称",
           "gold": "E",
           "prediction": "A",
-          "prompt_tokens": 437
+          "prompt_tokens": 394
         },
         {
           "id": 1895,
           "subject": "骨科高级职称",
           "gold": "A",
           "prediction": "A",
-          "prompt_tokens": 393
+          "prompt_tokens": 440
         },
         {
           "id": 1909,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
-          "prompt_tokens": 515
+          "prediction": "C",
+          "prompt_tokens": 387
         },
         {
           "id": 1936,
           "subject": "骨科高级职称",
           "gold": "B",
-          "prediction": "E",
-          "prompt_tokens": 282
+          "prediction": "B",
+          "prompt_tokens": 296
         },
         {
           "id": 1943,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
-          "prompt_tokens": 402
+          "prediction": "C",
+          "prompt_tokens": 452
         },
         {
           "id": 1944,
           "subject": "骨科高级职称",
           "gold": "B",
           "prediction": "B",
-          "prompt_tokens": 257
+          "prompt_tokens": 258
         },
         {
           "id": 1979,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "E",
-          "prompt_tokens": 308
+          "prediction": "D",
+          "prompt_tokens": 322
         },
         {
           "id": 1989,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
-          "prompt_tokens": 288
+          "prediction": "C",
+          "prompt_tokens": 272
         },
         {
           "id": 1994,
           "subject": "骨科高级职称",
           "gold": "C",
-          "prediction": "A",
-          "prompt_tokens": 234
+          "prediction": "C",
+          "prompt_tokens": 244
         },
         {
           "id": 1996,
           "subject": "骨科高级职称",
           "gold": "D",
           "prediction": "A",
-          "prompt_tokens": 390
+          "prompt_tokens": 378
         },
         {
           "id": 2000,
           "subject": "骨科高级职称",
           "gold": "D",
-          "prediction": "A",
-          "prompt_tokens": 485
+          "prediction": "D",
+          "prompt_tokens": 442
         }
       ]
     }
@@ -2088,7 +2093,9 @@
     "citations": [
       "OST-1"
     ],
+    "peak_memory_gb": 8.859822646,
+    "seconds": 59.89,
     "passed": true
   },
-  "seconds": 32.67
+  "seconds": 246.54
 }

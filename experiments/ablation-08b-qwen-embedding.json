@@ -1,0 +1,1035 @@
+{
+  "model": "mlx-community/Qwen3.5-0.8B-4bit",
+  "model_revision": "da28692b5f139cb0ec58a356b437486b7dac7462",
+  "adapter_enabled": false,
+  "embedding_model": "mlx-community/Qwen3-Embedding-0.6B-8bit",
+  "embedding_revision": "407ad2329cd30702720aafe83f74a1ba30fdfbca",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "dataset": {
+    "rows_train": 269359,
+    "rows_test": 11200,
+    "domain_candidates": 8365,
+    "qa_pairs": 6018,
+    "exam_chunks": 6018,
+    "invalid": 54,
+    "duplicate_or_test_overlap": 2293,
+    "evidence_chunks": 26,
+    "orthopedic_single_choice_test": 71
+  },
+  "modes": {
+    "baseline": {
+      "exam": {
+        "n": 71,
+        "accuracy": 0.29577464788732394,
+        "invalid_outputs": 0
+      },
+      "exam_details": [
+        {
+          "id": 49,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 217
+        },
+        {
+          "id": 63,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 214
+        },
+        {
+          "id": 75,
+          "subject": "骨科",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 181
+        },
+        {
+          "id": 83,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "B",
+          "prompt_tokens": 200
+        },
+        {
+          "id": 86,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "D",
+          "prompt_tokens": 312
+        },
+        {
+          "id": 101,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "D",
+          "prompt_tokens": 195
+        },
+        {
+          "id": 130,
+          "subject": "骨科",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 177
+        },
+        {
+          "id": 145,
+          "subject": "骨科",
+          "gold": "A",
+          "prediction": "A",
+          "prompt_tokens": 286
+        },
+        {
+          "id": 147,
+          "subject": "骨科",
+          "gold": "A",
+          "prediction": "A",
+          "prompt_tokens": 189
+        },
+        {
+          "id": 151,
+          "subject": "骨科",
+          "gold": "A",
+          "prediction": "A",
+          "prompt_tokens": 219
+        },
+        {
+          "id": 170,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 177
+        },
+        {
+          "id": 184,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 183
+        },
+        {
+          "id": 187,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "D",
+          "prompt_tokens": 173
+        },
+        {
+          "id": 205,
+          "subject": "骨科",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 214
+        },
+        {
+          "id": 221,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 194
+        },
+        {
+          "id": 235,
+          "subject": "骨科",
+          "gold": "A",
+          "prediction": "A",
+          "prompt_tokens": 215
+        },
+        {
+          "id": 251,
+          "subject": "骨科",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 207
+        },
+        {
+          "id": 264,
+          "subject": "骨科",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 256
+        },
+        {
+          "id": 284,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 170
+        },
+        {
+          "id": 293,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 204
+        },
+        {
+          "id": 348,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "E",
+          "prompt_tokens": 212
+        },
+        {
+          "id": 380,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 185
+        },
+        {
+          "id": 400,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "B",
+          "prompt_tokens": 177
+        },
+        {
+          "id": 1205,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 209
+        },
+        {
+          "id": 1396,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "E",
+          "prompt_tokens": 176
+        },
+        {
+          "id": 1536,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 184
+        },
+        {
+          "id": 1604,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "E",
+          "prompt_tokens": 208
+        },
+        {
+          "id": 1610,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 242
+        },
+        {
+          "id": 1623,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 234
+        },
+        {
+          "id": 1635,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 257
+        },
+        {
+          "id": 1637,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 201
+        },
+        {
+          "id": 1643,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "E",
+          "prompt_tokens": 202
+        },
+        {
+          "id": 1645,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 392
+        },
+        {
+          "id": 1651,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 279
+        },
+        {
+          "id": 1667,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 309
+        },
+        {
+          "id": 1668,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 286
+        },
+        {
+          "id": 1680,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 172
+        },
+        {
+          "id": 1695,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "B",
+          "prompt_tokens": 163
+        },
+        {
+          "id": 1718,
+          "subject": "骨科高级职称",
+          "gold": "A",
+          "prediction": "A",
+          "prompt_tokens": 235
+        },
+        {
+          "id": 1721,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "D",
+          "prompt_tokens": 183
+        },
+        {
+          "id": 1723,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "D",
+          "prompt_tokens": 199
+        },
+        {
+          "id": 1741,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 359
+        },
+        {
+          "id": 1743,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 178
+        },
+        {
+          "id": 1746,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 397
+        },
+        {
+          "id": 1749,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 196
+        },
+        {
+          "id": 1753,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "B",
+          "prompt_tokens": 149
+        },
+        {
+          "id": 1768,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "C",
+          "prompt_tokens": 215
+        },
+        {
+          "id": 1775,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "E",
+          "prompt_tokens": 182
+        },
+        {
+          "id": 1783,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "B",
+          "prompt_tokens": 192
+        },
+        {
+          "id": 1795,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 178
+        },
+        {
+          "id": 1804,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 182
+        },
+        {
+          "id": 1811,
+          "subject": "骨科高级职称",
+          "gold": "A",
+          "prediction": "C",
+          "prompt_tokens": 251
+        },
+        {
+          "id": 1825,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 217
+        },
+        {
+          "id": 1831,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 214
+        },
+        {
+          "id": 1834,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "B",
+          "prompt_tokens": 184
+        },
+        {
+          "id": 1843,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "E",
+          "prompt_tokens": 283
+        },
+        {
+          "id": 1845,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 230
+        },
+        {
+          "id": 1848,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 166
+        },
+        {
+          "id": 1866,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 205
+        },
+        {
+          "id": 1887,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 218
+        },
+        {
+          "id": 1888,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 320
+        },
+        {
+          "id": 1895,
+          "subject": "骨科高级职称",
+          "gold": "A",
+          "prediction": "A",
+          "prompt_tokens": 206
+        },
+        {
+          "id": 1909,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 294
+        },
+        {
+          "id": 1936,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 214
+        },
+        {
+          "id": 1943,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 264
+        },
+        {
+          "id": 1944,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "B",
+          "prompt_tokens": 177
+        },
+        {
+          "id": 1979,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 197
+        },
+        {
+          "id": 1989,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 201
+        },
+        {
+          "id": 1994,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 140
+        },
+        {
+          "id": 1996,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 251
+        },
+        {
+          "id": 2000,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 323
+        }
+      ]
+    },
+    "optimized": {
+      "exam": {
+        "n": 71,
+        "accuracy": 0.323943661971831,
+        "invalid_outputs": 0
+      },
+      "exam_details": [
+        {
+          "id": 49,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 315
+        },
+        {
+          "id": 63,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 309
+        },
+        {
+          "id": 75,
+          "subject": "骨科",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 229
+        },
+        {
+          "id": 83,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "B",
+          "prompt_tokens": 288
+        },
+        {
+          "id": 86,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 383
+        },
+        {
+          "id": 101,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "D",
+          "prompt_tokens": 327
+        },
+        {
+          "id": 130,
+          "subject": "骨科",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 262
+        },
+        {
+          "id": 145,
+          "subject": "骨科",
+          "gold": "A",
+          "prediction": "A",
+          "prompt_tokens": 438
+        },
+        {
+          "id": 147,
+          "subject": "骨科",
+          "gold": "A",
+          "prediction": "A",
+          "prompt_tokens": 287
+        },
+        {
+          "id": 151,
+          "subject": "骨科",
+          "gold": "A",
+          "prediction": "A",
+          "prompt_tokens": 307
+        },
+        {
+          "id": 170,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 262
+        },
+        {
+          "id": 184,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 255
+        },
+        {
+          "id": 187,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "D",
+          "prompt_tokens": 253
+        },
+        {
+          "id": 205,
+          "subject": "骨科",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 281
+        },
+        {
+          "id": 221,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 265
+        },
+        {
+          "id": 235,
+          "subject": "骨科",
+          "gold": "A",
+          "prediction": "A",
+          "prompt_tokens": 477
+        },
+        {
+          "id": 251,
+          "subject": "骨科",
+          "gold": "B",
+          "prediction": "B",
+          "prompt_tokens": 291
+        },
+        {
+          "id": 264,
+          "subject": "骨科",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 312
+        },
+        {
+          "id": 284,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 241
+        },
+        {
+          "id": 293,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 369
+        },
+        {
+          "id": 348,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "E",
+          "prompt_tokens": 406
+        },
+        {
+          "id": 380,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "E",
+          "prompt_tokens": 262
+        },
+        {
+          "id": 400,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 234
+        },
+        {
+          "id": 1205,
+          "subject": "骨科",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 350
+        },
+        {
+          "id": 1396,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "E",
+          "prompt_tokens": 261
+        },
+        {
+          "id": 1536,
+          "subject": "骨科",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 279
+        },
+        {
+          "id": 1604,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "E",
+          "prompt_tokens": 295
+        },
+        {
+          "id": 1610,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 387
+        },
+        {
+          "id": 1623,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 416
+        },
+        {
+          "id": 1635,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 366
+        },
+        {
+          "id": 1637,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "E",
+          "prompt_tokens": 286
+        },
+        {
+          "id": 1643,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "E",
+          "prompt_tokens": 307
+        },
+        {
+          "id": 1645,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 438
+        },
+        {
+          "id": 1651,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 411
+        },
+        {
+          "id": 1667,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 548
+        },
+        {
+          "id": 1668,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 545
+        },
+        {
+          "id": 1680,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 379
+        },
+        {
+          "id": 1695,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "D",
+          "prompt_tokens": 221
+        },
+        {
+          "id": 1718,
+          "subject": "骨科高级职称",
+          "gold": "A",
+          "prediction": "A",
+          "prompt_tokens": 498
+        },
+        {
+          "id": 1721,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "D",
+          "prompt_tokens": 337
+        },
+        {
+          "id": 1723,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "B",
+          "prompt_tokens": 250
+        },
+        {
+          "id": 1741,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 549
+        },
+        {
+          "id": 1743,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "C",
+          "prompt_tokens": 285
+        },
+        {
+          "id": 1746,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 476
+        },
+        {
+          "id": 1749,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 269
+        },
+        {
+          "id": 1753,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "B",
+          "prompt_tokens": 244
+        },
+        {
+          "id": 1768,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "B",
+          "prompt_tokens": 318
+        },
+        {
+          "id": 1775,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "C",
+          "prompt_tokens": 262
+        },
+        {
+          "id": 1783,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "B",
+          "prompt_tokens": 295
+        },
+        {
+          "id": 1795,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "B",
+          "prompt_tokens": 342
+        },
+        {
+          "id": 1804,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 330
+        },
+        {
+          "id": 1811,
+          "subject": "骨科高级职称",
+          "gold": "A",
+          "prediction": "C",
+          "prompt_tokens": 397
+        },
+        {
+          "id": 1825,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 302
+        },
+        {
+          "id": 1831,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 417
+        },
+        {
+          "id": 1834,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "B",
+          "prompt_tokens": 311
+        },
+        {
+          "id": 1843,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "E",
+          "prompt_tokens": 591
+        },
+        {
+          "id": 1845,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 302
+        },
+        {
+          "id": 1848,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 258
+        },
+        {
+          "id": 1866,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 288
+        },
+        {
+          "id": 1887,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "A",
+          "prompt_tokens": 295
+        },
+        {
+          "id": 1888,
+          "subject": "骨科高级职称",
+          "gold": "E",
+          "prediction": "A",
+          "prompt_tokens": 394
+        },
+        {
+          "id": 1895,
+          "subject": "骨科高级职称",
+          "gold": "A",
+          "prediction": "A",
+          "prompt_tokens": 440
+        },
+        {
+          "id": 1909,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 387
+        },
+        {
+          "id": 1936,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "E",
+          "prompt_tokens": 296
+        },
+        {
+          "id": 1943,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 452
+        },
+        {
+          "id": 1944,
+          "subject": "骨科高级职称",
+          "gold": "B",
+          "prediction": "B",
+          "prompt_tokens": 258
+        },
+        {
+          "id": 1979,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 322
+        },
+        {
+          "id": 1989,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 272
+        },
+        {
+          "id": 1994,
+          "subject": "骨科高级职称",
+          "gold": "C",
+          "prediction": "A",
+          "prompt_tokens": 244
+        },
+        {
+          "id": 1996,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 378
+        },
+        {
+          "id": 2000,
+          "subject": "骨科高级职称",
+          "gold": "D",
+          "prediction": "A",
+          "prompt_tokens": 442
+        }
+      ]
+    }
+  },
+  "seconds": 15.39,
+  "model_selection": "ORTHO_MODEL using the pinned local snapshot"
+}
