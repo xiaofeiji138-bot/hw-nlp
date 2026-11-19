@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f5">
+  <title>骨科问答 · 中文健康科普</title>
+  <link rel="stylesheet" href="/assets/style.css">
+  <script defer src="/assets/chat.js"></script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="/"><span class="brand-icon" aria-hidden="true">＋</span><span>骨科问答</span></a>
+    <span class="status"><i></i> 本地模型</span>
+  </header>
+  <div class="layout">
+    <aside aria-label="对话设置">
+      <button class="new" type="button" id="new">＋ 新建对话</button>
+      <section>
+        <h2>试问一个问题</h2>
+        <button class="example" type="button">膝骨关节炎有哪些低冲击活动？</button>
+        <button class="example" type="button">普通 X 光能直接看到半月板损伤吗？</button>
+        <button class="example" type="button">骨密度检查一般测哪里？</button>
+      </section>
+      <section>
+        <h2>本轮参考笔记</h2>
+        <label class="upload" for="notes">选择 TXT 或 Markdown 文件</label>
+        <input type="file" id="notes" accept=".txt,.md,text/plain,text/markdown" hidden>
+        <div id="file-state" class="meta" aria-live="polite">选填 · 与当前问题一起处理</div>
+        <button id="remove" class="text-button" type="button" hidden>移除笔记</button>
+      </section>
+      <div class="model">Qwen3.5 · 40,960 tokens</div>
+    </aside>
+    <main>
+      <div class="heading">
+        <div>
+          <h1>了解骨科问题</h1>
+          <p>从常见损伤到检查与康复，每条知识都能核对出处。</p>
+        </div>
+        <div class="heading-mark" aria-hidden="true">+</div>
+      </div>
+      <section id="conversation" class="conversation" aria-label="对话记录" aria-live="polite">
+        <div class="welcome">
+          <p>你可以问我骨科疾病的常见表现、检查方法或康复知识，也可以接着上一轮继续问。</p>
+          <p class="meta">课程演示仅提供健康科普。个体诊断与治疗请咨询专业医生。</p>
+        </div>
+      </section>
+      <form id="form">
+        <label class="visually-hidden" for="question">输入骨科问题</label>
+        <textarea id="question" rows="2" maxlength="12000" placeholder="例如：运动崴脚后，医生为什么可能建议拍 X 光？" required></textarea>
+        <div class="form-footer">
+          <span id="activity" class="meta" role="status">Enter 发送 · Shift + Enter 换行</span>
+          <button id="send" class="send" type="submit">发送 <span aria-hidden="true">↑</span></button>
+        </div>
+      </form>
+    </main>
+  </div>
+</body>
+</html>

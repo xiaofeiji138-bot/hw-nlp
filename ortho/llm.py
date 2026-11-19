@@ -12,19 +12,21 @@ class Generation:
     generated_tokens: int
 
 
+def model_path():
+    from huggingface_hub import snapshot_download
+
+    return os.getenv("ORTHO_MODEL") or snapshot_download(
+        MODEL,
+        revision=MODEL_REVISION,
+        allow_patterns=["*.json", "*.jinja", "*.safetensors", "*.txt"],
+    )
+
+
 class Model:
     def __init__(self):
-        from huggingface_hub import snapshot_download
         from mlx_lm import load
 
-        model_dir = os.getenv("ORTHO_MODEL")
-        if not model_dir:
-            model_dir = snapshot_download(
-                MODEL,
-                revision=MODEL_REVISION,
-                allow_patterns=["*.json", "*.jinja", "*.safetensors", "*.txt"],
-            )
-        self.model, self.tokenizer = load(model_dir, adapter_path=os.getenv("ORTHO_ADAPTER"))
+        self.model, self.tokenizer = load(model_path(), adapter_path=os.getenv("ORTHO_ADAPTER"))
         self.lock = Lock()
 
     def tokenize(self, messages):
