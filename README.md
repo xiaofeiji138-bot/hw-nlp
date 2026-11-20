@@ -26,7 +26,7 @@ python -m ortho.data
 
 页面调用 `POST /api/chat/stream`。检索和选证完成后，服务先发送章节和引用索引，再发送 NDJSON 文本片段。已核验的证据句按章显示，响应完成后附上 token 数。`POST /api/chat` 可一次性返回完整 JSON。
 
-从早期作业版本升级时，运行 `python -m ortho.data` 建立 `data/ortho-qwen3.sqlite`，然后重启 Demo。
+从早期作业版本升级或更新 `sources/evidence.json` 后，运行 `python -m ortho.data` 重建 `data/ortho-qwen3.sqlite`，然后重启 Demo。
 
 侧栏支持选取 UTF-8 的 TXT 或 Markdown 笔记。模型输入和生成合计上限为 40,960 tokens，网页会显示每轮实际模型输入量。超过预算时先移除最早的完整对话，仍超预算时提示缩短本轮输入。
 
@@ -47,6 +47,8 @@ ORTHO_ADAPTER=data/adapters-qwen35-9b python -m ortho.ask "腕管综合征影响
 
 可用 `--section edu|exam|long` 单跑评估，用 `--output 路径` 保存独立结果。复现提交的主实验时请使用默认模型，且不设置 `ORTHO_ADAPTER`。图中的人工复核记录对应随代码提交的默认模型输出。
 
+科普回归集在作业报告的 39 题基础上增加了网球肘、骨质疏松 T 值和人体骨骼数量三题。报告和随附实验结果记录的是扩充前的测量。
+
 如已下载固定版本 CMB，可用 `python -m ortho.data --source /路径/CMB` 建库。原始数据、SQLite 索引、缓存与模型权重均由脚本获取和构建。
 
 ## 文件
@@ -55,7 +57,7 @@ ORTHO_ADAPTER=data/adapters-qwen35-9b python -m ortho.ask "腕管综合征影响
 | --- | --- |
 | `ortho/data.py`、`ortho/embedding.py`、`ortho/retrieval.py` | 固定数据版本、清洗、分块、Qwen 向量索引与混合检索 |
 | `ortho/rag.py`、`ortho/llm.py` | 多轮检索、模型推理、引用选择与上下文预算 |
-| `sources/` | AAOS 与 NIH 的中文科普要点、人工参考引文和评估题 |
+| `sources/` | AAOS、NIH 与 OpenStax 的中文科普要点、人工参考引文和评估题 |
 | `ortho/train.py`、`ortho/evaluate.py` | 可选 QLoRA 与可复现实验 |
 | `frontend/` | React、Tailwind CSS 和 SVG 问答界面，含锁定依赖 |
 | `ortho/webapp.py`、`ortho/presentation.py` | FastAPI、流式问答及证据分节 |
@@ -64,6 +66,6 @@ ORTHO_ADAPTER=data/adapters-qwen35-9b python -m ortho.ask "腕管综合征影响
 ## 数据与模型来源
 
 - 原始医学考试训练及官方测试集。[CMB-Exam 代码与数据](https://github.com/FreedomIntelligence/CMB/tree/6c8ece46097dae736c6805dd3b831e1a38c08971)
-- 科普知识摘要逐条附原始链接。[AAOS OrthoInfo](https://www.orthoinfo.org/) · [NIH NIAMS](https://www.niams.nih.gov/)
+- 科普知识摘要逐条附原始链接。[AAOS OrthoInfo](https://www.orthoinfo.org/) · [NIH NIAMS](https://www.niams.nih.gov/) · [OpenStax《解剖学与生理学》](https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system)
 - 问答生成使用 Qwen3.5-9B 的 MLX 4-bit 版本。[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3.5-9B) · [量化权重](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit)
 - 语义检索使用 Qwen3-Embedding-0.6B 的 MLX 8-bit 版本。[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) · [量化权重](https://huggingface.co/mlx-community/Qwen3-Embedding-0.6B-8bit)

@@ -8,6 +8,8 @@ SECTIONS = {
     "ANK-1": ("cause", "symptoms"), "ANK-2": ("symptoms", "care", "care"), "ANK-3": ("rehab", "rehab"),
     "KOA-1": ("cause", "symptoms"), "KOA-2": ("rehab", "rehab"), "KOA-3": ("care", "care"),
     "OST-1": ("care", "care"), "OST-2": ("rehab", "rehab"),
+    "OST-3": ("evidence", "care", "care", "care"),
+    "TEN-1": ("evidence", "symptoms", "cause"),
     "MEN-1": ("evidence", "symptoms"), "MEN-2": ("care", "care"),
     "RAD-1": ("evidence", "cause"), "RAD-2": ("care", "care"),
     "DIS-1": ("symptoms", "care"), "CTS-1": ("cause", "symptoms"), "CTS-2": ("care",),

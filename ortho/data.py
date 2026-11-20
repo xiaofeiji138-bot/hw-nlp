@@ -37,11 +37,12 @@ def fetch_cmb():
 def evidence():
     topics = json.loads((SOURCES / "evidence.json").read_text(encoding="utf-8"))
     for topic in topics:
-        for identifier, title, text in topic["passages"]:
+        for passage in topic["passages"]:
+            identifier, title, text, *source_url = passage
             yield {
                 "id": identifier, "kind": "evidence", "topic": topic["topic"],
                 "aliases": topic["aliases"], "title": title, "text": text,
-                "url": topic["url"], "publisher": topic["publisher"],
+                "url": source_url[0] if source_url else topic["url"], "publisher": topic["publisher"],
                 "search": f"{topic['topic']} {title} {text}",
             }
 

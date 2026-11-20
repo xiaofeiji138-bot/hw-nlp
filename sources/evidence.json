@@ -22,7 +22,22 @@
     "publisher": "NIH NIAMS", "url": "https://www.niams.nih.gov/health-topics/osteoporosis/diagnosis-treatment-and-steps-to-take",
     "passages": [
       ["OST-1", "骨密度检查，双能 X 线吸收法", "双能 X 线吸收法（DXA）是常用的骨密度测量方法，常测量髋部和腰椎。骨密度结果有助于医生评估骨折风险，并结合其他风险因素判断。"],
-      ["OST-2", "预防骨质疏松相关骨折与跌倒", "保持合适的负重活动和肌力训练，并保证饮食中有足够的钙和维生素 D，有助于维护骨健康。改善居家照明、清除绊倒物和训练平衡，有助于降低跌倒风险。"]
+      ["OST-2", "预防骨质疏松相关骨折与跌倒", "保持合适的负重活动和肌力训练，并保证饮食中有足够的钙和维生素 D，有助于维护骨健康。改善居家照明、清除绊倒物和训练平衡，有助于降低跌倒风险。"],
+      ["OST-3", "骨质疏松症的定义与骨密度 T 值诊断标准", "骨质疏松症是一种使骨骼变弱、变脆并增加骨折风险的骨病，常伴随骨量和骨密度下降。绝经后女性和 50 岁及以上男性通常用 DXA 骨密度检查的 T 值分级，T 值表示与健康年轻成人参考值相差多少个标准差。T 值 ≥ −1.0 属正常范围，−2.5 < T 值 < −1.0 属骨量减少，T 值 ≤ −2.5 达到骨质疏松的骨密度标准。绝经前女性和 50 岁以下男性通常看 Z 值，比较的是同年龄人群的骨密度。", "https://www.niams.nih.gov/health-topics/bone-mineral-density-tests-what-numbers-mean"]
+    ]
+  },
+  {
+    "topic": "网球肘", "aliases": ["网球肘", "肱骨外上髁炎", "肱骨外侧上髁炎", "外侧肱骨上髁炎", "外上髁炎", "tennis elbow", "lateral epicondylitis"],
+    "publisher": "AAOS OrthoInfo", "url": "https://www.orthoinfo.org/bodypart/elbow/tennis-elbow-lateral-epicondylitis/",
+    "passages": [
+      ["TEN-1", "网球肘的医学名称及典型表现", "网球肘医学上称为肱骨外上髁炎（lateral epicondylitis）。它常与反复使用前臂和手腕导致前臂伸肌腱过度负荷有关，典型表现是肘外侧疼痛或压痛。打网球以外的重复活动也可能引发。"]
+    ]
+  },
+  {
+    "topic": "人体骨骼数量", "aliases": ["人体骨骼数量", "多少块骨", "几块骨", "多少根骨", "几根骨", "骨头数量", "骨骼数量", "骨头的数量", "骨骼的数量", "206块", "206 块"],
+    "publisher": "OpenStax《解剖学与生理学》", "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system",
+    "passages": [
+      ["SKL-1", "成年人人体骨骼的骨头数量", "成年人的全身骨骼通常由 206 块骨组成。儿童和青少年的骨数通常更多，因为部分骨会在生长过程中逐渐融合。"]
     ]
   },
   {
