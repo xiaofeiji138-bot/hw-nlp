@@ -100,8 +100,10 @@ CMB 训练集有 269,359 条。先按专科和肌骨术语筛选，再做 Unicod
 CMB 有 2 道由错变对、3 道由对变错，净减少 1 道，下降 1.41 个百分点。科普问答中位耗时增加 32.45 ms，CMB 增加 360.15 ms。现有科普题的 Recall@5 在重排前已达到 100%，这次小样本对照没有观察到整体质量收益。单次计时反映本机预热后的负载，后续可在候选更密集的问题上复测。[逐题结果与延迟](experiments/reranker-ablation.json)
 
 ```bash
-python -m ortho.rerank_ablation --output experiments/reranker-ablation.json
+python -m ortho.rerank_ablation --output .runtime/reranker-ablation.json
 ```
+
+Git 标签 `rerank-before` 固定接入前的混合检索代码，`rerank-after` 固定用于配对实验的代码和本节原始结果。结果文件中的 `modes.without` 和 `modes.with` 分别保存关、开两组的逐题记录。[版本归档](README.md#重排版本归档)
 
 ## 5. 问题分析与创新点
 

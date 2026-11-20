@@ -13,8 +13,8 @@ import numpy as np
 from .data import save_json
 from .evaluate import educational, history_for, summarize_edu
 from .rag import Assistant
-from .settings import (DATA, EMBEDDING_MODEL, EMBEDDING_REVISION, EXPERIMENTS, INDEX, MODEL,
-                       MODEL_REVISION, RERANKER_MODEL, RERANKER_REVISION, RERANK_POOL, SOURCES)
+from .settings import (DATA, EMBEDDING_MODEL, EMBEDDING_REVISION, INDEX, MODEL, MODEL_REVISION,
+                       RERANKER_MODEL, RERANKER_REVISION, RERANK_POOL, ROOT, SOURCES)
 
 RANKS = (1, 3, 5)
 
@@ -83,7 +83,7 @@ def sha256(path):
 
 def main():
     parser = argparse.ArgumentParser(description="对比当前混合检索开启和关闭二次重排的表现")
-    parser.add_argument("--output", type=Path, default=EXPERIMENTS / "reranker-ablation.json")
+    parser.add_argument("--output", type=Path, default=ROOT / ".runtime" / "reranker-ablation.json")
     args = parser.parse_args()
     edu_path, exam_path = SOURCES / "eval-edu.json", DATA / "cmb-test.json"
     edu = json.loads(edu_path.read_text(encoding="utf-8"))

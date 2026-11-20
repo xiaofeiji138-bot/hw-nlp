@@ -17,7 +17,7 @@ function savePreference(key, value) {
   try { localStorage.setItem(`ortho-${key}`, value) } catch {}
 }
 
-function Toolbar() {
+function Toolbar({ rerank, onToggleRerank }) {
   const [dark, setDark] = useState(document.documentElement.dataset.theme === "dark")
   const [paused, setPaused] = useState(document.documentElement.dataset.motion === "paused")
   return (
@@ -27,6 +27,10 @@ function Toolbar() {
           <span className="wordmark-icon" aria-hidden="true">+</span>骨科问答
         </a>
         <div className="toolbar flex items-center gap-2">
+          <button className="tool-button" type="button" role="switch" aria-checked={rerank}
+            aria-label="二次重排" onClick={onToggleRerank}>
+            二次重排<span aria-hidden="true"> · {rerank ? "开" : "关"}</span>
+          </button>
           <button className="tool-button motion-control" type="button" aria-pressed={paused}
             onClick={() => {
               setPaused(!paused)
@@ -164,6 +168,9 @@ function App() {
   const [notesVersion, setNotesVersion] = useState(0)
   const [busy, setBusy] = useState(false)
   const [failure, setFailure] = useState("")
+  const [rerank, setRerank] = useState(() => {
+    try { return localStorage.getItem("ortho-rerank") !== "off" } catch { return true }
+  })
   const history = useRef([])
   const sequence = useRef(0)
   const sending = useRef(false)
@@ -173,6 +180,12 @@ function App() {
   useEffect(() => {
     if (latest?.id) document.getElementById(`turn-${latest.id}`)?.scrollIntoView({ block: "start" })
   }, [latest?.id])
+
+  function toggleRerank() {
+    const next = !rerank
+    setRerank(next)
+    try { localStorage.setItem("ortho-rerank", next ? "on" : "off") } catch {}
+  }
 
   async function send(text) {
     const question = text.trim()
@@ -190,10 +203,11 @@ function App() {
     const update = (transform) => setTurns((current) => current.map((turn) => turn.id === id ? transform(turn) : turn))
     let assembled = ""
     try {
-      await readChat({ question, history: history.current, notes: note?.text || "" }, (event) => {
+      await readChat({ question, history: history.current, notes: note?.text || "", rerank }, (event) => {
         if (event.type === "progress") update((turn) => ({ ...turn, message: event.message }))
         if (event.type === "outline") update((turn) => ({
           ...turn, status: event.status, citations: event.citations, promptTokens: event.prompt_tokens,
+          rerank: event.rerank,
           blocks: event.blocks.map((block) => ({ ...block, text: "" })),
         }))
         if (event.type === "delta") {
@@ -236,7 +250,7 @@ function App() {
   return (
     <>
       <AtlasBackground />
-      <Toolbar />
+      <Toolbar rerank={rerank} onToggleRerank={toggleRerank} />
       <div className="workspace">
         <aside className="sidebar">
           <button type="button" className="new-dialog flex items-center gap-2" disabled={busy} onClick={reset}>

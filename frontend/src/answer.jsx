@@ -100,6 +100,9 @@ export function Answer({ turn }) {
 
   const final = turn.complete
   const sections = Object.entries(sectionNames)
+  const details = []
+  if (typeof turn.rerank === "boolean") details.push(`二次重排${turn.rerank ? "开" : "关"}`)
+  if (turn.promptTokens > 0) details.push(`模型输入 ${turn.promptTokens.toLocaleString()} tokens`)
   return (
     <div className={`answer-frame editor-grid ${turn.citations.length ? "" : "without-sources"}`} ref={frame}>
       <article className={`entry answer-body ${final ? turn.status : "streaming"}`}
@@ -135,7 +138,7 @@ export function Answer({ turn }) {
             </section>
           )
         })}
-        {final && turn.promptTokens > 0 && <p className="token-count">模型输入 {turn.promptTokens.toLocaleString()} tokens</p>}
+        {final && details.length > 0 && <p className="token-count">{details.join(" · ")}</p>}
       </article>
       <Sources turn={turn} active={active} />
       {active && path && (

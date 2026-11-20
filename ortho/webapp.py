@@ -29,6 +29,7 @@ class Query(BaseModel):
     question: str = Field(min_length=1, max_length=12000)
     history: list[Turn] = Field(default_factory=list, max_length=100)
     notes: str = Field(default="", max_length=160000)
+    rerank: bool = True
 
     @field_validator("question")
     @classmethod
@@ -77,17 +78,18 @@ def chat(body: Query):
         result = answer(body)
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
-    return {"answer": result.answer, "model_knowledge": result.model_knowledge, **reply_metadata(result)}
+    return {"answer": result.answer, "model_knowledge": result.model_knowledge, **reply_metadata(result, body.rerank)}
 
 
 def answer(body: Query) -> Reply:
     return app.state.assistant.answer(
-        body.question, [turn.model_dump() for turn in body.history], body.notes,
+        body.question, [turn.model_dump() for turn in body.history], body.notes, rerank=body.rerank,
     )
 
 
-def reply_metadata(result: Reply):
-    return {"status": result.status, "citations": result.citations, "prompt_tokens": result.prompt_tokens}
+def reply_metadata(result: Reply, rerank: bool):
+    return {"status": result.status, "citations": result.citations, "prompt_tokens": result.prompt_tokens,
+            "rerank": rerank}
 
 
 def event(kind: str, **payload) -> str:
@@ -107,7 +109,8 @@ async def chat_events(body: Query):
         return
 
     blocks = answer_blocks(result)
-    yield event("outline", **reply_metadata(result), blocks=[
+    metadata = reply_metadata(result, body.rerank)
+    yield event("outline", **metadata, blocks=[
         {"section": block["section"], "citation": block["citation"]} for block in blocks
     ])
     if result.status == "answered":
@@ -118,7 +121,7 @@ async def chat_events(body: Query):
                 yield event("delta", block=index, text=block["text"][start:start + 5])
     else:
         yield event("delta", block=0, text=result.answer)
-    yield event("done", **reply_metadata(result))
+    yield event("done", **metadata)
 
 
 @app.post("/api/chat/stream")

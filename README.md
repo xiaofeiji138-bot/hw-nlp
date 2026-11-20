@@ -24,6 +24,8 @@ python -m ortho.data
 
 启动服务后，直接打开 `ortho/web/index.html` 会自动进入 [本机 Demo](http://127.0.0.1:7860)。点击常见问题会直接发送，也可以手动输入追问。桌面上悬停或聚焦脚注会高亮来源并显示连线，窄屏可点击脚注跳到下方来源列表。顶部可切换浅色与 X 光深色主题，也可暂停动态背景。
 
+顶部的「二次重排」默认开启，浏览器会保存开关设置。关闭时直接使用混合检索的 RRF 顺序。发送问题时使用当时的开关状态，每条已完成的答复会显示该轮设置。`POST /api/chat` 与 `POST /api/chat/stream` 均接收布尔字段 `rerank`，并在响应中返回本轮设置。省略该字段时默认开启。
+
 页面调用 `POST /api/chat/stream`。检索和选证完成后，服务先发送章节和引用索引，再发送 NDJSON 文本片段。知识库证据附带出处。对资料未覆盖的通用科普问题，模型可以补充，并用单独的模型校核步骤筛掉不确定或不适合回答的内容。网页把通过校核的补充标为「模型知识」，并在回答完成后显示本轮模型输入的 token 数。`POST /api/chat` 可一次性返回完整 JSON，`model_knowledge` 字段提供无知识库引文的补充正文。
 
 从早期作业版本升级或更新 `sources/evidence.json` 后，运行 `python -m ortho.data` 重建 `data/ortho-qwen3.sqlite`，然后重启 Demo。
@@ -43,7 +45,7 @@ python -m ortho.evaluate
 python -m ortho.plot
 
 # 保持其余配置相同，对比开启和关闭重排
-python -m ortho.rerank_ablation --output experiments/reranker-ablation.json
+python -m ortho.rerank_ablation
 
 # 可选 QLoRA 引用选择微调
 python -m ortho.train --iters 60
@@ -53,6 +55,15 @@ ORTHO_ADAPTER=data/adapters-qwen35-9b python -m ortho.ask "腕管综合征影响
 可用 `--section edu|exam|long` 单跑评估，用 `--output 路径` 保存独立结果。复现提交的主实验时请使用默认模型，且不设置 `ORTHO_ADAPTER`。图中的人工复核记录对应随代码提交的默认模型输出。
 
 `ortho.evaluate` 比较稀疏基线与关闭重排的混合检索。报告保留了早期 39 题实验，并单列当前版本的重排消融。后者使用扩充后的 42 道科普题和 71 道 CMB 单选题，保存逐题结果和延迟。[重排实验数据](experiments/reranker-ablation.json)
+
+### 重排版本归档
+
+| Git 标签 | 代码版本 | 配对实验记录 |
+| --- | --- | --- |
+| [rerank-before](https://github.com/xiaofeiji12345/orthopedics-rag/tree/rerank-before) | `6e97416`，RRF 混合检索 | `modes.without` |
+| [rerank-after](https://github.com/xiaofeiji12345/orthopedics-rag/tree/rerank-after) | `9c2f71f`，加入 Qwen3 二次重排 | `modes.with` |
+
+开关对照在 `rerank-after` 上用同一套代码跑完。两组原始答复、检索顺序、延迟和输入文件校验和保存在该标签下。当前分支的复跑默认写入 `.runtime/reranker-ablation.json`。[固定实验结果](https://github.com/xiaofeiji12345/orthopedics-rag/blob/rerank-after/experiments/reranker-ablation.json)
 
 如已下载固定版本 CMB，可用 `python -m ortho.data --source /路径/CMB` 建库。原始数据、SQLite 索引、缓存与模型权重均由脚本获取和构建。
 

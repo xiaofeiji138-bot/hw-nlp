@@ -87,7 +87,7 @@ class Assistant:
                         return "、".join(sorted(topics)) + " " + question
         return question
 
-    def retrieved(self, question, history, mode, top_k):
+    def retrieved(self, question, history, mode, top_k, *, rerank=True):
         query = self.query(question, history, mode)
         if mode == "baseline":
             return query, self.index.candidates(query, "evidence", mode, top_k)
@@ -99,11 +99,11 @@ class Assistant:
         if IMAGING.search(question):
             imaging = [row for row in ranked if IMAGING.search(row["title"])]
             ranked = imaging or ranked
-        if self.reranker is not None:
+        if rerank and self.reranker is not None:
             ranked = self.reranker.rank(search, ranked)
         return query, ranked[:top_k]
 
-    def answer(self, question, history=(), notes="", mode="optimized", top_k=5):
+    def answer(self, question, history=(), notes="", mode="optimized", top_k=5, *, rerank=True):
         query = self.query(question, history, mode)
         if BACK.search(query) and RED_FLAG.search(query):
             return Reply("urgent", EMERGENCY, [source_view(self.by_id["DIS-2"])])
@@ -111,7 +111,7 @@ class Assistant:
             return Reply("refused", CLINICAL)
         if mode == "optimized" and UNSUPPORTED.search(question):
             return Reply("refused", REFUSAL)
-        query, evidence = self.retrieved(question, history, mode, top_k)
+        query, evidence = self.retrieved(question, history, mode, top_k, rerank=rerank)
         if not evidence and mode == "baseline":
             return Reply("refused", REFUSAL)
 

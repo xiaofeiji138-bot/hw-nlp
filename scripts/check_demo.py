@@ -34,6 +34,24 @@ with sync_playwright() as playwright:
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
     page.get_by_role("button", name="切换浅色主题").click()
 
+    rerank = page.get_by_role("switch", name="二次重排")
+    expect(rerank).to_be_checked()
+    rerank.click()
+    page.reload()
+    expect(rerank).not_to_be_checked()
+    question = page.get_by_role("button", name="骨密度检查一般测哪里？")
+    with page.expect_request("**/api/chat/stream") as sent:
+        question.click()
+    assert sent.value.post_data_json["rerank"] is False
+    rerank.click()
+    expect(page.locator(".answer-frame").last.locator(".token-count")).to_contain_text("二次重排关", timeout=30000)
+    with page.expect_request("**/api/chat/stream") as sent:
+        question.click()
+    assert sent.value.post_data_json["rerank"] is True
+    expect(page.locator(".answer-frame").last.locator(".token-count")).to_contain_text("二次重排开", timeout=30000)
+    expect(page.locator(".answer-frame").first.locator(".token-count")).to_contain_text("二次重排关")
+    page.get_by_role("button", name="新建对话").click()
+
     page.get_by_role("button", name="膝骨关节炎有哪些低冲击活动？").click()
     streaming = page.locator(".entry.streaming .answer-section p").first
     expect(streaming).not_to_be_empty(timeout=30000)
