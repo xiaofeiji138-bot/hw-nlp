@@ -3,7 +3,9 @@ import re
 from dataclasses import dataclass, field
 
 from .llm import Model
+from .reranker import Reranker
 from .retrieval import Index
+from .settings import RERANK_POOL
 from .text import clean
 
 REFUSAL = "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。"
@@ -64,9 +66,10 @@ def citation_numbers(numbers, evidence_count):
 
 
 class Assistant:
-    def __init__(self, index=None, model=None):
+    def __init__(self, index=None, model=None, *, rerank=True):
         self.index = index if index is not None else Index()
         self.model = model if model is not None else Model()
+        self.reranker = Reranker() if rerank else None
         self.by_id = {row["id"]: row for row in self.index.documents.values() if row["kind"] == "evidence"}
         self.topic_aliases = {row["topic"]: row["aliases"] for row in self.by_id.values()}
 
@@ -90,12 +93,14 @@ class Assistant:
             return query, self.index.candidates(query, "evidence", mode, top_k)
         search = MRI_SEARCH.sub(" 磁共振 ", IMAGE_SEARCH.sub(" X 光 ", query))
         topics = self.topics(query)
-        ranked = self.index.candidates(search, "evidence", mode, 16)
+        ranked = self.index.candidates(search, "evidence", mode, RERANK_POOL)
         if topics:
             ranked = [row for row in ranked if row["topic"] in topics]
         if IMAGING.search(question):
             imaging = [row for row in ranked if IMAGING.search(row["title"])]
             ranked = imaging or ranked
+        if self.reranker is not None:
+            ranked = self.reranker.rank(search, ranked)
         return query, ranked[:top_k]
 
     def answer(self, question, history=(), notes="", mode="optimized", top_k=5):
@@ -174,7 +179,10 @@ class Assistant:
     def exam(self, row, mode, top_k=5):
         question = row["question"]
         options = "\n".join(f"{key}. {text}" for key, text in row["options"].items())
-        records = self.index.candidates(question, "exam", mode, top_k)
+        rerank = mode == "optimized" and self.reranker is not None
+        records = self.index.candidates(question, "exam", mode, max(RERANK_POOL, top_k) if rerank else top_k)
+        if rerank:
+            records = self.reranker.rank(question, records)[:top_k]
         if mode == "optimized":
             edu = self.index.candidates(question, "evidence", mode, 2)
             topics = self.topics(question)

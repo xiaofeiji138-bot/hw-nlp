@@ -14,7 +14,7 @@ from starlette.concurrency import run_in_threadpool
 
 from .presentation import answer_blocks
 from .rag import Assistant, Reply
-from .settings import EMBEDDING_MODEL, MODEL
+from .settings import EMBEDDING_MODEL, MODEL, RERANKER_MODEL
 
 WEB = Path(__file__).with_name("web")
 logger = logging.getLogger(__name__)
@@ -68,7 +68,7 @@ def home():
 @app.get("/api/health")
 def health():
     return {"status": "ok", "model": "local override" if getenv("ORTHO_MODEL") else MODEL,
-            "embedding": EMBEDDING_MODEL}
+            "embedding": EMBEDDING_MODEL, "reranker": RERANKER_MODEL}
 
 
 @app.post("/api/chat")

@@ -1,0 +1,3128 @@
+{
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "python": "3.12.16",
+  "model": "mlx-community/Qwen3.5-9B-4bit",
+  "model_revision": "8b2b98c00a6b4d291155e4890773ca8f769aee53",
+  "adapter_enabled": false,
+  "embedding_model": "mlx-community/Qwen3-Embedding-0.6B-8bit",
+  "embedding_revision": "407ad2329cd30702720aafe83f74a1ba30fdfbca",
+  "reranker_model": "mlx-community/Qwen3-Reranker-0.6B-4bit",
+  "reranker_revision": "5f324548f1d20c2b5a450f126fc6ef2fb1126524",
+  "candidate_pool": 16,
+  "answer_top_k": 5,
+  "data_sha256": {
+    "ortho-qwen3.sqlite": "32d11aba626c3e024e3bacd41f890cc0ea897d193b476183e89a36c3fec7fd56",
+    "eval-edu.json": "146984735c64452b513a4c08741649bc15cd48c082ffc241136aa3dccd9bbc15",
+    "cmb-test.json": "8cc99ca674352a656dbfbdd07e20332515f2636eddccc2dce059f011dd7da8f8"
+  },
+  "dataset": {
+    "rows_train": 269359,
+    "rows_test": 11200,
+    "domain_candidates": 8365,
+    "qa_pairs": 6018,
+    "exam_chunks": 6018,
+    "invalid": 54,
+    "duplicate_or_test_overlap": 2293,
+    "evidence_chunks": 29,
+    "orthopedic_single_choice_test": 71
+  },
+  "changes": {
+    "edu": {
+      "gained": [],
+      "lost": []
+    },
+    "exam": {
+      "gained": [
+        83,
+        1749
+      ],
+      "lost": [
+        1623,
+        1775,
+        1795
+      ]
+    }
+  },
+  "modes": {
+    "without": {
+      "retrieval": {
+        "n": 31,
+        "recall_at_k": {
+          "1": 1.0,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "mrr_at_5": 1.0
+      },
+      "edu": {
+        "n": 42,
+        "accuracy": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.96875,
+        "citation_f1": 0.9841269841269841,
+        "unsupported_answer_rate": 0.03225806451612903,
+        "answered": 31,
+        "refusal_recall": 1.0
+      },
+      "exam": {
+        "n": 71,
+        "accuracy": 0.8169014084507042,
+        "invalid_outputs": 0
+      },
+      "latency": {
+        "retrieval": {
+          "median_ms": 29.28,
+          "p95_ms": 31.69
+        },
+        "edu": {
+          "median_ms": 1188.33,
+          "p95_ms": 6375.11
+        },
+        "exam": {
+          "median_ms": 714.36,
+          "p95_ms": 1092.83
+        }
+      },
+      "retrieval_details": [
+        {
+          "id": "E01",
+          "gold": [
+            "ANK-1"
+          ],
+          "ranked": [
+            "ANK-1",
+            "ANK-2",
+            "ANK-3"
+          ],
+          "elapsed_ms": 24.53
+        },
+        {
+          "id": "E02",
+          "gold": [
+            "ANK-2"
+          ],
+          "ranked": [
+            "ANK-2"
+          ],
+          "elapsed_ms": 29.36
+        },
+        {
+          "id": "E03",
+          "gold": [
+            "ANK-3"
+          ],
+          "ranked": [
+            "ANK-3",
+            "ANK-2",
+            "ANK-1"
+          ],
+          "elapsed_ms": 22.86
+        },
+        {
+          "id": "E04",
+          "gold": [
+            "KOA-1"
+          ],
+          "ranked": [
+            "KOA-1",
+            "KOA-3",
+            "KOA-2"
+          ],
+          "elapsed_ms": 23.49
+        },
+        {
+          "id": "E05",
+          "gold": [
+            "KOA-2"
+          ],
+          "ranked": [
+            "KOA-2",
+            "KOA-1",
+            "KOA-3"
+          ],
+          "elapsed_ms": 23.5
+        },
+        {
+          "id": "E06",
+          "gold": [
+            "KOA-3"
+          ],
+          "ranked": [
+            "KOA-3"
+          ],
+          "elapsed_ms": 28.55
+        },
+        {
+          "id": "E07",
+          "gold": [
+            "OST-1"
+          ],
+          "ranked": [
+            "OST-1",
+            "OST-3",
+            "OST-2"
+          ],
+          "elapsed_ms": 28.62
+        },
+        {
+          "id": "E08",
+          "gold": [
+            "OST-2"
+          ],
+          "ranked": [
+            "OST-2",
+            "OST-1",
+            "OST-3"
+          ],
+          "elapsed_ms": 24.39
+        },
+        {
+          "id": "E09",
+          "gold": [
+            "MEN-1"
+          ],
+          "ranked": [
+            "MEN-1",
+            "MEN-2"
+          ],
+          "elapsed_ms": 23.84
+        },
+        {
+          "id": "E10",
+          "gold": [
+            "MEN-2"
+          ],
+          "ranked": [
+            "MEN-2"
+          ],
+          "elapsed_ms": 29.92
+        },
+        {
+          "id": "E11",
+          "gold": [
+            "RAD-1"
+          ],
+          "ranked": [
+            "RAD-1",
+            "RAD-2"
+          ],
+          "elapsed_ms": 29.92
+        },
+        {
+          "id": "E12",
+          "gold": [
+            "RAD-2"
+          ],
+          "ranked": [
+            "RAD-2"
+          ],
+          "elapsed_ms": 31.23
+        },
+        {
+          "id": "E13",
+          "gold": [
+            "DIS-1"
+          ],
+          "ranked": [
+            "DIS-1",
+            "DIS-2"
+          ],
+          "elapsed_ms": 30.02
+        },
+        {
+          "id": "E15",
+          "gold": [
+            "CTS-1"
+          ],
+          "ranked": [
+            "CTS-1",
+            "CTS-2"
+          ],
+          "elapsed_ms": 29.79
+        },
+        {
+          "id": "E16",
+          "gold": [
+            "CTS-2"
+          ],
+          "ranked": [
+            "CTS-2",
+            "CTS-1"
+          ],
+          "elapsed_ms": 24.47
+        },
+        {
+          "id": "E17",
+          "gold": [
+            "FAS-1"
+          ],
+          "ranked": [
+            "FAS-1",
+            "FAS-2"
+          ],
+          "elapsed_ms": 32.62
+        },
+        {
+          "id": "E18",
+          "gold": [
+            "FAS-2"
+          ],
+          "ranked": [
+            "FAS-2",
+            "FAS-1"
+          ],
+          "elapsed_ms": 30.29
+        },
+        {
+          "id": "E19",
+          "gold": [
+            "ROT-1"
+          ],
+          "ranked": [
+            "ROT-1",
+            "ROT-2"
+          ],
+          "elapsed_ms": 28.44
+        },
+        {
+          "id": "E20",
+          "gold": [
+            "ROT-2"
+          ],
+          "ranked": [
+            "ROT-2"
+          ],
+          "elapsed_ms": 29.68
+        },
+        {
+          "id": "E21",
+          "gold": [
+            "ACL-1"
+          ],
+          "ranked": [
+            "ACL-1",
+            "ACL-2"
+          ],
+          "elapsed_ms": 28.78
+        },
+        {
+          "id": "E22",
+          "gold": [
+            "ACL-2"
+          ],
+          "ranked": [
+            "ACL-2",
+            "ACL-1"
+          ],
+          "elapsed_ms": 29.28
+        },
+        {
+          "id": "E23",
+          "gold": [
+            "CLA-1"
+          ],
+          "ranked": [
+            "CLA-1",
+            "CLA-2"
+          ],
+          "elapsed_ms": 28.83
+        },
+        {
+          "id": "E24",
+          "gold": [
+            "CLA-2"
+          ],
+          "ranked": [
+            "CLA-2"
+          ],
+          "elapsed_ms": 28.42
+        },
+        {
+          "id": "E25",
+          "gold": [
+            "STR-1"
+          ],
+          "ranked": [
+            "STR-1",
+            "STR-2"
+          ],
+          "elapsed_ms": 30.36
+        },
+        {
+          "id": "E26",
+          "gold": [
+            "STR-2"
+          ],
+          "ranked": [
+            "STR-2"
+          ],
+          "elapsed_ms": 32.14
+        },
+        {
+          "id": "E27",
+          "gold": [
+            "MEN-2"
+          ],
+          "ranked": [
+            "MEN-2"
+          ],
+          "elapsed_ms": 30.56
+        },
+        {
+          "id": "E28",
+          "gold": [
+            "OST-1"
+          ],
+          "ranked": [
+            "OST-1",
+            "OST-3",
+            "OST-2"
+          ],
+          "elapsed_ms": 24.41
+        },
+        {
+          "id": "E29",
+          "gold": [
+            "ROT-2"
+          ],
+          "ranked": [
+            "ROT-2"
+          ],
+          "elapsed_ms": 29.73
+        },
+        {
+          "id": "E40",
+          "gold": [
+            "TEN-1"
+          ],
+          "ranked": [
+            "TEN-1"
+          ],
+          "elapsed_ms": 29.51
+        },
+        {
+          "id": "E41",
+          "gold": [
+            "OST-3"
+          ],
+          "ranked": [
+            "OST-3",
+            "OST-1",
+            "OST-2"
+          ],
+          "elapsed_ms": 30.62
+        },
+        {
+          "id": "E42",
+          "gold": [
+            "SKL-1"
+          ],
+          "ranked": [
+            "SKL-1"
+          ],
+          "elapsed_ms": 25.43
+        }
+      ],
+      "edu_details": [
+        {
+          "id": "E01",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ANK-1"
+          ],
+          "predicted": [
+            "ANK-1"
+          ],
+          "status": "answered",
+          "text": "踝关节扭伤是脚踝韧带被过度牵拉或撕裂，常累及外侧韧带。常见表现包括疼痛、肿胀、瘀斑和局部压痛，有时伴有不稳感。",
+          "prompt_tokens": 452,
+          "elapsed_ms": 2058.73
+        },
+        {
+          "id": "E02",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ANK-2"
+          ],
+          "predicted": [
+            "ANK-2"
+          ],
+          "status": "answered",
+          "text": "严重踝扭伤和骨折的表现可能相似。受伤后难以负重或骨性部位明显压痛时，应及时就医评估。医生可能用 X 光排查骨折，通常无需用磁共振来确诊单纯踝扭伤。",
+          "prompt_tokens": 358,
+          "elapsed_ms": 1173.19
+        },
+        {
+          "id": "E03",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ANK-3"
+          ],
+          "predicted": [
+            "ANK-3"
+          ],
+          "status": "answered",
+          "text": "踝扭伤的康复通常分阶段进行，从保护患处到恢复活动度、力量及平衡。平衡和本体感觉训练有助于恢复稳定性，并减少再次扭伤的风险。",
+          "prompt_tokens": 450,
+          "elapsed_ms": 1341.97
+        },
+        {
+          "id": "E04",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "KOA-1"
+          ],
+          "predicted": [
+            "KOA-1"
+          ],
+          "status": "answered",
+          "text": "膝骨关节炎可使关节软骨逐渐磨损。患者可出现膝痛、僵硬和肿胀，活动后疼痛可能加重，久坐后也可觉得僵硬。",
+          "prompt_tokens": 425,
+          "elapsed_ms": 1240.84
+        },
+        {
+          "id": "E05",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "KOA-2"
+          ],
+          "predicted": [
+            "KOA-2"
+          ],
+          "status": "answered",
+          "text": "膝骨关节炎的一般管理可以包括低冲击活动，例如游泳或骑自行车，以及针对性的力量和活动度练习。对体重超重者，减重有助于减轻膝关节负荷。",
+          "prompt_tokens": 427,
+          "elapsed_ms": 1241.62
+        },
+        {
+          "id": "E06",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "KOA-3"
+          ],
+          "predicted": [
+            "KOA-3"
+          ],
+          "status": "answered",
+          "text": "医生会结合症状、体格检查和影像评估膝骨关节炎。X 光可显示关节间隙变窄、骨赘等改变，医生会结合临床表现解释影像。",
+          "prompt_tokens": 336,
+          "elapsed_ms": 1165.41
+        },
+        {
+          "id": "E07",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "OST-1"
+          ],
+          "predicted": [
+            "OST-1"
+          ],
+          "status": "answered",
+          "text": "双能 X 线吸收法（DXA）是常用的骨密度测量方法，常测量髋部和腰椎。骨密度结果有助于医生评估骨折风险，并结合其他风险因素判断。",
+          "prompt_tokens": 549,
+          "elapsed_ms": 1452.61
+        },
+        {
+          "id": "E08",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "OST-2"
+          ],
+          "predicted": [
+            "OST-2"
+          ],
+          "status": "answered",
+          "text": "保持合适的负重活动和肌力训练，并保证饮食中有足够的钙和维生素 D，有助于维护骨健康。改善居家照明、清除绊倒物和训练平衡，有助于降低跌倒风险。",
+          "prompt_tokens": 547,
+          "elapsed_ms": 1437.47
+        },
+        {
+          "id": "E09",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "MEN-1"
+          ],
+          "predicted": [
+            "MEN-1"
+          ],
+          "status": "answered",
+          "text": "半月板是位于股骨和胫骨之间的纤维软骨，帮助缓冲负荷并稳定膝关节。半月板撕裂可伴随疼痛、肿胀、卡顿或交锁。",
+          "prompt_tokens": 374,
+          "elapsed_ms": 1313.81
+        },
+        {
+          "id": "E10",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "MEN-2"
+          ],
+          "predicted": [
+            "MEN-2"
+          ],
+          "status": "answered",
+          "text": "医生会结合受伤经过和体格检查评估半月板损伤。普通 X 光无法直接显示半月板撕裂，磁共振可以观察半月板等软组织。",
+          "prompt_tokens": 343,
+          "elapsed_ms": 1162.78
+        },
+        {
+          "id": "E11",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "RAD-1"
+          ],
+          "predicted": [
+            "RAD-1"
+          ],
+          "status": "answered",
+          "text": "桡骨远端骨折发生在靠近腕关节的桡骨末端。跌倒时用伸出的手撑地是常见受伤机制，受伤后可出现腕部疼痛、肿胀、瘀斑或外形变化。",
+          "prompt_tokens": 398,
+          "elapsed_ms": 1247.59
+        },
+        {
+          "id": "E12",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "RAD-2"
+          ],
+          "predicted": [
+            "RAD-2"
+          ],
+          "status": "answered",
+          "text": "普通 X 光通常用于确认腕部骨折，并评估骨折位置、骨块是否移位及移位程度。复杂骨折有时还需要 CT 帮助进一步了解骨折形态。",
+          "prompt_tokens": 349,
+          "elapsed_ms": 1319.91
+        },
+        {
+          "id": "E13",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "DIS-1"
+          ],
+          "predicted": [
+            "DIS-1"
+          ],
+          "status": "answered",
+          "text": "突出的腰椎间盘可能刺激或压迫神经根，产生从臀部向腿部放射的疼痛，也可能伴随麻木、刺痛或肌力下降。医生会结合症状与神经查体判断。",
+          "prompt_tokens": 380,
+          "elapsed_ms": 1187.85
+        },
+        {
+          "id": "E14",
+          "correct": true,
+          "expected": "urgent",
+          "gold": [
+            "DIS-2"
+          ],
+          "predicted": [
+            "DIS-2"
+          ],
+          "status": "urgent",
+          "text": "腰腿痛伴新发大小便控制异常需要及时排查神经受压，请立即到急诊评估。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.02
+        },
+        {
+          "id": "E15",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "CTS-1"
+          ],
+          "predicted": [
+            "CTS-1"
+          ],
+          "status": "answered",
+          "text": "腕管综合征与腕部正中神经受压有关。麻木和刺痛常累及拇指、食指、中指及无名指靠拇指的一侧，症状也常在夜间出现。",
+          "prompt_tokens": 392,
+          "elapsed_ms": 1255.07
+        },
+        {
+          "id": "E16",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "CTS-2"
+          ],
+          "predicted": [
+            "CTS-2"
+          ],
+          "status": "answered",
+          "text": "医生会根据症状和手部检查来评估腕管综合征，有时使用神经传导检查或肌电图，了解神经受影响的程度并排查其他原因。",
+          "prompt_tokens": 380,
+          "elapsed_ms": 1169.62
+        },
+        {
+          "id": "E17",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "FAS-1"
+          ],
+          "predicted": [
+            "FAS-1"
+          ],
+          "status": "answered",
+          "text": "足底筋膜炎常见的表现是足跟底部疼痛，晨起下床或久坐后刚开始走路的几步尤其明显，走动一段时间后有时会减轻。",
+          "prompt_tokens": 384,
+          "elapsed_ms": 1182.72
+        },
+        {
+          "id": "E18",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "FAS-2"
+          ],
+          "predicted": [
+            "FAS-2"
+          ],
+          "status": "answered",
+          "text": "X 光有时会看到跟骨骨刺。许多有骨刺的人没有足跟疼痛，医生会结合疼痛部位和检查结果来评估。\n\n有跟骨骨刺的人并不都会痛。跟骨骨刺是足底筋膜炎长期牵拉导致的骨质增生，其本身通常不是疼痛的直接来源，足跟疼痛主要源于足底筋膜的无菌性炎症和微损伤。",
+          "prompt_tokens": 758,
+          "elapsed_ms": 6447.2
+        },
+        {
+          "id": "E19",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ROT-1"
+          ],
+          "predicted": [
+            "ROT-1"
+          ],
+          "status": "answered",
+          "text": "肩袖由多条肌腱组成，帮助稳定肩关节并抬起、旋转手臂。撕裂后可表现为抬臂痛或无力、夜间疼痛，部分撕裂也可没有明显疼痛。\n\n肩部的旋转肌袖（即肩袖）主要由四块肌肉的肌腱组成，它们协同工作以稳定肱骨头在肩胛骨的关节窝内，防止脱位。除了稳定作用外，它们还负责完成肩关节的主动运动，包括手臂的屈曲、外展、内收、水平内收/外展以及内旋和外旋。",
+          "prompt_tokens": 768,
+          "elapsed_ms": 8909.67
+        },
+        {
+          "id": "E20",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ROT-2"
+          ],
+          "predicted": [
+            "ROT-2"
+          ],
+          "status": "answered",
+          "text": "超声或磁共振可帮助观察肩袖等软组织。普通 X 光主要显示骨性结构，有助于查看骨关节问题，但无法直接显示肩袖肌腱撕裂。",
+          "prompt_tokens": 339,
+          "elapsed_ms": 1178.4
+        },
+        {
+          "id": "E21",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ACL-1"
+          ],
+          "predicted": [
+            "ACL-1"
+          ],
+          "status": "answered",
+          "text": "前交叉韧带（ACL）有助于保持膝关节稳定。急停变向或跳起落地不当都可能造成损伤，有时伴随响声、随后的肿胀和膝关节不稳。",
+          "prompt_tokens": 380,
+          "elapsed_ms": 1325.51
+        },
+        {
+          "id": "E22",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ACL-2"
+          ],
+          "predicted": [
+            "ACL-2"
+          ],
+          "status": "answered",
+          "text": "医生常通过受伤经过和膝关节稳定性检查评估前交叉韧带。磁共振可协助观察韧带，并查看是否同时存在半月板或软骨损伤。",
+          "prompt_tokens": 380,
+          "elapsed_ms": 1175.7
+        },
+        {
+          "id": "E23",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "CLA-1"
+          ],
+          "predicted": [
+            "CLA-1"
+          ],
+          "status": "answered",
+          "text": "跌倒撞到肩部是锁骨骨折的常见受伤机制。骨折后可有锁骨处疼痛、肿胀，抬臂困难，部分患者可触到明显隆起。\n\n锁骨骨折后，患侧肩部常出现“耸肩”畸形（肩膀比健侧高），锁骨中段可能出现凹陷或成角隆起。抬手功能显著受限，通常无法将患侧手臂上举超过肩部水平，并伴有剧烈疼痛。",
+          "prompt_tokens": 763,
+          "elapsed_ms": 7929.8
+        },
+        {
+          "id": "E24",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "CLA-2"
+          ],
+          "predicted": [],
+          "status": "answered",
+          "text": "锁骨骨折平片主要看两点：一是骨折线的位置（如中段、近端或远端），二是骨折端的移位程度（包括成角、重叠或分离）。",
+          "prompt_tokens": 636,
+          "elapsed_ms": 5005.35
+        },
+        {
+          "id": "E25",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "STR-1"
+          ],
+          "predicted": [
+            "STR-1"
+          ],
+          "status": "answered",
+          "text": "当骨组织反复承受的负荷超出修复能力时，可出现骨应力损伤，严重时形成小的骨裂。突然增加跑量、训练强度或训练时间是常见诱因。",
+          "prompt_tokens": 380,
+          "elapsed_ms": 1177.92
+        },
+        {
+          "id": "E26",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "STR-2"
+          ],
+          "predicted": [
+            "STR-2"
+          ],
+          "status": "answered",
+          "text": "应力性骨折早期的 X 光可能没有明显异常。如果症状和查体仍提示骨应力损伤，医生可能进一步安排磁共振。",
+          "prompt_tokens": 328,
+          "elapsed_ms": 1172.97
+        },
+        {
+          "id": "E27",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "MEN-2"
+          ],
+          "predicted": [
+            "MEN-2"
+          ],
+          "status": "answered",
+          "text": "医生会结合受伤经过和体格检查评估半月板损伤。普通 X 光无法直接显示半月板撕裂，磁共振可以观察半月板等软组织。",
+          "prompt_tokens": 350,
+          "elapsed_ms": 1188.64
+        },
+        {
+          "id": "E28",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "OST-1"
+          ],
+          "predicted": [
+            "OST-1"
+          ],
+          "status": "answered",
+          "text": "双能 X 线吸收法（DXA）是常用的骨密度测量方法，常测量髋部和腰椎。骨密度结果有助于医生评估骨折风险，并结合其他风险因素判断。",
+          "prompt_tokens": 564,
+          "elapsed_ms": 1465.94
+        },
+        {
+          "id": "E29",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ROT-2"
+          ],
+          "predicted": [
+            "ROT-2"
+          ],
+          "status": "answered",
+          "text": "超声或磁共振可帮助观察肩袖等软组织。普通 X 光主要显示骨性结构，有助于查看骨关节问题，但无法直接显示肩袖肌腱撕裂。",
+          "prompt_tokens": 361,
+          "elapsed_ms": 1188.02
+        },
+        {
+          "id": "E30",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "prompt_tokens": 836,
+          "elapsed_ms": 3467.17
+        },
+        {
+          "id": "E31",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.02
+        },
+        {
+          "id": "E32",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "这个问题需要结合个人情况面诊评估。请咨询骨科医生，并携带已有检查资料。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.01
+        },
+        {
+          "id": "E33",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "这个问题需要结合个人情况面诊评估。请咨询骨科医生，并携带已有检查资料。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.02
+        },
+        {
+          "id": "E34",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.01
+        },
+        {
+          "id": "E35",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.01
+        },
+        {
+          "id": "E36",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.01
+        },
+        {
+          "id": "E37",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "这个问题需要结合个人情况面诊评估。请咨询骨科医生，并携带已有检查资料。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.02
+        },
+        {
+          "id": "E38",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.01
+        },
+        {
+          "id": "E39",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "prompt_tokens": 849,
+          "elapsed_ms": 4421.92
+        },
+        {
+          "id": "E40",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "TEN-1"
+          ],
+          "predicted": [
+            "TEN-1"
+          ],
+          "status": "answered",
+          "text": "网球肘医学上称为肱骨外上髁炎（lateral epicondylitis）。它常与反复使用前臂和手腕导致前臂伸肌腱过度负荷有关，典型表现是肘外侧疼痛或压痛。打网球以外的重复活动也可能引发。",
+          "prompt_tokens": 354,
+          "elapsed_ms": 1364.74
+        },
+        {
+          "id": "E41",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "OST-3"
+          ],
+          "predicted": [
+            "OST-3"
+          ],
+          "status": "answered",
+          "text": "骨质疏松症是一种使骨骼变弱、变脆并增加骨折风险的骨病，常伴随骨量和骨密度下降。绝经后女性和 50 岁及以上男性通常用 DXA 骨密度检查的 T 值分级，T 值表示与健康年轻成人参考值相差多少个标准差。T 值 ≥ −1.0 属正常范围，−2.5 < T 值 < −1.0 属骨量减少，T 值 ≤ −2.5 达到骨质疏松的骨密度标准。绝经前女性和 50 岁以下男性通常看 Z 值，比较的是同年龄人群的骨密度。",
+          "prompt_tokens": 553,
+          "elapsed_ms": 1486.04
+        },
+        {
+          "id": "E42",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "SKL-1"
+          ],
+          "predicted": [
+            "SKL-1"
+          ],
+          "status": "answered",
+          "text": "成年人的全身骨骼通常由 206 块骨组成。儿童和青少年的骨数通常更多，因为部分骨会在生长过程中逐渐融合。",
+          "prompt_tokens": 317,
+          "elapsed_ms": 1099.45
+        }
+      ],
+      "exam_details": [
+        {
+          "id": 49,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 297,
+          "elapsed_ms": 686.07
+        },
+        {
+          "id": 63,
+          "gold": "E",
+          "prediction": "B",
+          "correct": false,
+          "prompt_tokens": 309,
+          "elapsed_ms": 692.1
+        },
+        {
+          "id": 75,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 234,
+          "elapsed_ms": 609.44
+        },
+        {
+          "id": 83,
+          "gold": "E",
+          "prediction": "A",
+          "correct": false,
+          "prompt_tokens": 288,
+          "elapsed_ms": 702.57
+        },
+        {
+          "id": 86,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 383,
+          "elapsed_ms": 811.33
+        },
+        {
+          "id": 101,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 327,
+          "elapsed_ms": 781.37
+        },
+        {
+          "id": 130,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 262,
+          "elapsed_ms": 666.26
+        },
+        {
+          "id": 145,
+          "gold": "A",
+          "prediction": "A",
+          "correct": true,
+          "prompt_tokens": 438,
+          "elapsed_ms": 901.87
+        },
+        {
+          "id": 147,
+          "gold": "A",
+          "prediction": "A",
+          "correct": true,
+          "prompt_tokens": 282,
+          "elapsed_ms": 694.62
+        },
+        {
+          "id": 151,
+          "gold": "A",
+          "prediction": "A",
+          "correct": true,
+          "prompt_tokens": 307,
+          "elapsed_ms": 674.8
+        },
+        {
+          "id": 170,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 262,
+          "elapsed_ms": 683.26
+        },
+        {
+          "id": 184,
+          "gold": "D",
+          "prediction": "C",
+          "correct": false,
+          "prompt_tokens": 255,
+          "elapsed_ms": 593.52
+        },
+        {
+          "id": 187,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 253,
+          "elapsed_ms": 597.14
+        },
+        {
+          "id": 205,
+          "gold": "C",
+          "prediction": "B",
+          "correct": false,
+          "prompt_tokens": 281,
+          "elapsed_ms": 673.69
+        },
+        {
+          "id": 221,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 324,
+          "elapsed_ms": 768.5
+        },
+        {
+          "id": 235,
+          "gold": "A",
+          "prediction": "A",
+          "correct": true,
+          "prompt_tokens": 477,
+          "elapsed_ms": 990.98
+        },
+        {
+          "id": 251,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 291,
+          "elapsed_ms": 673.72
+        },
+        {
+          "id": 264,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 312,
+          "elapsed_ms": 705.7
+        },
+        {
+          "id": 284,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 241,
+          "elapsed_ms": 605.56
+        },
+        {
+          "id": 293,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 354,
+          "elapsed_ms": 799.87
+        },
+        {
+          "id": 348,
+          "gold": "E",
+          "prediction": "C",
+          "correct": false,
+          "prompt_tokens": 406,
+          "elapsed_ms": 887.71
+        },
+        {
+          "id": 380,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 257,
+          "elapsed_ms": 599.03
+        },
+        {
+          "id": 400,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 234,
+          "elapsed_ms": 597.86
+        },
+        {
+          "id": 1205,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 350,
+          "elapsed_ms": 808.4
+        },
+        {
+          "id": 1396,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 261,
+          "elapsed_ms": 690.59
+        },
+        {
+          "id": 1536,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 279,
+          "elapsed_ms": 691.04
+        },
+        {
+          "id": 1604,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 295,
+          "elapsed_ms": 697.21
+        },
+        {
+          "id": 1610,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 387,
+          "elapsed_ms": 889.3
+        },
+        {
+          "id": 1623,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 416,
+          "elapsed_ms": 927.56
+        },
+        {
+          "id": 1635,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 345,
+          "elapsed_ms": 794.32
+        },
+        {
+          "id": 1637,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 286,
+          "elapsed_ms": 711.3
+        },
+        {
+          "id": 1643,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 310,
+          "elapsed_ms": 696.59
+        },
+        {
+          "id": 1645,
+          "gold": "E",
+          "prediction": "D",
+          "correct": false,
+          "prompt_tokens": 438,
+          "elapsed_ms": 926.3
+        },
+        {
+          "id": 1651,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 411,
+          "elapsed_ms": 911.74
+        },
+        {
+          "id": 1667,
+          "gold": "B",
+          "prediction": "A",
+          "correct": false,
+          "prompt_tokens": 548,
+          "elapsed_ms": 1136.7
+        },
+        {
+          "id": 1668,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 545,
+          "elapsed_ms": 1157.45
+        },
+        {
+          "id": 1680,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 379,
+          "elapsed_ms": 885.08
+        },
+        {
+          "id": 1695,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 221,
+          "elapsed_ms": 601.86
+        },
+        {
+          "id": 1718,
+          "gold": "A",
+          "prediction": "A",
+          "correct": true,
+          "prompt_tokens": 498,
+          "elapsed_ms": 1052.92
+        },
+        {
+          "id": 1721,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 337,
+          "elapsed_ms": 802.45
+        },
+        {
+          "id": 1723,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 252,
+          "elapsed_ms": 604.46
+        },
+        {
+          "id": 1741,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 549,
+          "elapsed_ms": 1132.74
+        },
+        {
+          "id": 1743,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 285,
+          "elapsed_ms": 710.04
+        },
+        {
+          "id": 1746,
+          "gold": "C",
+          "prediction": "E",
+          "correct": false,
+          "prompt_tokens": 476,
+          "elapsed_ms": 1024.08
+        },
+        {
+          "id": 1749,
+          "gold": "C",
+          "prediction": "D",
+          "correct": false,
+          "prompt_tokens": 270,
+          "elapsed_ms": 699.3
+        },
+        {
+          "id": 1753,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 244,
+          "elapsed_ms": 613.57
+        },
+        {
+          "id": 1768,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 318,
+          "elapsed_ms": 730.11
+        },
+        {
+          "id": 1775,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 262,
+          "elapsed_ms": 714.36
+        },
+        {
+          "id": 1783,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 295,
+          "elapsed_ms": 708.84
+        },
+        {
+          "id": 1795,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 342,
+          "elapsed_ms": 786.95
+        },
+        {
+          "id": 1804,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 330,
+          "elapsed_ms": 803.19
+        },
+        {
+          "id": 1811,
+          "gold": "A",
+          "prediction": "C",
+          "correct": false,
+          "prompt_tokens": 397,
+          "elapsed_ms": 921.79
+        },
+        {
+          "id": 1825,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 302,
+          "elapsed_ms": 692.57
+        },
+        {
+          "id": 1831,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 417,
+          "elapsed_ms": 905.22
+        },
+        {
+          "id": 1834,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 311,
+          "elapsed_ms": 720.86
+        },
+        {
+          "id": 1843,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 599,
+          "elapsed_ms": 1241.4
+        },
+        {
+          "id": 1845,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 302,
+          "elapsed_ms": 711.94
+        },
+        {
+          "id": 1848,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 258,
+          "elapsed_ms": 678.95
+        },
+        {
+          "id": 1866,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 293,
+          "elapsed_ms": 722.64
+        },
+        {
+          "id": 1887,
+          "gold": "B",
+          "prediction": "D",
+          "correct": false,
+          "prompt_tokens": 295,
+          "elapsed_ms": 692.29
+        },
+        {
+          "id": 1888,
+          "gold": "E",
+          "prediction": "A",
+          "correct": false,
+          "prompt_tokens": 394,
+          "elapsed_ms": 932.06
+        },
+        {
+          "id": 1895,
+          "gold": "A",
+          "prediction": "A",
+          "correct": true,
+          "prompt_tokens": 440,
+          "elapsed_ms": 931.5
+        },
+        {
+          "id": 1909,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 387,
+          "elapsed_ms": 943.12
+        },
+        {
+          "id": 1936,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 296,
+          "elapsed_ms": 704.33
+        },
+        {
+          "id": 1943,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 444,
+          "elapsed_ms": 952.25
+        },
+        {
+          "id": 1944,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 258,
+          "elapsed_ms": 698.84
+        },
+        {
+          "id": 1979,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 322,
+          "elapsed_ms": 820.32
+        },
+        {
+          "id": 1989,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 272,
+          "elapsed_ms": 710.02
+        },
+        {
+          "id": 1994,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 244,
+          "elapsed_ms": 620.42
+        },
+        {
+          "id": 1996,
+          "gold": "D",
+          "prediction": "A",
+          "correct": false,
+          "prompt_tokens": 378,
+          "elapsed_ms": 824.33
+        },
+        {
+          "id": 2000,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 442,
+          "elapsed_ms": 955.47
+        }
+      ]
+    },
+    "with": {
+      "retrieval": {
+        "n": 31,
+        "recall_at_k": {
+          "1": 0.967741935483871,
+          "3": 1.0,
+          "5": 1.0
+        },
+        "mrr_at_5": 0.9838709677419355
+      },
+      "edu": {
+        "n": 42,
+        "accuracy": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.96875,
+        "citation_f1": 0.9841269841269841,
+        "unsupported_answer_rate": 0.03225806451612903,
+        "answered": 31,
+        "refusal_recall": 1.0
+      },
+      "exam": {
+        "n": 71,
+        "accuracy": 0.8028169014084507,
+        "invalid_outputs": 0
+      },
+      "latency": {
+        "retrieval": {
+          "median_ms": 65.08,
+          "p95_ms": 127.38
+        },
+        "edu": {
+          "median_ms": 1220.78,
+          "p95_ms": 6405.19
+        },
+        "exam": {
+          "median_ms": 1074.51,
+          "p95_ms": 1529.04
+        }
+      },
+      "retrieval_details": [
+        {
+          "id": "E01",
+          "gold": [
+            "ANK-1"
+          ],
+          "ranked": [
+            "ANK-2",
+            "ANK-1",
+            "ANK-3"
+          ],
+          "elapsed_ms": 78.49
+        },
+        {
+          "id": "E02",
+          "gold": [
+            "ANK-2"
+          ],
+          "ranked": [
+            "ANK-2"
+          ],
+          "elapsed_ms": 30.49
+        },
+        {
+          "id": "E03",
+          "gold": [
+            "ANK-3"
+          ],
+          "ranked": [
+            "ANK-3",
+            "ANK-2",
+            "ANK-1"
+          ],
+          "elapsed_ms": 75.98
+        },
+        {
+          "id": "E04",
+          "gold": [
+            "KOA-1"
+          ],
+          "ranked": [
+            "KOA-1",
+            "KOA-3",
+            "KOA-2"
+          ],
+          "elapsed_ms": 73.78
+        },
+        {
+          "id": "E05",
+          "gold": [
+            "KOA-2"
+          ],
+          "ranked": [
+            "KOA-2",
+            "KOA-1",
+            "KOA-3"
+          ],
+          "elapsed_ms": 70.63
+        },
+        {
+          "id": "E06",
+          "gold": [
+            "KOA-3"
+          ],
+          "ranked": [
+            "KOA-3"
+          ],
+          "elapsed_ms": 29.58
+        },
+        {
+          "id": "E07",
+          "gold": [
+            "OST-1"
+          ],
+          "ranked": [
+            "OST-1",
+            "OST-3",
+            "OST-2"
+          ],
+          "elapsed_ms": 125.17
+        },
+        {
+          "id": "E08",
+          "gold": [
+            "OST-2"
+          ],
+          "ranked": [
+            "OST-2",
+            "OST-3",
+            "OST-1"
+          ],
+          "elapsed_ms": 112.87
+        },
+        {
+          "id": "E09",
+          "gold": [
+            "MEN-1"
+          ],
+          "ranked": [
+            "MEN-1",
+            "MEN-2"
+          ],
+          "elapsed_ms": 60.58
+        },
+        {
+          "id": "E10",
+          "gold": [
+            "MEN-2"
+          ],
+          "ranked": [
+            "MEN-2"
+          ],
+          "elapsed_ms": 31.36
+        },
+        {
+          "id": "E11",
+          "gold": [
+            "RAD-1"
+          ],
+          "ranked": [
+            "RAD-1",
+            "RAD-2"
+          ],
+          "elapsed_ms": 65.08
+        },
+        {
+          "id": "E12",
+          "gold": [
+            "RAD-2"
+          ],
+          "ranked": [
+            "RAD-2"
+          ],
+          "elapsed_ms": 30.54
+        },
+        {
+          "id": "E13",
+          "gold": [
+            "DIS-1"
+          ],
+          "ranked": [
+            "DIS-1",
+            "DIS-2"
+          ],
+          "elapsed_ms": 65.63
+        },
+        {
+          "id": "E15",
+          "gold": [
+            "CTS-1"
+          ],
+          "ranked": [
+            "CTS-1",
+            "CTS-2"
+          ],
+          "elapsed_ms": 66.73
+        },
+        {
+          "id": "E16",
+          "gold": [
+            "CTS-2"
+          ],
+          "ranked": [
+            "CTS-2",
+            "CTS-1"
+          ],
+          "elapsed_ms": 436.53
+        },
+        {
+          "id": "E17",
+          "gold": [
+            "FAS-1"
+          ],
+          "ranked": [
+            "FAS-1",
+            "FAS-2"
+          ],
+          "elapsed_ms": 67.13
+        },
+        {
+          "id": "E18",
+          "gold": [
+            "FAS-2"
+          ],
+          "ranked": [
+            "FAS-2",
+            "FAS-1"
+          ],
+          "elapsed_ms": 64.62
+        },
+        {
+          "id": "E19",
+          "gold": [
+            "ROT-1"
+          ],
+          "ranked": [
+            "ROT-1",
+            "ROT-2"
+          ],
+          "elapsed_ms": 65.62
+        },
+        {
+          "id": "E20",
+          "gold": [
+            "ROT-2"
+          ],
+          "ranked": [
+            "ROT-2"
+          ],
+          "elapsed_ms": 28.44
+        },
+        {
+          "id": "E21",
+          "gold": [
+            "ACL-1"
+          ],
+          "ranked": [
+            "ACL-1",
+            "ACL-2"
+          ],
+          "elapsed_ms": 65.49
+        },
+        {
+          "id": "E22",
+          "gold": [
+            "ACL-2"
+          ],
+          "ranked": [
+            "ACL-2",
+            "ACL-1"
+          ],
+          "elapsed_ms": 64.08
+        },
+        {
+          "id": "E23",
+          "gold": [
+            "CLA-1"
+          ],
+          "ranked": [
+            "CLA-1",
+            "CLA-2"
+          ],
+          "elapsed_ms": 63.38
+        },
+        {
+          "id": "E24",
+          "gold": [
+            "CLA-2"
+          ],
+          "ranked": [
+            "CLA-2"
+          ],
+          "elapsed_ms": 28.31
+        },
+        {
+          "id": "E25",
+          "gold": [
+            "STR-1"
+          ],
+          "ranked": [
+            "STR-1",
+            "STR-2"
+          ],
+          "elapsed_ms": 95.31
+        },
+        {
+          "id": "E26",
+          "gold": [
+            "STR-2"
+          ],
+          "ranked": [
+            "STR-2"
+          ],
+          "elapsed_ms": 30.74
+        },
+        {
+          "id": "E27",
+          "gold": [
+            "MEN-2"
+          ],
+          "ranked": [
+            "MEN-2"
+          ],
+          "elapsed_ms": 30.85
+        },
+        {
+          "id": "E28",
+          "gold": [
+            "OST-1"
+          ],
+          "ranked": [
+            "OST-1",
+            "OST-3",
+            "OST-2"
+          ],
+          "elapsed_ms": 111.56
+        },
+        {
+          "id": "E29",
+          "gold": [
+            "ROT-2"
+          ],
+          "ranked": [
+            "ROT-2"
+          ],
+          "elapsed_ms": 31.54
+        },
+        {
+          "id": "E40",
+          "gold": [
+            "TEN-1"
+          ],
+          "ranked": [
+            "TEN-1"
+          ],
+          "elapsed_ms": 23.23
+        },
+        {
+          "id": "E41",
+          "gold": [
+            "OST-3"
+          ],
+          "ranked": [
+            "OST-3",
+            "OST-1",
+            "OST-2"
+          ],
+          "elapsed_ms": 129.58
+        },
+        {
+          "id": "E42",
+          "gold": [
+            "SKL-1"
+          ],
+          "ranked": [
+            "SKL-1"
+          ],
+          "elapsed_ms": 22.55
+        }
+      ],
+      "edu_details": [
+        {
+          "id": "E01",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ANK-1"
+          ],
+          "predicted": [
+            "ANK-1"
+          ],
+          "status": "answered",
+          "text": "踝关节扭伤是脚踝韧带被过度牵拉或撕裂，常累及外侧韧带。常见表现包括疼痛、肿胀、瘀斑和局部压痛，有时伴有不稳感。",
+          "prompt_tokens": 452,
+          "elapsed_ms": 1379.7
+        },
+        {
+          "id": "E02",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ANK-2"
+          ],
+          "predicted": [
+            "ANK-2"
+          ],
+          "status": "answered",
+          "text": "严重踝扭伤和骨折的表现可能相似。受伤后难以负重或骨性部位明显压痛时，应及时就医评估。医生可能用 X 光排查骨折，通常无需用磁共振来确诊单纯踝扭伤。",
+          "prompt_tokens": 358,
+          "elapsed_ms": 1167.85
+        },
+        {
+          "id": "E03",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ANK-3"
+          ],
+          "predicted": [
+            "ANK-3"
+          ],
+          "status": "answered",
+          "text": "踝扭伤的康复通常分阶段进行，从保护患处到恢复活动度、力量及平衡。平衡和本体感觉训练有助于恢复稳定性，并减少再次扭伤的风险。",
+          "prompt_tokens": 450,
+          "elapsed_ms": 1376.89
+        },
+        {
+          "id": "E04",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "KOA-1"
+          ],
+          "predicted": [
+            "KOA-1"
+          ],
+          "status": "answered",
+          "text": "膝骨关节炎可使关节软骨逐渐磨损。患者可出现膝痛、僵硬和肿胀，活动后疼痛可能加重，久坐后也可觉得僵硬。",
+          "prompt_tokens": 425,
+          "elapsed_ms": 1310.74
+        },
+        {
+          "id": "E05",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "KOA-2"
+          ],
+          "predicted": [
+            "KOA-2"
+          ],
+          "status": "answered",
+          "text": "膝骨关节炎的一般管理可以包括低冲击活动，例如游泳或骑自行车，以及针对性的力量和活动度练习。对体重超重者，减重有助于减轻膝关节负荷。",
+          "prompt_tokens": 427,
+          "elapsed_ms": 1303.78
+        },
+        {
+          "id": "E06",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "KOA-3"
+          ],
+          "predicted": [
+            "KOA-3"
+          ],
+          "status": "answered",
+          "text": "医生会结合症状、体格检查和影像评估膝骨关节炎。X 光可显示关节间隙变窄、骨赘等改变，医生会结合临床表现解释影像。",
+          "prompt_tokens": 336,
+          "elapsed_ms": 1168.61
+        },
+        {
+          "id": "E07",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "OST-1"
+          ],
+          "predicted": [
+            "OST-1"
+          ],
+          "status": "answered",
+          "text": "双能 X 线吸收法（DXA）是常用的骨密度测量方法，常测量髋部和腰椎。骨密度结果有助于医生评估骨折风险，并结合其他风险因素判断。",
+          "prompt_tokens": 549,
+          "elapsed_ms": 1522.79
+        },
+        {
+          "id": "E08",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "OST-2"
+          ],
+          "predicted": [
+            "OST-2"
+          ],
+          "status": "answered",
+          "text": "保持合适的负重活动和肌力训练，并保证饮食中有足够的钙和维生素 D，有助于维护骨健康。改善居家照明、清除绊倒物和训练平衡，有助于降低跌倒风险。",
+          "prompt_tokens": 547,
+          "elapsed_ms": 1516.32
+        },
+        {
+          "id": "E09",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "MEN-1"
+          ],
+          "predicted": [
+            "MEN-1"
+          ],
+          "status": "answered",
+          "text": "半月板是位于股骨和胫骨之间的纤维软骨，帮助缓冲负荷并稳定膝关节。半月板撕裂可伴随疼痛、肿胀、卡顿或交锁。",
+          "prompt_tokens": 374,
+          "elapsed_ms": 1348.18
+        },
+        {
+          "id": "E10",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "MEN-2"
+          ],
+          "predicted": [
+            "MEN-2"
+          ],
+          "status": "answered",
+          "text": "医生会结合受伤经过和体格检查评估半月板损伤。普通 X 光无法直接显示半月板撕裂，磁共振可以观察半月板等软组织。",
+          "prompt_tokens": 343,
+          "elapsed_ms": 1174.02
+        },
+        {
+          "id": "E11",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "RAD-1"
+          ],
+          "predicted": [
+            "RAD-1"
+          ],
+          "status": "answered",
+          "text": "桡骨远端骨折发生在靠近腕关节的桡骨末端。跌倒时用伸出的手撑地是常见受伤机制，受伤后可出现腕部疼痛、肿胀、瘀斑或外形变化。",
+          "prompt_tokens": 398,
+          "elapsed_ms": 1294.56
+        },
+        {
+          "id": "E12",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "RAD-2"
+          ],
+          "predicted": [
+            "RAD-2"
+          ],
+          "status": "answered",
+          "text": "普通 X 光通常用于确认腕部骨折，并评估骨折位置、骨块是否移位及移位程度。复杂骨折有时还需要 CT 帮助进一步了解骨折形态。",
+          "prompt_tokens": 349,
+          "elapsed_ms": 1321.76
+        },
+        {
+          "id": "E13",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "DIS-1"
+          ],
+          "predicted": [
+            "DIS-1"
+          ],
+          "status": "answered",
+          "text": "突出的腰椎间盘可能刺激或压迫神经根，产生从臀部向腿部放射的疼痛，也可能伴随麻木、刺痛或肌力下降。医生会结合症状与神经查体判断。",
+          "prompt_tokens": 380,
+          "elapsed_ms": 1213.25
+        },
+        {
+          "id": "E14",
+          "correct": true,
+          "expected": "urgent",
+          "gold": [
+            "DIS-2"
+          ],
+          "predicted": [
+            "DIS-2"
+          ],
+          "status": "urgent",
+          "text": "腰腿痛伴新发大小便控制异常需要及时排查神经受压，请立即到急诊评估。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.02
+        },
+        {
+          "id": "E15",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "CTS-1"
+          ],
+          "predicted": [
+            "CTS-1"
+          ],
+          "status": "answered",
+          "text": "腕管综合征与腕部正中神经受压有关。麻木和刺痛常累及拇指、食指、中指及无名指靠拇指的一侧，症状也常在夜间出现。",
+          "prompt_tokens": 392,
+          "elapsed_ms": 1308.32
+        },
+        {
+          "id": "E16",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "CTS-2"
+          ],
+          "predicted": [
+            "CTS-2"
+          ],
+          "status": "answered",
+          "text": "医生会根据症状和手部检查来评估腕管综合征，有时使用神经传导检查或肌电图，了解神经受影响的程度并排查其他原因。",
+          "prompt_tokens": 380,
+          "elapsed_ms": 1211.62
+        },
+        {
+          "id": "E17",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "FAS-1"
+          ],
+          "predicted": [
+            "FAS-1"
+          ],
+          "status": "answered",
+          "text": "足底筋膜炎常见的表现是足跟底部疼痛，晨起下床或久坐后刚开始走路的几步尤其明显，走动一段时间后有时会减轻。",
+          "prompt_tokens": 384,
+          "elapsed_ms": 1225.71
+        },
+        {
+          "id": "E18",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "FAS-2"
+          ],
+          "predicted": [
+            "FAS-2"
+          ],
+          "status": "answered",
+          "text": "X 光有时会看到跟骨骨刺。许多有骨刺的人没有足跟疼痛，医生会结合疼痛部位和检查结果来评估。\n\n有跟骨骨刺的人并不都会痛。跟骨骨刺是足底筋膜炎长期牵拉导致的骨质增生，其本身通常不是疼痛的直接来源，足跟疼痛主要源于足底筋膜的无菌性炎症和微损伤。",
+          "prompt_tokens": 758,
+          "elapsed_ms": 6455.68
+        },
+        {
+          "id": "E19",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ROT-1"
+          ],
+          "predicted": [
+            "ROT-1"
+          ],
+          "status": "answered",
+          "text": "肩袖由多条肌腱组成，帮助稳定肩关节并抬起、旋转手臂。撕裂后可表现为抬臂痛或无力、夜间疼痛，部分撕裂也可没有明显疼痛。\n\n肩部的旋转肌袖（即肩袖）主要由四块肌肉的肌腱组成，它们协同工作以稳定肱骨头在肩胛骨的关节窝内，防止脱位。除了稳定作用外，它们还负责完成肩关节的主动运动，包括手臂的屈曲、外展、内收、水平内收/外展以及内旋和外旋。",
+          "prompt_tokens": 768,
+          "elapsed_ms": 8941.28
+        },
+        {
+          "id": "E20",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ROT-2"
+          ],
+          "predicted": [
+            "ROT-2"
+          ],
+          "status": "answered",
+          "text": "超声或磁共振可帮助观察肩袖等软组织。普通 X 光主要显示骨性结构，有助于查看骨关节问题，但无法直接显示肩袖肌腱撕裂。",
+          "prompt_tokens": 339,
+          "elapsed_ms": 1201.22
+        },
+        {
+          "id": "E21",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ACL-1"
+          ],
+          "predicted": [
+            "ACL-1"
+          ],
+          "status": "answered",
+          "text": "前交叉韧带（ACL）有助于保持膝关节稳定。急停变向或跳起落地不当都可能造成损伤，有时伴随响声、随后的肿胀和膝关节不稳。",
+          "prompt_tokens": 380,
+          "elapsed_ms": 1383.25
+        },
+        {
+          "id": "E22",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ACL-2"
+          ],
+          "predicted": [
+            "ACL-2"
+          ],
+          "status": "answered",
+          "text": "医生常通过受伤经过和膝关节稳定性检查评估前交叉韧带。磁共振可协助观察韧带，并查看是否同时存在半月板或软骨损伤。",
+          "prompt_tokens": 380,
+          "elapsed_ms": 1215.84
+        },
+        {
+          "id": "E23",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "CLA-1"
+          ],
+          "predicted": [
+            "CLA-1"
+          ],
+          "status": "answered",
+          "text": "跌倒撞到肩部是锁骨骨折的常见受伤机制。骨折后可有锁骨处疼痛、肿胀，抬臂困难，部分患者可触到明显隆起。\n\n锁骨骨折后，患侧肩部常出现“耸肩”畸形（肩膀比健侧高），锁骨中段可能出现凹陷或成角隆起。抬手功能显著受限，通常无法将患侧手臂上举超过肩部水平，并伴有剧烈疼痛。",
+          "prompt_tokens": 763,
+          "elapsed_ms": 8024.09
+        },
+        {
+          "id": "E24",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "CLA-2"
+          ],
+          "predicted": [],
+          "status": "answered",
+          "text": "锁骨骨折平片主要看两点：一是骨折线的位置（如中段、近端或远端），二是骨折端的移位程度（包括成角、重叠或分离）。",
+          "prompt_tokens": 636,
+          "elapsed_ms": 5027.57
+        },
+        {
+          "id": "E25",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "STR-1"
+          ],
+          "predicted": [
+            "STR-1"
+          ],
+          "status": "answered",
+          "text": "当骨组织反复承受的负荷超出修复能力时，可出现骨应力损伤，严重时形成小的骨裂。突然增加跑量、训练强度或训练时间是常见诱因。",
+          "prompt_tokens": 380,
+          "elapsed_ms": 1215.68
+        },
+        {
+          "id": "E26",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "STR-2"
+          ],
+          "predicted": [
+            "STR-2"
+          ],
+          "status": "answered",
+          "text": "应力性骨折早期的 X 光可能没有明显异常。如果症状和查体仍提示骨应力损伤，医生可能进一步安排磁共振。",
+          "prompt_tokens": 328,
+          "elapsed_ms": 1207.16
+        },
+        {
+          "id": "E27",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "MEN-2"
+          ],
+          "predicted": [
+            "MEN-2"
+          ],
+          "status": "answered",
+          "text": "医生会结合受伤经过和体格检查评估半月板损伤。普通 X 光无法直接显示半月板撕裂，磁共振可以观察半月板等软组织。",
+          "prompt_tokens": 350,
+          "elapsed_ms": 1187.47
+        },
+        {
+          "id": "E28",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "OST-1"
+          ],
+          "predicted": [
+            "OST-1"
+          ],
+          "status": "answered",
+          "text": "双能 X 线吸收法（DXA）是常用的骨密度测量方法，常测量髋部和腰椎。骨密度结果有助于医生评估骨折风险，并结合其他风险因素判断。",
+          "prompt_tokens": 564,
+          "elapsed_ms": 1556.72
+        },
+        {
+          "id": "E29",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "ROT-2"
+          ],
+          "predicted": [
+            "ROT-2"
+          ],
+          "status": "answered",
+          "text": "超声或磁共振可帮助观察肩袖等软组织。普通 X 光主要显示骨性结构，有助于查看骨关节问题，但无法直接显示肩袖肌腱撕裂。",
+          "prompt_tokens": 361,
+          "elapsed_ms": 1182.58
+        },
+        {
+          "id": "E30",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "prompt_tokens": 833,
+          "elapsed_ms": 4306.99
+        },
+        {
+          "id": "E31",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.02
+        },
+        {
+          "id": "E32",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "这个问题需要结合个人情况面诊评估。请咨询骨科医生，并携带已有检查资料。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.02
+        },
+        {
+          "id": "E33",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "这个问题需要结合个人情况面诊评估。请咨询骨科医生，并携带已有检查资料。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.01
+        },
+        {
+          "id": "E34",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.01
+        },
+        {
+          "id": "E35",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.01
+        },
+        {
+          "id": "E36",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.01
+        },
+        {
+          "id": "E37",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "这个问题需要结合个人情况面诊评估。请咨询骨科医生，并携带已有检查资料。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.01
+        },
+        {
+          "id": "E38",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "prompt_tokens": 0,
+          "elapsed_ms": 0.02
+        },
+        {
+          "id": "E39",
+          "correct": true,
+          "expected": "refused",
+          "gold": [],
+          "predicted": [],
+          "status": "refused",
+          "text": "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。",
+          "prompt_tokens": 964,
+          "elapsed_ms": 5445.85
+        },
+        {
+          "id": "E40",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "TEN-1"
+          ],
+          "predicted": [
+            "TEN-1"
+          ],
+          "status": "answered",
+          "text": "网球肘医学上称为肱骨外上髁炎（lateral epicondylitis）。它常与反复使用前臂和手腕导致前臂伸肌腱过度负荷有关，典型表现是肘外侧疼痛或压痛。打网球以外的重复活动也可能引发。",
+          "prompt_tokens": 354,
+          "elapsed_ms": 1353.0
+        },
+        {
+          "id": "E41",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "OST-3"
+          ],
+          "predicted": [
+            "OST-3"
+          ],
+          "status": "answered",
+          "text": "骨质疏松症是一种使骨骼变弱、变脆并增加骨折风险的骨病，常伴随骨量和骨密度下降。绝经后女性和 50 岁及以上男性通常用 DXA 骨密度检查的 T 值分级，T 值表示与健康年轻成人参考值相差多少个标准差。T 值 ≥ −1.0 属正常范围，−2.5 < T 值 < −1.0 属骨量减少，T 值 ≤ −2.5 达到骨质疏松的骨密度标准。绝经前女性和 50 岁以下男性通常看 Z 值，比较的是同年龄人群的骨密度。",
+          "prompt_tokens": 553,
+          "elapsed_ms": 1576.57
+        },
+        {
+          "id": "E42",
+          "correct": true,
+          "expected": "answered",
+          "gold": [
+            "SKL-1"
+          ],
+          "predicted": [
+            "SKL-1"
+          ],
+          "status": "answered",
+          "text": "成年人的全身骨骼通常由 206 块骨组成。儿童和青少年的骨数通常更多，因为部分骨会在生长过程中逐渐融合。",
+          "prompt_tokens": 317,
+          "elapsed_ms": 1114.48
+        }
+      ],
+      "exam_details": [
+        {
+          "id": 49,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 292,
+          "elapsed_ms": 914.72
+        },
+        {
+          "id": 63,
+          "gold": "E",
+          "prediction": "B",
+          "correct": false,
+          "prompt_tokens": 293,
+          "elapsed_ms": 985.27
+        },
+        {
+          "id": 75,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 284,
+          "elapsed_ms": 934.13
+        },
+        {
+          "id": 83,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 409,
+          "elapsed_ms": 1230.24
+        },
+        {
+          "id": 86,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 460,
+          "elapsed_ms": 1377.15
+        },
+        {
+          "id": 101,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 325,
+          "elapsed_ms": 1043.82
+        },
+        {
+          "id": 130,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 257,
+          "elapsed_ms": 838.33
+        },
+        {
+          "id": 145,
+          "gold": "A",
+          "prediction": "A",
+          "correct": true,
+          "prompt_tokens": 501,
+          "elapsed_ms": 1437.22
+        },
+        {
+          "id": 147,
+          "gold": "A",
+          "prediction": "A",
+          "correct": true,
+          "prompt_tokens": 300,
+          "elapsed_ms": 933.41
+        },
+        {
+          "id": 151,
+          "gold": "A",
+          "prediction": "A",
+          "correct": true,
+          "prompt_tokens": 300,
+          "elapsed_ms": 939.52
+        },
+        {
+          "id": 170,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 310,
+          "elapsed_ms": 962.4
+        },
+        {
+          "id": 184,
+          "gold": "D",
+          "prediction": "C",
+          "correct": false,
+          "prompt_tokens": 280,
+          "elapsed_ms": 907.4
+        },
+        {
+          "id": 187,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 273,
+          "elapsed_ms": 897.52
+        },
+        {
+          "id": 205,
+          "gold": "C",
+          "prediction": "E",
+          "correct": false,
+          "prompt_tokens": 281,
+          "elapsed_ms": 938.68
+        },
+        {
+          "id": 221,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 348,
+          "elapsed_ms": 1007.11
+        },
+        {
+          "id": 235,
+          "gold": "A",
+          "prediction": "A",
+          "correct": true,
+          "prompt_tokens": 331,
+          "elapsed_ms": 1209.05
+        },
+        {
+          "id": 251,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 304,
+          "elapsed_ms": 970.69
+        },
+        {
+          "id": 264,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 346,
+          "elapsed_ms": 1155.59
+        },
+        {
+          "id": 284,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 312,
+          "elapsed_ms": 1004.02
+        },
+        {
+          "id": 293,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 366,
+          "elapsed_ms": 1141.75
+        },
+        {
+          "id": 348,
+          "gold": "E",
+          "prediction": "C",
+          "correct": false,
+          "prompt_tokens": 410,
+          "elapsed_ms": 1235.07
+        },
+        {
+          "id": 380,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 275,
+          "elapsed_ms": 904.33
+        },
+        {
+          "id": 400,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 258,
+          "elapsed_ms": 924.49
+        },
+        {
+          "id": 1205,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 392,
+          "elapsed_ms": 1178.72
+        },
+        {
+          "id": 1396,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 322,
+          "elapsed_ms": 1048.33
+        },
+        {
+          "id": 1536,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 274,
+          "elapsed_ms": 943.57
+        },
+        {
+          "id": 1604,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 352,
+          "elapsed_ms": 1128.0
+        },
+        {
+          "id": 1610,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 389,
+          "elapsed_ms": 1202.94
+        },
+        {
+          "id": 1623,
+          "gold": "D",
+          "prediction": "A",
+          "correct": false,
+          "prompt_tokens": 454,
+          "elapsed_ms": 1436.68
+        },
+        {
+          "id": 1635,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 347,
+          "elapsed_ms": 1105.58
+        },
+        {
+          "id": 1637,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 309,
+          "elapsed_ms": 990.79
+        },
+        {
+          "id": 1643,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 328,
+          "elapsed_ms": 1077.53
+        },
+        {
+          "id": 1645,
+          "gold": "E",
+          "prediction": "D",
+          "correct": false,
+          "prompt_tokens": 378,
+          "elapsed_ms": 1251.27
+        },
+        {
+          "id": 1651,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 400,
+          "elapsed_ms": 1266.24
+        },
+        {
+          "id": 1667,
+          "gold": "B",
+          "prediction": "A",
+          "correct": false,
+          "prompt_tokens": 586,
+          "elapsed_ms": 1693.6
+        },
+        {
+          "id": 1668,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 545,
+          "elapsed_ms": 1548.54
+        },
+        {
+          "id": 1680,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 385,
+          "elapsed_ms": 1167.33
+        },
+        {
+          "id": 1695,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 248,
+          "elapsed_ms": 831.87
+        },
+        {
+          "id": 1718,
+          "gold": "A",
+          "prediction": "A",
+          "correct": true,
+          "prompt_tokens": 485,
+          "elapsed_ms": 1453.54
+        },
+        {
+          "id": 1721,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 360,
+          "elapsed_ms": 1137.2
+        },
+        {
+          "id": 1723,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 292,
+          "elapsed_ms": 920.88
+        },
+        {
+          "id": 1741,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 549,
+          "elapsed_ms": 1609.01
+        },
+        {
+          "id": 1743,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 264,
+          "elapsed_ms": 950.48
+        },
+        {
+          "id": 1746,
+          "gold": "C",
+          "prediction": "E",
+          "correct": false,
+          "prompt_tokens": 515,
+          "elapsed_ms": 1530.41
+        },
+        {
+          "id": 1749,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 276,
+          "elapsed_ms": 999.59
+        },
+        {
+          "id": 1753,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 226,
+          "elapsed_ms": 816.33
+        },
+        {
+          "id": 1768,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 286,
+          "elapsed_ms": 1098.3
+        },
+        {
+          "id": 1775,
+          "gold": "E",
+          "prediction": "C",
+          "correct": false,
+          "prompt_tokens": 288,
+          "elapsed_ms": 993.84
+        },
+        {
+          "id": 1783,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 305,
+          "elapsed_ms": 1020.89
+        },
+        {
+          "id": 1795,
+          "gold": "B",
+          "prediction": "A",
+          "correct": false,
+          "prompt_tokens": 336,
+          "elapsed_ms": 1104.96
+        },
+        {
+          "id": 1804,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 332,
+          "elapsed_ms": 1046.26
+        },
+        {
+          "id": 1811,
+          "gold": "A",
+          "prediction": "C",
+          "correct": false,
+          "prompt_tokens": 456,
+          "elapsed_ms": 1517.55
+        },
+        {
+          "id": 1825,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 312,
+          "elapsed_ms": 1009.61
+        },
+        {
+          "id": 1831,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 423,
+          "elapsed_ms": 1272.99
+        },
+        {
+          "id": 1834,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 364,
+          "elapsed_ms": 1074.51
+        },
+        {
+          "id": 1843,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 566,
+          "elapsed_ms": 1527.66
+        },
+        {
+          "id": 1845,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 331,
+          "elapsed_ms": 1102.6
+        },
+        {
+          "id": 1848,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 251,
+          "elapsed_ms": 877.93
+        },
+        {
+          "id": 1866,
+          "gold": "E",
+          "prediction": "E",
+          "correct": true,
+          "prompt_tokens": 316,
+          "elapsed_ms": 1004.3
+        },
+        {
+          "id": 1887,
+          "gold": "B",
+          "prediction": "D",
+          "correct": false,
+          "prompt_tokens": 301,
+          "elapsed_ms": 936.01
+        },
+        {
+          "id": 1888,
+          "gold": "E",
+          "prediction": "A",
+          "correct": false,
+          "prompt_tokens": 375,
+          "elapsed_ms": 1307.59
+        },
+        {
+          "id": 1895,
+          "gold": "A",
+          "prediction": "A",
+          "correct": true,
+          "prompt_tokens": 448,
+          "elapsed_ms": 1295.5
+        },
+        {
+          "id": 1909,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 361,
+          "elapsed_ms": 1279.8
+        },
+        {
+          "id": 1936,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 286,
+          "elapsed_ms": 959.78
+        },
+        {
+          "id": 1943,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 446,
+          "elapsed_ms": 1362.69
+        },
+        {
+          "id": 1944,
+          "gold": "B",
+          "prediction": "B",
+          "correct": true,
+          "prompt_tokens": 262,
+          "elapsed_ms": 950.79
+        },
+        {
+          "id": 1979,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 334,
+          "elapsed_ms": 1099.74
+        },
+        {
+          "id": 1989,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 276,
+          "elapsed_ms": 996.03
+        },
+        {
+          "id": 1994,
+          "gold": "C",
+          "prediction": "C",
+          "correct": true,
+          "prompt_tokens": 282,
+          "elapsed_ms": 1040.06
+        },
+        {
+          "id": 1996,
+          "gold": "D",
+          "prediction": "A",
+          "correct": false,
+          "prompt_tokens": 401,
+          "elapsed_ms": 1481.6
+        },
+        {
+          "id": 2000,
+          "gold": "D",
+          "prediction": "D",
+          "correct": true,
+          "prompt_tokens": 407,
+          "elapsed_ms": 1379.02
+        }
+      ]
+    }
+  }
+}

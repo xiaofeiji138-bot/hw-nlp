@@ -1,6 +1,6 @@
 # 骨科问答
 
-基于本地 Qwen3-Embedding-0.6B 和 Qwen3.5-9B 的中文骨科健康科普系统。支持多轮追问、长笔记、可展开的原文引用及无法可靠作答时的拒答。
+基于本地 Qwen3-Embedding-0.6B、Qwen3-Reranker-0.6B 和 Qwen3.5-9B 的中文骨科健康科普系统。支持多轮追问、长笔记、可展开的原文引用及无法可靠作答时的拒答。
 
 **课程提交**　sx · jxy · 方向 01 NLP
 
@@ -9,7 +9,7 @@
 ## 运行环境
 
 - Apple 芯片 Mac，Python 3.12，Node.js 20.19+ 或 22.12+，Git。实验使用 Apple M5 和 16 GB 内存。
-- 首次运行需下载 CMB-Exam、约 6.7 GB 的模型文件和前端 npm 依赖。前端资源由本机编译和提供。之后可在本机离线运行。
+- 首次运行需下载 CMB-Exam、约 7 GB 的模型文件和前端 npm 依赖。前端资源由本机编译和提供。之后可在本机离线运行。
 - Demo 使用 FastAPI，浏览器对话与笔记仅保存在当前会话内。适用范围为课程科普演示，个体诊断和治疗请咨询医生。
 
 ## 安装与启动
@@ -28,6 +28,8 @@ python -m ortho.data
 
 从早期作业版本升级或更新 `sources/evidence.json` 后，运行 `python -m ortho.data` 重建 `data/ortho-qwen3.sqlite`，然后重启 Demo。
 
+重排对候选段落实时打分，现有 Qwen3 向量索引可以直接使用。升级后首次启动会下载约 335 MB 的重排权重。
+
 侧栏支持选取 UTF-8 的 TXT 或 Markdown 笔记。模型输入和生成合计上限为 40,960 tokens，网页会显示每轮实际模型输入量。超过预算时先移除最早的完整对话，仍超预算时提示缩短本轮输入。
 
 ## 复现实验
@@ -40,6 +42,9 @@ python -m ortho.ask "骨密度检查一般测哪里？"
 python -m ortho.evaluate
 python -m ortho.plot
 
+# 保持其余配置相同，对比开启和关闭重排
+python -m ortho.rerank_ablation --output experiments/reranker-ablation.json
+
 # 可选 QLoRA 引用选择微调
 python -m ortho.train --iters 60
 ORTHO_ADAPTER=data/adapters-qwen35-9b python -m ortho.ask "腕管综合征影响哪条神经？"
@@ -47,7 +52,7 @@ ORTHO_ADAPTER=data/adapters-qwen35-9b python -m ortho.ask "腕管综合征影响
 
 可用 `--section edu|exam|long` 单跑评估，用 `--output 路径` 保存独立结果。复现提交的主实验时请使用默认模型，且不设置 `ORTHO_ADAPTER`。图中的人工复核记录对应随代码提交的默认模型输出。
 
-科普回归集在作业报告的 39 题基础上增加了网球肘、骨质疏松 T 值和人体骨骼数量三题。报告和随附实验结果记录的是知识库扩充和网页引入模型知识补充之前的测量。
+`ortho.evaluate` 比较稀疏基线与关闭重排的混合检索。报告保留了早期 39 题实验，并单列当前版本的重排消融。后者使用扩充后的 42 道科普题和 71 道 CMB 单选题，保存逐题结果和延迟。[重排实验数据](experiments/reranker-ablation.json)
 
 如已下载固定版本 CMB，可用 `python -m ortho.data --source /路径/CMB` 建库。原始数据、SQLite 索引、缓存与模型权重均由脚本获取和构建。
 
@@ -56,6 +61,7 @@ ORTHO_ADAPTER=data/adapters-qwen35-9b python -m ortho.ask "腕管综合征影响
 | 路径 | 内容 |
 | --- | --- |
 | `ortho/data.py`、`ortho/embedding.py`、`ortho/retrieval.py` | 固定数据版本、清洗、分块、Qwen 向量索引与混合检索 |
+| `ortho/reranker.py`、`ortho/rerank_ablation.py` | 二次重排与配对消融实验 |
 | `ortho/rag.py`、`ortho/llm.py` | 多轮检索、模型推理、引用选择与上下文预算 |
 | `sources/` | AAOS、NIH 与 OpenStax 的中文科普要点、人工参考引文和评估题 |
 | `ortho/train.py`、`ortho/evaluate.py` | 可选 QLoRA 与可复现实验 |
@@ -69,3 +75,4 @@ ORTHO_ADAPTER=data/adapters-qwen35-9b python -m ortho.ask "腕管综合征影响
 - 科普知识摘要逐条附原始链接。[AAOS OrthoInfo](https://www.orthoinfo.org/) · [NIH NIAMS](https://www.niams.nih.gov/) · [OpenStax《解剖学与生理学》](https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system)
 - 问答生成使用 Qwen3.5-9B 的 MLX 4-bit 版本。[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3.5-9B) · [量化权重](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit)
 - 语义检索使用 Qwen3-Embedding-0.6B 的 MLX 8-bit 版本。[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) · [量化权重](https://huggingface.co/mlx-community/Qwen3-Embedding-0.6B-8bit)
+- 二次重排使用 Qwen3-Reranker-0.6B 的 MLX 4-bit 版本。[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) · [固定权重](https://huggingface.co/mlx-community/Qwen3-Reranker-0.6B-4bit/tree/5f324548f1d20c2b5a450f126fc6ef2fb1126524)

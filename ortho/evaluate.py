@@ -96,7 +96,7 @@ def main():
     parser.add_argument("--section", choices=["all", "edu", "exam", "long"], default="all")
     parser.add_argument("--output", default=EXPERIMENTS / "results.json", type=type(EXPERIMENTS))
     args = parser.parse_args()
-    assistant = Assistant()
+    assistant = Assistant(rerank=False)
     rows = json.loads((SOURCES / "eval-edu.json").read_text(encoding="utf-8"))
     override = bool(os.getenv("ORTHO_MODEL"))
     result = {"model": "ORTHO_MODEL override" if override else MODEL,
