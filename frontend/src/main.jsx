@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
-import { AnatomyMark, AtlasBackground, AtlasPlate } from "./anatomy"
+import { AnatomyMark, AtlasBackground, AtlasBoard } from "./anatomy"
 import { Answer } from "./answer"
 import { readChat, sectionId, sectionNames } from "./chat"
 import { loadHistory, saveHistoryTurn } from "./history"
@@ -8,10 +8,10 @@ import { SkeletonAtlas } from "./skeleton-atlas"
 import "./style.css"
 
 const examples = [
-  ["运动与康复", "膝骨关节炎有哪些低冲击活动？"],
-  ["影像检查", "普通 X 光能直接看到半月板损伤吗？"],
-  ["骨密度", "骨密度检查一般测哪里？"],
-  ["腰椎", "腰椎间盘突出为什么会引起腿痛？"],
+  ["运动与康复", "膝骨关节炎有哪些低冲击活动？", "knee"],
+  ["影像检查", "普通 X 光能直接看到半月板损伤吗？", "meniscus"],
+  ["骨密度", "骨密度检查一般测哪里？", "density"],
+  ["腰椎", "腰椎间盘突出为什么会引起腿痛？", "spine"],
 ]
 
 function savePreference(key, value) {
@@ -155,19 +155,25 @@ function chronological(left, right) {
 }
 
 function Intro({ onQuestion, compact, busy }) {
+  const [figure, setFigure] = useState("knee")
   return (
-    <div className={`intro editor-grid ${compact ? "compact" : ""}`}>
+    <div className={`intro ${compact ? "editor-grid compact" : "atlas-spread"}`}>
       <div className="intro-copy">
         {!compact && <>
+          <p className="kicker" aria-hidden="true"><span>N° 01</span>循证骨科图谱</p>
           <h1>骨科问答</h1>
           <p className="lede">从临床问题读到证据。查阅常见损伤、影像检查与康复资料。</p>
         </>}
         <section className="question-index" aria-labelledby="example-title">
           <h2 id="example-title">{compact ? "常见问题" : "从临床问题开始"}</h2>
           <ul>
-            {examples.map(([topic, question]) => (
+            {examples.map(([topic, question, id], index) => (
               <li key={question}>
-                <button type="button" aria-label={question} disabled={busy} onClick={() => onQuestion(question)}>
+                <button type="button" aria-label={question} disabled={busy} data-figure={id}
+                  className={!compact && figure === id ? "is-linked" : undefined}
+                  onMouseEnter={() => setFigure(id)} onFocus={() => setFigure(id)}
+                  onClick={() => onQuestion(question)}>
+                  <span className="example-index" aria-hidden="true">0{index + 1}</span>
                   <span className="example-topic">{topic}</span>
                   <span>{question}</span>
                   <span className="question-arrow" aria-hidden="true">↗</span>
@@ -177,13 +183,7 @@ function Intro({ onQuestion, compact, busy }) {
           </ul>
         </section>
       </div>
-      {!compact && (
-        <aside className="intro-rail" aria-label="引用说明">
-          <AtlasPlate />
-          <h2>参考来源</h2>
-          <p>提问后，正文脚注会指向对应的来源与证据摘录。</p>
-        </aside>
-      )}
+      {!compact && <AtlasBoard active={figure} />}
     </div>
   )
 }

@@ -21,12 +21,27 @@ with sync_playwright() as playwright:
 
     expect(page.get_by_role("heading", name="骨科问答", level=1)).to_be_visible()
     motion = page.locator(".atlas-background")
+    board = page.get_by_role("complementary", name="引用说明")
+    rings = board.locator(".plate-rings")
+    stroke = board.locator(".plate-figure .draw").first
+    expect(board).to_have_attribute("data-plate", "knee")
     expect(motion).to_have_css("animation-name", "atlas-drift")
+    expect(rings).to_have_css("animation-name", "plate-breathe")
+    expect(stroke).to_have_css("animation-name", "plate-draw")
+    page.get_by_role("button", name="普通 X 光能直接看到半月板损伤吗？").hover()
+    expect(board).to_have_attribute("data-plate", "meniscus")
+    page.get_by_role("button", name="腰椎间盘突出为什么会引起腿痛？").focus()
+    expect(board).to_have_attribute("data-plate", "spine")
+    expect(board.locator(".plate-legend [aria-current]")).to_contain_text("神经根")
     page.get_by_role("button", name="暂停背景").click()
     expect(motion).to_have_css("animation-play-state", "paused")
+    expect(rings).to_have_css("animation-play-state", "paused")
+    expect(stroke).to_have_css("animation-name", "none")
     page.get_by_role("button", name="播放背景").click()
     page.emulate_media(reduced_motion="reduce")
     expect(motion).to_have_css("animation-name", "none")
+    expect(rings).to_have_css("animation-name", "none")
+    expect(stroke).to_have_css("animation-name", "none")
     page.emulate_media(reduced_motion="no-preference")
     page.get_by_role("button", name="切换 X 光深色主题").click()
     expect(page.locator("html")).to_have_attribute("data-theme", "dark")
@@ -57,6 +72,7 @@ with sync_playwright() as playwright:
     expect(streaming).not_to_be_empty(timeout=30000)
     expect(page.locator(".entry.answered").first).to_contain_text("游泳", timeout=30000)
     expect(page.locator(".entry.answered").first.get_by_role("heading", name="康复")).to_be_visible()
+    expect(page.locator(".entry.answered .answer-section p").first).to_have_css("animation-name", "none")
 
     page.get_by_role("textbox", name="输入骨科问题").fill("那拍平片一般能看到哪些改变？")
     page.get_by_role("button", name="发送").click()
@@ -72,6 +88,7 @@ with sync_playwright() as playwright:
     expect(answer.locator(".citation-connector path")).to_be_visible()
     source = answer.get_by_role("link", name="膝骨关节炎的 X 光评估")
     expect(source).to_have_attribute("href", "https://www.orthoinfo.org/bodypart/kneelower-leg/arthritis-of-the-knee/")
+    page.wait_for_timeout(600)
     page.screenshot(path=str(root / "docs" / "demo.png"), full_page=True)
 
     page.set_viewport_size({"width": 390, "height": 844})
@@ -82,6 +99,8 @@ with sync_playwright() as playwright:
 
     page.get_by_role("button", name="新建对话").click()
     expect(page.get_by_role("heading", name="骨科问答", level=1)).to_be_visible()
+    expect(board).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth")
     history = page.get_by_role("region", name="历史问题")
     first_question = "膝骨关节炎有哪些低冲击活动？"
     followup = "那拍平片一般能看到哪些改变？"
@@ -143,4 +162,4 @@ with sync_playwright() as playwright:
     page.get_by_role("button", name="发送").click()
     expect(page.get_by_role("alert")).to_contain_text("无法连接本机问答服务")
     expect(page.get_by_role("textbox", name="输入骨科问题")).to_have_value("骨密度检查一般测哪里？")
-    print("Verified React launch, background controls, reduced motion, persistent themes, streaming sections, citation links, mobile fallback, refusal, urgent messages and retry.")
+    print("Verified React launch, atlas plates, background controls, reduced motion, persistent themes, streaming sections, citation links, mobile fallback, refusal, urgent messages and retry.")

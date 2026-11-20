@@ -2,7 +2,9 @@
   margin-top: 22px;
   scroll-margin-top: 12px;
   border: 1px solid var(--line);
-  background: var(--sheet);
+  background: var(--sheet-glass, var(--sheet));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 .skeleton-heading {
   display: flex;

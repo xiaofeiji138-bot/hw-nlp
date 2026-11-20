@@ -62,7 +62,7 @@ function Confidence({ turn }) {
 export function Answer({ turn }) {
   const frame = useRef(null)
   const [active, setActive] = useState(null)
-  const [path, setPath] = useState("")
+  const [link, setLink] = useState(null)
 
   // Draw in the frame's coordinate space so connectors follow wrapping and resizing.
   useLayoutEffect(() => {
@@ -83,7 +83,9 @@ export function Answer({ turn }) {
       const startBend = Math.max(x1, bodyEdge + 2)
       const mid = (startBend + x2) / 2
       // Run past the end of the paragraph first. The bend stays in the column gutter.
-      setPath(x2 > startBend ? `M ${x1} ${y1} H ${startBend} C ${mid} ${y1} ${mid} ${y2} ${x2} ${y2}` : "")
+      setLink(x2 > startBend
+        ? { d: `M ${x1} ${y1} H ${startBend} C ${mid} ${y1} ${mid} ${y2} ${x2} ${y2}`, x1, y1, x2, y2 }
+        : null)
     }
     measure()
     const observer = new ResizeObserver(measure)
@@ -141,9 +143,11 @@ export function Answer({ turn }) {
         {final && details.length > 0 && <p className="token-count">{details.join(" · ")}</p>}
       </article>
       <Sources turn={turn} active={active} />
-      {active && path && (
-        <svg className="citation-connector" aria-hidden="true">
-          <path d={path} />
+      {active && link && (
+        <svg className="citation-connector" aria-hidden="true" key={active.number}>
+          <path d={link.d} pathLength="1" />
+          <circle className="connector-start" cx={link.x1} cy={link.y1} r="2.5" />
+          <circle className="connector-end" cx={link.x2} cy={link.y2} r="4" />
         </svg>
       )}
     </div>
