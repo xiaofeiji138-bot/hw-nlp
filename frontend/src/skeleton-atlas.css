@@ -1,0 +1,76 @@
+.skeleton-atlas {
+  margin-top: 22px;
+  scroll-margin-top: 12px;
+  border: 1px solid var(--line);
+  background: var(--sheet);
+}
+.skeleton-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 15px 17px;
+  border-bottom: 1px solid var(--line);
+}
+.skeleton-heading h2 { font-size: clamp(21px, 2.4vw, 32px); font-weight: 800; }
+.skeleton-heading p { margin-top: 4px; color: var(--muted); font-size: 12px; }
+.skeleton-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.skeleton-controls label, .skeleton-lookup { color: var(--muted); font-size: 12px; }
+.skeleton-atlas select, .skeleton-zoom button {
+  min-height: 32px;
+  padding: 4px 7px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--sheet);
+}
+.skeleton-atlas select { cursor: pointer; }
+.skeleton-zoom { display: flex; align-items: center; gap: 4px; }
+.skeleton-zoom button { min-width: 32px; }
+.skeleton-zoom button:enabled:hover { border-color: var(--accent); background: var(--wash); }
+.skeleton-zoom button:disabled { cursor: default; }
+.skeleton-zoom output { min-width: 4ch; color: var(--muted); text-align: center; font-size: 12px; }
+.skeleton-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 27%); }
+.skeleton-film {
+  min-width: 0;
+  color-scheme: dark;
+  background-color: #111923;
+  background-image: radial-gradient(ellipse at 50% 44%, #243747 0%, transparent 72%),
+    repeating-linear-gradient(0deg, transparent 0 24px, #a5c9dd12 24px 25px),
+    repeating-linear-gradient(90deg, transparent 0 24px, #a5c9dd12 24px 25px);
+}
+.skeleton-image {
+  display: block;
+  width: 100%;
+  height: clamp(470px, 72vh, 720px);
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+.skeleton-image:focus-visible { outline: 2px solid #c1e2ef; outline-offset: -3px; }
+.skeleton-image.is-dragging, .skeleton-image.is-dragging .skeleton-bone { cursor: grabbing; }
+.skeleton-bone {
+  fill: url(#skeleton-bone-density);
+  stroke: #c1ddedc9;
+  stroke-width: .65;
+  stroke-linejoin: round;
+  cursor: pointer;
+}
+.skeleton-bone[data-highlighted="true"] { fill: #a8e0e8ad; stroke: #f2fcff; stroke-width: 1.55; }
+.skeleton-guides { fill: none; stroke: #c8e6ef4d; stroke-width: .7; pointer-events: none; }
+.skeleton-details { min-width: 0; padding: 15px 16px; border-left: 1px solid var(--line); }
+.skeleton-lookup { display: grid; gap: 5px; }
+.skeleton-lookup select { width: 100%; min-width: 0; }
+.skeleton-description { min-height: 7.25rem; margin-top: 13px; border-top: 1px solid var(--line); padding-top: 10px; }
+.skeleton-description h3 { margin: 0 0 3px; font-size: 21px; font-weight: 800; }
+.skeleton-description p { font-size: 13px; line-height: 1.6; }
+.skeleton-description .skeleton-en { margin-bottom: 6px; color: var(--muted); font-size: 11px; }
+.skeleton-reference { display: inline-block; padding-top: 8px; color: var(--accent); font-size: 11px; }
+.skeleton-jump { display: block; padding-block: 7px; color: var(--accent); font-size: 13px; }
+
+@media (max-width: 760px) {
+  .skeleton-workspace { grid-template-columns: minmax(0, 1fr); }
+  .skeleton-image { height: clamp(350px, 66vh, 570px); }
+  .skeleton-details { border-top: 1px solid var(--line); border-left: 0; }
+  .skeleton-description { min-height: 4.25rem; }
+}

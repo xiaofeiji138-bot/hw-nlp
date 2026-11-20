@@ -4,6 +4,7 @@ import { AnatomyMark, AtlasBackground, AtlasPlate } from "./anatomy"
 import { Answer } from "./answer"
 import { readChat, sectionId, sectionNames } from "./chat"
 import { loadHistory, saveHistoryTurn } from "./history"
+import { SkeletonAtlas } from "./skeleton-atlas"
 import "./style.css"
 
 const examples = [
@@ -325,43 +326,47 @@ function App() {
           </button>
           <ChapterNav turn={selected} />
           <Notes key={notesVersion} note={note} onChange={setNote} />
+          <a href="#skeleton-atlas" className="skeleton-jump col-span-full">查看人体骨骼图谱</a>
           <QuestionHistory turns={savedTurns} selected={selected?.id} busy={busy} error={historyError}
             onOpen={(turn) => openConversation(turn.conversation, { id: turn.id, focus: true })} />
           <div className="model-info">本地推理 <span>Qwen3.5-9B</span></div>
         </aside>
 
         <main className="min-w-0">
-          <Intro compact={turns.length > 0} onQuestion={send} busy={busy} />
-          <div className="dialogue" aria-label="对话记录">
-            {turns.map((turn) => (
-              <section className="turn" id={`turn-${turn.id}`} aria-labelledby={`question-${turn.id}`} key={turn.id} tabIndex={-1}>
-                <div className="query">
-                  <p>问题</p>
-                  <h2 id={`question-${turn.id}`}>{turn.question}</h2>
+          <div>
+            <Intro compact={turns.length > 0} onQuestion={send} busy={busy} />
+            <div className="dialogue" aria-label="对话记录">
+              {turns.map((turn) => (
+                <section className="turn" id={`turn-${turn.id}`} aria-labelledby={`question-${turn.id}`} key={turn.id} tabIndex={-1}>
+                  <div className="query">
+                    <p>问题</p>
+                    <h2 id={`question-${turn.id}`}>{turn.question}</h2>
+                  </div>
+                  <Answer turn={turn} />
+                </section>
+              ))}
+            </div>
+            <div className="composer-wrap">
+              <form className="composer" onSubmit={(event) => { event.preventDefault(); send(draft) }}>
+                <label className="sr-only" htmlFor="question">输入骨科问题</label>
+                <textarea id="question" placeholder="输入骨科问题…" rows={2}
+                  maxLength={12000} ref={input} value={draft} onChange={(event) => setDraft(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
+                      event.preventDefault()
+                      send(draft)
+                    }
+                  }} />
+                <div className="composer-footer flex items-center justify-between gap-3">
+                  {failure ? <span className="field-error" role="alert">{failure}</span>
+                    : <span className="keyboard-hint">{busy ? "正在处理本轮问题…" : "Enter 发送 · Shift + Enter 换行"}</span>}
+                  <button type="submit" className="send-button" disabled={busy}>发送 <span aria-hidden="true">↑</span></button>
                 </div>
-                <Answer turn={turn} />
-              </section>
-            ))}
+              </form>
+              <p className="disclaimer">用于骨科科普。个人病情请咨询医生。</p>
+            </div>
           </div>
-          <div className="composer-wrap">
-            <form className="composer" onSubmit={(event) => { event.preventDefault(); send(draft) }}>
-              <label className="sr-only" htmlFor="question">输入骨科问题</label>
-              <textarea id="question" placeholder="输入骨科问题…" rows={2}
-                maxLength={12000} ref={input} value={draft} onChange={(event) => setDraft(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) {
-                    event.preventDefault()
-                    send(draft)
-                  }
-                }} />
-              <div className="composer-footer flex items-center justify-between gap-3">
-                {failure ? <span className="field-error" role="alert">{failure}</span>
-                  : <span className="keyboard-hint">{busy ? "正在处理本轮问题…" : "Enter 发送 · Shift + Enter 换行"}</span>}
-                <button type="submit" className="send-button" disabled={busy}>发送 <span aria-hidden="true">↑</span></button>
-              </div>
-            </form>
-            <p className="disclaimer">用于骨科科普。个人病情请咨询医生。</p>
-          </div>
+          <SkeletonAtlas />
         </main>
       </div>
     </>
