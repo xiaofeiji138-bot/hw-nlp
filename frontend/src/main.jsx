@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client"
 import { AnatomyMark, AtlasBackground, AtlasPlate } from "./anatomy"
 import { Answer } from "./answer"
 import { readChat, sectionId, sectionNames } from "./chat"
+import { loadHistory, saveHistoryTurn } from "./history"
 import "./style.css"
 
 const examples = [
@@ -127,6 +128,31 @@ function Notes({ note, onChange }) {
   )
 }
 
+function QuestionHistory({ turns, selected, busy, error, onOpen }) {
+  return (
+    <section className="history-panel col-span-full" aria-labelledby="history-title">
+      <h2 id="history-title">历史问题</h2>
+      {turns.length > 0 ? (
+        <ul className="history-list">
+          {[...turns].reverse().map((turn) => (
+            <li key={turn.id}>
+              <button type="button" disabled={busy} title={turn.question}
+                aria-current={turn.id === selected ? "true" : undefined} onClick={() => onOpen(turn)}>
+                {turn.question}
+              </button>
+            </li>
+          ))}
+        </ul>
+      ) : <p className="history-empty">暂无记录</p>}
+      {error && <p role="status" className="history-empty">{error}</p>}
+    </section>
+  )
+}
+
+function chronological(left, right) {
+  return left.askedAt - right.askedAt || left.id.localeCompare(right.id)
+}
+
 function Intro({ onQuestion, compact, busy }) {
   return (
     <div className={`intro editor-grid ${compact ? "compact" : ""}`}>
@@ -162,7 +188,11 @@ function Intro({ onQuestion, compact, busy }) {
 }
 
 function App() {
-  const [turns, setTurns] = useState([])
+  const [savedTurns, setSavedTurns] = useState([])
+  const [pending, setPending] = useState(null)
+  const [conversation, setConversation] = useState(null)
+  const [scrollTarget, setScrollTarget] = useState(null)
+  const [historyError, setHistoryError] = useState("")
   const [draft, setDraft] = useState("")
   const [note, setNote] = useState(null)
   const [notesVersion, setNotesVersion] = useState(0)
@@ -171,15 +201,29 @@ function App() {
   const [rerank, setRerank] = useState(() => {
     try { return localStorage.getItem("ortho-rerank") !== "off" } catch { return true }
   })
-  const history = useRef([])
-  const sequence = useRef(0)
   const sending = useRef(false)
   const input = useRef(null)
 
-  const latest = turns.at(-1)
+  const completed = savedTurns.filter((turn) => turn.conversation === conversation)
+  const turns = pending ? [...completed, pending] : completed
+  const selected = turns.find((turn) => turn.id === scrollTarget?.id) ?? turns.at(-1)
+
   useEffect(() => {
-    if (latest?.id) document.getElementById(`turn-${latest.id}`)?.scrollIntoView({ block: "start" })
-  }, [latest?.id])
+    loadHistory().then((loaded) => {
+      // Merge with turns received while the original read was in flight.
+      setSavedTurns((current) => {
+        const byId = new Map([...loaded, ...current].map((turn) => [turn.id, turn]))
+        return [...byId.values()].sort(chronological)
+      })
+    }).catch(() => setHistoryError("无法读取浏览器历史"))
+  }, [])
+
+  useEffect(() => {
+    if (!scrollTarget) return
+    const element = document.getElementById(`turn-${scrollTarget.id}`)
+    element?.scrollIntoView({ block: "start" })
+    if (scrollTarget.focus) element?.focus({ preventScroll: true })
+  }, [scrollTarget])
 
   function toggleRerank() {
     const next = !rerank
@@ -190,20 +234,31 @@ function App() {
   async function send(text) {
     const question = text.trim()
     if (!question || sending.current) return
-    const id = ++sequence.current
+    const id = crypto.randomUUID()
+    const session = conversation ?? id
+    const history = completed.slice(-50).flatMap((turn) => [
+      { role: "user", content: turn.question },
+      { role: "assistant", content: turn.blocks.map((block) => block.text).join("") },
+    ])
     sending.current = true
     setBusy(true)
     setFailure("")
     setDraft("")
-    setTurns((current) => [...current, {
-      id, question, status: "loading", message: "正在检索并核对资料…",
+    setConversation(session)
+    setScrollTarget({ id })
+    let turn = {
+      id, question, conversation: session, askedAt: Date.now(), status: "loading", message: "正在检索并核对资料…",
       blocks: [], citations: [], promptTokens: 0,
-    }])
+    }
+    setPending(turn)
 
-    const update = (transform) => setTurns((current) => current.map((turn) => turn.id === id ? transform(turn) : turn))
+    const update = (transform) => {
+      turn = transform(turn)
+      setPending(turn)
+    }
     let assembled = ""
     try {
-      await readChat({ question, history: history.current, notes: note?.text || "", rerank }, (event) => {
+      await readChat({ question, history, notes: note?.text || "", rerank }, (event) => {
         if (event.type === "progress") update((turn) => ({ ...turn, message: event.message }))
         if (event.type === "outline") update((turn) => ({
           ...turn, status: event.status, citations: event.citations, promptTokens: event.prompt_tokens,
@@ -218,13 +273,18 @@ function App() {
               ? { ...block, text: block.text + event.text } : block),
           }))
         }
-        if (event.type === "done") update((turn) => ({ ...turn, complete: true }))
       })
-      if (!assembled) throw new Error("问答服务返回了空回答，请重试。")
-      history.current = [...history.current, { role: "user", content: question },
-        { role: "assistant", content: assembled }].slice(-100)
+      if (!assembled || turn.status === "loading") throw new Error("问答服务返回了空回答，请重试。")
+      const finished = { ...turn, complete: true }
+      try {
+        await saveHistoryTurn(finished)
+      } catch {
+        setHistoryError("有答复未能保存到浏览器")
+      }
+      setSavedTurns((current) => [...current.filter((item) => item.id !== id), finished].sort(chronological))
+      setPending(null)
     } catch (error) {
-      setTurns((current) => current.filter((turn) => turn.id !== id))
+      setPending(null)
       setDraft((current) => current || question)
       setFailure(error instanceof TypeError
         ? (assembled ? "回答传输中断，请重试。" : "无法连接本机问答服务，请确认服务已启动。")
@@ -236,13 +296,20 @@ function App() {
     }
   }
 
+  function openConversation(id, target) {
+    if (sending.current) return
+    if (id === null || id !== conversation) {
+      setDraft("")
+      setNote(null)
+      setNotesVersion((value) => value + 1)
+      setFailure("")
+    }
+    setConversation(id)
+    setScrollTarget(target)
+  }
+
   function reset() {
-    history.current = []
-    setTurns([])
-    setDraft("")
-    setNote(null)
-    setNotesVersion((value) => value + 1)
-    setFailure("")
+    openConversation(null, null)
     window.scrollTo({ top: 0 })
     input.current?.focus({ preventScroll: true })
   }
@@ -256,8 +323,10 @@ function App() {
           <button type="button" className="new-dialog flex items-center gap-2" disabled={busy} onClick={reset}>
             <span aria-hidden="true">+</span> 新建对话
           </button>
-          <ChapterNav turn={latest} />
+          <ChapterNav turn={selected} />
           <Notes key={notesVersion} note={note} onChange={setNote} />
+          <QuestionHistory turns={savedTurns} selected={selected?.id} busy={busy} error={historyError}
+            onOpen={(turn) => openConversation(turn.conversation, { id: turn.id, focus: true })} />
           <div className="model-info">本地推理 <span>Qwen3.5-9B</span></div>
         </aside>
 
@@ -265,7 +334,7 @@ function App() {
           <Intro compact={turns.length > 0} onQuestion={send} busy={busy} />
           <div className="dialogue" aria-label="对话记录">
             {turns.map((turn) => (
-              <section className="turn" id={`turn-${turn.id}`} aria-labelledby={`question-${turn.id}`} key={turn.id}>
+              <section className="turn" id={`turn-${turn.id}`} aria-labelledby={`question-${turn.id}`} key={turn.id} tabIndex={-1}>
                 <div className="query">
                   <p>问题</p>
                   <h2 id={`question-${turn.id}`}>{turn.question}</h2>

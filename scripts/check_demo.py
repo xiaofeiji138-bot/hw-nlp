@@ -39,7 +39,7 @@ with sync_playwright() as playwright:
     rerank.click()
     page.reload()
     expect(rerank).not_to_be_checked()
-    question = page.get_by_role("button", name="骨密度检查一般测哪里？")
+    question = page.locator(".question-index").get_by_role("button", name="骨密度检查一般测哪里？")
     with page.expect_request("**/api/chat/stream") as sent:
         question.click()
     assert sent.value.post_data_json["rerank"] is False
@@ -82,6 +82,27 @@ with sync_playwright() as playwright:
 
     page.get_by_role("button", name="新建对话").click()
     expect(page.get_by_role("heading", name="骨科问答", level=1)).to_be_visible()
+    history = page.get_by_role("region", name="历史问题")
+    first_question = "膝骨关节炎有哪些低冲击活动？"
+    followup = "那拍平片一般能看到哪些改变？"
+    expect(history.get_by_role("button", name=first_question)).to_be_visible()
+    page.reload()
+    expect(page.get_by_role("heading", name="骨科问答", level=1)).to_be_visible()
+    history.get_by_role("button", name=followup).click()
+    expect(page.get_by_role("region", name=followup)).to_be_focused()
+    restored = page.locator(".answer-frame").last
+    expect(restored.get_by_text("关节间隙", exact=False).first).to_be_visible()
+    expect(restored.locator(".source-card")).to_have_count(1)
+    expect(restored.locator(".token-count")).to_contain_text("二次重排开")
+    with page.expect_request("**/api/chat/stream") as sent:
+        page.get_by_role("textbox", name="输入骨科问题").fill("那还有哪些低冲击活动？")
+        page.get_by_role("button", name="发送").click()
+    context = sent.value.post_data_json["history"]
+    assert [turn["content"] for turn in context[::2]] == [first_question, followup]
+    assert "游泳" in context[1]["content"] and "关节间隙" in context[3]["content"]
+    expect(page.locator(".entry.answered")).to_have_count(3, timeout=30000)
+    page.get_by_role("button", name="新建对话").click()
+
     page.get_by_role("textbox", name="输入骨科问题").fill("请提供某家医院明天的肩袖手术号源。")
     page.get_by_role("button", name="发送").click()
     expect(page.locator(".entry.refused")).to_contain_text("现有资料不足", timeout=30000)
