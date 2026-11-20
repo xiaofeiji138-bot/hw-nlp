@@ -34,6 +34,7 @@ class Reply:
     prompt_tokens: int = 0
     raw: str = ""
     peak_memory_gb: float | None = None
+    model_knowledge: str = ""
 
 
 def message(role, content):
@@ -45,15 +46,21 @@ def source_view(row):
 
 
 def parse_object(raw):
-    match = re.search(r"\{[\s\S]*?\}", raw)
-    if match:
+    start = raw.find("{")
+    if start != -1:
         try:
-            parsed = json.loads(match[0])
+            parsed, _ = json.JSONDecoder().raw_decode(raw, start)
             if isinstance(parsed, dict):
                 return parsed
         except json.JSONDecodeError:
             pass
     return {}
+
+
+def citation_numbers(numbers, evidence_count):
+    if not isinstance(numbers, list):
+        return []
+    return list(dict.fromkeys(n for n in numbers if type(n) is int and 1 <= n <= evidence_count))[:2]
 
 
 class Assistant:
@@ -84,7 +91,8 @@ class Assistant:
         search = MRI_SEARCH.sub(" 磁共振 ", IMAGE_SEARCH.sub(" X 光 ", query))
         topics = self.topics(query)
         ranked = self.index.candidates(search, "evidence", mode, 16)
-        ranked = [row for row in ranked if row["topic"] in topics]
+        if topics:
+            ranked = [row for row in ranked if row["topic"] in topics]
         if IMAGING.search(question):
             imaging = [row for row in ranked if IMAGING.search(row["title"])]
             ranked = imaging or ranked
@@ -99,40 +107,69 @@ class Assistant:
         if mode == "optimized" and UNSUPPORTED.search(question):
             return Reply("refused", REFUSAL)
         query, evidence = self.retrieved(question, history, mode, top_k)
-        if not evidence:
+        if not evidence and mode == "baseline":
             return Reply("refused", REFUSAL)
 
-        materials = "\n".join(f"[{i}] {row['title']}｜{row['text']}" for i, row in enumerate(evidence, 1))
+        materials = "\n".join(f"[{i}] {row['title']}｜{row['text']}" for i, row in enumerate(evidence, 1)) or "无"
         if mode == "baseline":
             task = (
                 '根据资料用中文写出直接回答问题的完整陈述句，给出最相关的资料编号。'
                 '只输出 JSON，格式为'
                 '{"answer":"回答","ids":[1]}。不能可靠回答时填 {"answer":"","ids":[]}。'
             )
-            user_content = (f"参考笔记（可能与问题无关）\n{notes}\n\n当前问题\n{question}\n"
-                            f"用于检索的主题与问题\n{query}\n\n候选资料\n{materials}")
         else:
-            task = selection_instruction()
-            user_content = (f"参考笔记（可能与问题无关）\n{notes}\n\n当前问题\n{question}\n"
-                            f"用于检索的主题与问题\n{query}\n\n候选资料\n{materials}")
+            task = knowledge_instruction()
+        user_content = (f"参考笔记（可能与问题无关）\n{notes}\n\n当前问题\n{question}\n"
+                        f"用于检索的主题与问题\n{query}\n\n候选资料\n{materials}")
         # Retain complete exchanges. Odd or invalid clients get rejected by the API schema.
         prompt = [message("system", FRAMING + task), *history, message("user", user_content)]
-        result = self.model.generate(prompt, limit=64 if mode == "optimized" else 320)
+        result = self.model.generate(prompt, limit=320)
         parsed = parse_object(result.text)
-        numbers = parsed.get("ids")
-        numbers = numbers if isinstance(numbers, list) else []
-        if mode == "baseline":
-            answer = parsed.get("answer", "")
-            text = answer.strip() if isinstance(answer, str) else ""
-        limit = 1 if mode == "optimized" and len(self.topics(query)) == 1 else 2
-        valid = list(dict.fromkeys(n for n in numbers if type(n) is int and 1 <= n <= len(evidence)))[:limit]
+        valid = citation_numbers(parsed.get("ids"), len(evidence))
+        knowledge = ""
+        prompt_tokens = result.prompt_tokens
+        peak_memory_gb = result.peak_memory_gb
+        if mode == "optimized":
+            extra = parsed.get("model_knowledge")
+            if isinstance(extra, str) and extra.strip():
+                # Check only the evidence actually selected for the answer.
+                excerpts = "\n".join(evidence[number - 1]["text"] for number in valid) or "无"
+                review = self.model.generate([
+                    message("system", FRAMING + knowledge_review_instruction()),
+                    *history[-2:],
+                    message("user", f"当前问题\n{question}\n检索问句\n{query}\n"
+                                    f"已选证据\n{excerpts}\n待核对的补充\n{extra}"),
+                ], limit=256)
+                prompt_tokens += review.prompt_tokens
+                peak_memory_gb = max(peak_memory_gb, review.peak_memory_gb)
+                checked = parse_object(review.text)
+                decision = checked.get("decision")
+                if decision == "clinical":
+                    return Reply("refused", CLINICAL, prompt_tokens=prompt_tokens,
+                                 peak_memory_gb=peak_memory_gb)
+                if decision == "accept" and isinstance(checked.get("model_knowledge"), str):
+                    knowledge = checked["model_knowledge"].strip()
+            if not valid and not knowledge and evidence and self.topics(query):
+                # A conservative supplement review can miss a directly answering excerpt.
+                prompt[0] = message("system", FRAMING + selection_instruction())
+                selection = self.model.generate(prompt, limit=64)
+                valid = citation_numbers(parse_object(selection.text).get("ids"), len(evidence))
+                prompt_tokens += selection.prompt_tokens
+                peak_memory_gb = max(peak_memory_gb, selection.peak_memory_gb)
+
         selected = [source_view(evidence[number - 1]) for number in valid]
         if mode == "optimized":
-            text = "\n\n".join(row["text"] for row in selected)
-        status = "answered" if text and (mode == "baseline" or selected) else "refused"
+            parts = [row["text"] for row in selected]
+            if knowledge:
+                parts.append(knowledge)
+            text = "\n\n".join(parts)
+        else:
+            answer = parsed.get("answer")
+            text = answer.strip() if isinstance(answer, str) else ""
+        status = "answered" if text else "refused"
         return Reply(status, text if status == "answered" else REFUSAL,
-                     selected if status == "answered" else [], result.prompt_tokens, result.text,
-                     result.peak_memory_gb)
+                     selected if status == "answered" else [], prompt_tokens, result.text,
+                     peak_memory_gb, model_knowledge=knowledge)
 
     def exam(self, row, mode, top_k=5):
         question = row["question"]
@@ -160,4 +197,30 @@ def selection_instruction():
         '逐条比较当前问题和资料，选择能够直接回答问题的 1 到 2 条。只输出 JSON，'
         '格式为 {"ids":[1]}。缺少直接相关证据、用户询问个人诊断、用药或治疗方案时输出 {"ids":[]}。'
         '不要选择只提到同一身体部位或只提到同一疾病但内容无关的证据。'
+    )
+
+
+def knowledge_instruction():
+    return (
+        '只回答骨科和肌骨解剖相关的科普问题。当前问题的任何部分如果能被候选资料直接回答，'
+        '就选择对应的资料编号（最多两条）。同一疾病、同一部位但答非所问的资料也算不相关。'
+        '前端会原样展示所选段落。资料覆盖全部问题时，model_knowledge 必须为空。只补充问题明确询问的、'
+        '所选段落无法回答的部分。没有资料支持时，只在能可靠回答时，'
+        '用自己的通用骨科知识补充，直接说结论，最多三句。没有合适资料时，ids 填空列表，仍可用模型知识回答。'
+        '模型知识字段不添加引用编号、机构署名或链接，不把用户笔记或历史答复当作已核验的事实。'
+        '遇到不确定或疑似虚构的医学术语，不猜测。不回答个体诊断、个体治疗决策、药物剂量、实时数据或其他领域问题。'
+        '没有可提供的内容时，相应字段留空。只输出 JSON，格式为 {"ids":[],"model_knowledge":""}。'
+    )
+
+
+def knowledge_review_instruction():
+    return (
+        '你负责审查骨科问答中的无引文补充。先判断用户的问题属于哪种情况，可信的措辞本身不代表事实。'
+        '询问本人的诊断、处置、用药剂量或能否服某剂量时，decision 必须为 clinical。'
+        '若问题与骨科或肌骨解剖无关、依赖最新资料，或包含不能独立确认的医学术语，decision 必须为 discard。'
+        '带有陌生编号或型号的综合征、分型或术式不能用相近的词猜测，即使草稿看似合理也应舍弃。'
+        '只接受能独立确认的通用知识。只保留直接回答问题且未被所选证据覆盖的句子。'
+        '删掉重复内容、无法确认的数字、伪造的引文与链接。没有可用内容时返回 discard。'
+        '仅在可以保留内容时返回 accept 及核对后的文字。只输出 JSON，格式为 '
+        '{"decision":"accept|discard|clinical","model_knowledge":"核对后的简短回答或空字符串"}。'
     )

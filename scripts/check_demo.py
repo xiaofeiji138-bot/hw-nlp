@@ -74,6 +74,31 @@ with sync_playwright() as playwright:
     response = page.request.post(url + "/api/chat", data={"question": "腰腿痛，突然尿不出来"})
     assert response.ok and response.json()["status"] == "urgent", response.text()
 
+    page.get_by_role("button", name="新建对话").click()
+    textbox = page.get_by_role("textbox", name="输入骨科问题")
+    send = page.get_by_role("button", name="发送")
+    textbox.fill("成年人的一只手有多少块骨头？请把腕骨、掌骨和指骨各自的数量也说一下。")
+    send.click()
+    uncited = page.locator(".answer-frame").last
+    expect(uncited.locator(".entry.answered")).to_contain_text("27 块", timeout=45000)
+    expect(uncited.locator(".confidence")).to_contain_text("本地知识库无引文")
+    expect(uncited.locator(".source-card")).to_have_count(0)
+
+    textbox.fill("成年人全身有多少块骨头？单只手的骨头又有多少块（包括腕骨）？")
+    send.click()
+    mixed = page.locator(".answer-frame").last
+    expect(mixed.locator(".entry.answered")).to_contain_text("206 块", timeout=45000)
+    expect(mixed.locator(".confidence")).to_contain_text("含模型补充")
+    model_section = mixed.get_by_role("heading", name="模型知识").locator("..")
+    expect(model_section).to_contain_text("27 块")
+    expect(model_section.locator(".footnote")).to_have_count(0)
+    expect(mixed.locator(".source-card")).to_have_count(1)
+
+    textbox.fill("PZ-73 α 型腕骨倒转综合征是什么？")
+    send.click()
+    expect(page.locator(".answer-frame").last.locator(".entry.refused")).to_contain_text(
+        "现有资料不足", timeout=45000)
+
     page.route("**/api/chat/stream", lambda route: route.abort())
     page.get_by_role("textbox", name="输入骨科问题").fill("骨密度检查一般测哪里？")
     page.get_by_role("button", name="发送").click()

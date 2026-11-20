@@ -51,7 +51,8 @@ function Toolbar() {
 function ChapterNav({ turn }) {
   const [current, setCurrent] = useState(null)
   const available = [...new Set(turn?.blocks.filter((block) => block.text).map((block) => block.section))]
-  const keys = Object.keys(sectionNames).filter((key) => key !== "evidence" || available.includes(key))
+  const keys = Object.keys(sectionNames).filter((key) =>
+    available.includes(key) || (key !== "evidence" && key !== "knowledge"))
 
   useEffect(() => {
     if (!turn?.id) return

@@ -22,7 +22,10 @@ SECTIONS = {
 
 
 def answer_blocks(reply):
-    if reply.status != "answered" or "\n\n".join(item["text"] for item in reply.citations) != reply.answer:
+    parts = [item["text"] for item in reply.citations]
+    if reply.model_knowledge:
+        parts.append(reply.model_knowledge)
+    if reply.status != "answered" or "\n\n".join(parts) != reply.answer:
         section = "care" if reply.status == "urgent" else "evidence"
         citation = 1 if len(reply.citations) == 1 else None
         return [{"section": section, "citation": citation, "text": reply.answer}]
@@ -40,4 +43,7 @@ def answer_blocks(reply):
             if position == 0 and number > 1:
                 sentence = "\n\n" + sentence
             blocks.append({"section": section, "citation": number, "text": sentence})
+    if reply.model_knowledge:
+        prefix = "\n\n" if blocks else ""
+        blocks.append({"section": "knowledge", "citation": None, "text": prefix + reply.model_knowledge})
     return blocks

@@ -77,7 +77,7 @@ def chat(body: Query):
         result = answer(body)
     except ValueError as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
-    return {"answer": result.answer, **reply_metadata(result)}
+    return {"answer": result.answer, "model_knowledge": result.model_knowledge, **reply_metadata(result)}
 
 
 def answer(body: Query) -> Reply:

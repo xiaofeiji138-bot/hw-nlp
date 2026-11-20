@@ -42,6 +42,7 @@ export const sectionNames = {
   care: "诊疗建议",
   rehab: "康复",
   evidence: "资料要点",
+  knowledge: "模型知识",
 }
 
 export const sectionId = (turnId, section) => `section-${turnId}-${section}`

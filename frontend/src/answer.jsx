@@ -47,12 +47,14 @@ function Sources({ turn, active }) {
 function Confidence({ turn }) {
   const publishers = [...new Set(turn.citations.map((source) => source.publisher))]
   const urgent = turn.status === "urgent"
+  const hasModelKnowledge = turn.blocks.some((block) => block.section === "knowledge")
+  const sourceLabel = publishers.length
+    ? `依据 ${publishers.join("、")} 资料${hasModelKnowledge ? " · 含模型补充" : ""}`
+    : hasModelKnowledge ? "模型知识 · 本地知识库无引文" : "证据不足 · 仅供参考"
   return (
     <p className={urgent ? "confidence is-urgent" : "confidence"}>
       <span aria-hidden="true">{urgent ? "!" : publishers.length ? "✓" : "–"}</span>
-      {urgent ? "就医提示 · 请及时就医"
-        : publishers.length ? `依据 ${publishers.join("、")} 资料`
-          : "证据不足 · 仅供参考"}
+      {urgent ? "就医提示 · 请及时就医" : sourceLabel}
     </p>
   )
 }
