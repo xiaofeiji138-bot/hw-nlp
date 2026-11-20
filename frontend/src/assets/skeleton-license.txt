@@ -1,0 +1,22 @@
+三维成人骨架 / Adult skeleton mesh
+
+模型源自 Z-Anatomy（Gauthier Kervyn、Lluís Vinent Juanico 和其他贡献者），基于 BodyParts3D / Anatomography（© The Database Center for Life Science，DBCLS）。模型按 CC BY-SA 4.0 International 提供。
+
+Z-Anatomy as exported by Lluís Vinent Juanico
+https://github.com/LluisV/Z-Anatomy/tree/6c7f9016bd5899ac8edafd31b9900c151df42ed6
+
+Source FBX · Resources/Models/FBX/SkeletalSystem100.fbx
+https://raw.githubusercontent.com/LluisV/Z-Anatomy/6c7f9016bd5899ac8edafd31b9900c151df42ed6/Resources/Models/FBX/SkeletalSystem100.fbx
+
+Original Z-Anatomy project
+https://github.com/Z-Anatomy/Models-of-human-anatomy
+
+BodyParts3D / Anatomography
+https://dbarchive.biosciencedbc.jp/en/bodyparts3d/
+
+CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+源模型筛选为典型成人的 206 块骨，胸骨的三个网格合为一个可选对象。网格统一了坐标单位，合并重合顶点，重算法线并导出为 glTF。保留原有的三维位置关系。
+
+Adaptations include selecting the 206 standard adult bones, merging the three sternum components into one selectable bone, baking transforms to metres, welding coincident vertices, recalculating normals, and exporting glTF. The adapted mesh remains under CC BY-SA 4.0.

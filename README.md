@@ -28,6 +28,10 @@ python -m ortho.data
 
 侧栏「查看人体骨骼图谱」打开页内的 X 光风格示意图。滚轮、双指手势或按钮可缩放，按住拖动可平移。鼠标悬停查看骨名和简介，点按可固定一块骨。局部图版和名称索引提供典型成人 206 块骨的逐块查看入口。[解剖参考](https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system)
 
+点击图谱里的「3D 骨架」加载三维网格。拖动旋转，右键拖动平移，滚轮或双指缩放。按名称定位后可以点「单看所选骨骼」，查看全身视角中被遮挡的骨头。二维图版可随时切回。三维模型在浏览器启用 WebGL 2 后按需加载，包含 206 个独立可选网格。[模型来源与许可](frontend/src/assets/skeleton-license.txt)
+
+三维网格已随代码提供。若需重新生成，从模型许可文件中的固定地址下载 `SkeletalSystem100.fbx`，安装前端依赖后运行 `node frontend/scripts/prepare-skeleton.mjs /路径/SkeletalSystem100.fbx`。脚本校验原始文件的 SHA-256 并按图谱骨名导出模型。
+
 顶部的「二次重排」默认开启，浏览器会保存开关设置。关闭时直接使用混合检索的 RRF 顺序。发送问题时使用当时的开关状态，每条已完成的答复会显示该轮设置。`POST /api/chat` 与 `POST /api/chat/stream` 均接收布尔字段 `rerank`，并在响应中返回本轮设置。省略该字段时默认开启。
 
 页面调用 `POST /api/chat/stream`。检索和选证完成后，服务先发送章节和引用索引，再发送 NDJSON 文本片段。知识库证据附带出处。对资料未覆盖的通用科普问题，模型可以补充，并用单独的模型校核步骤筛掉不确定或不适合回答的内容。网页把通过校核的补充标为「模型知识」，并在回答完成后显示本轮模型输入的 token 数。`POST /api/chat` 可一次性返回完整 JSON，`model_knowledge` 字段提供无知识库引文的补充正文。

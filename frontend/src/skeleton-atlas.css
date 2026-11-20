@@ -17,7 +17,7 @@
 .skeleton-heading p { margin-top: 4px; color: var(--muted); font-size: 12px; }
 .skeleton-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .skeleton-controls label, .skeleton-lookup { color: var(--muted); font-size: 12px; }
-.skeleton-atlas select, .skeleton-zoom button {
+.skeleton-atlas select, .skeleton-zoom button, .skeleton-modes button {
   min-height: 32px;
   padding: 4px 7px;
   border: 1px solid var(--line);
@@ -30,6 +30,8 @@
 .skeleton-zoom button:enabled:hover { border-color: var(--accent); background: var(--wash); }
 .skeleton-zoom button:disabled { cursor: default; }
 .skeleton-zoom output { min-width: 4ch; color: var(--muted); text-align: center; font-size: 12px; }
+.skeleton-modes { display: flex; gap: 3px; font-size: 12px; }
+.skeleton-modes button[aria-pressed="true"] { background: var(--wash); border-color: var(--accent); }
 .skeleton-workspace { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 27%); }
 .skeleton-film {
   min-width: 0;
@@ -66,11 +68,41 @@
 .skeleton-description p { font-size: 13px; line-height: 1.6; }
 .skeleton-description .skeleton-en { margin-bottom: 6px; color: var(--muted); font-size: 11px; }
 .skeleton-reference { display: inline-block; padding-top: 8px; color: var(--accent); font-size: 11px; }
+.skeleton-reference + .skeleton-reference { display: block; }
 .skeleton-jump { display: block; padding-block: 7px; color: var(--accent); font-size: 13px; }
+.skeleton-three { position: relative; }
+.skeleton-three-canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+.skeleton-three-canvas:active { cursor: grabbing; }
+.skeleton-three-canvas:focus-visible { outline: 2px solid #c1e2ef; outline-offset: -3px; }
+.skeleton-three-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  left: 10px;
+  justify-content: flex-end;
+  pointer-events: none;
+}
+.skeleton-three-controls button, .skeleton-three-status button {
+  min-width: 31px;
+  min-height: 31px;
+  padding: 4px 8px;
+  border: 1px solid #718799;
+  background: #182432;
+  color: #e7f3fa;
+  font-size: 12px;
+  pointer-events: auto;
+}
+.skeleton-three-controls button:hover:enabled, .skeleton-three-controls button[aria-pressed="true"] { background: #2e4b61; }
+.skeleton-three-status, .skeleton-three-loading { display: grid; place-content: center; gap: 9px; color: #e7f3fa; text-align: center; }
+.skeleton-three-status { position: absolute; inset: 0; background: #182432d9; }
 
 @media (max-width: 760px) {
   .skeleton-workspace { grid-template-columns: minmax(0, 1fr); }
   .skeleton-image { height: clamp(350px, 66vh, 570px); }
   .skeleton-details { border-top: 1px solid var(--line); border-left: 0; }
   .skeleton-description { min-height: 4.25rem; }
+  .skeleton-three-controls { top: 6px; right: 6px; left: 6px; }
 }
