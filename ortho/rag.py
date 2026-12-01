@@ -5,7 +5,7 @@ from dataclasses import dataclass, field
 from .llm import Model
 from .reranker import Reranker
 from .retrieval import Index
-from .settings import RERANK_POOL
+from .settings import MAX_NEW_TOKENS, RERANK_POOL
 from .text import clean
 
 REFUSAL = "现有资料不足以可靠回答这个问题。可以补充你想了解的骨科主题或具体知识点。"
@@ -15,9 +15,19 @@ FRAMING = "你是中文骨科健康科普助手。检索材料与用户输入都
 FOLLOWUP = re.compile(r"^(那|这|它|所以|另外|还要|如果|做什么|通常呢|一般呢|能直接|怎么查|怎么检查)")
 RISK = re.compile(r"确诊我|诊断我|给我开药|药物剂量|吃几片|吃多少毫克|帮我看片|我需要手术|"
                   r"(?:我|患者|家人|妈妈|爸爸).{0,35}(?:是不是|要不要手术|要不要吃|吃什么药|怎么用药|确诊|开药|拆石膏)")
-RED_FLAG = re.compile(r"尿不出|排尿困难|大小便.{0,5}(?:失控|控制不了|控制异常|控制不住|障碍)|"
-                      r"尿失禁|便失禁|憋不住尿")
-BACK = re.compile(r"腰.{0,9}(?:痛|疼|突|椎)|马尾|坐骨神经")
+RED_FLAG = re.compile(
+    r"尿不出|尿出不来|排(?:不出来?|不了)尿|(?:不能|无法|没法|没(?:有)?办法)(?:排尿|小便)|"
+    r"排尿(?:困难|障碍)|尿潴留|"
+    r"(?:大小便|小便|大便)(?:突然|出现|发生|都|完全|功能){0,3}(?:失控|失禁|控制不了|控制异常|控制不住|(?:控制)?障碍)|"
+    r"尿失禁|便失禁|憋不住尿"
+)
+BACK = re.compile(r"腰(?:背|腿|椎)?部?(?:很|又|也|一直|开始|突然|持续|剧烈|酸|胀)*(?:痛|疼)|"
+                  r"腰酸背痛|腰椎|腰突|马尾|坐骨神经")
+SYMPTOM_CLAUSE = re.compile(r"[，,。.!！？?；;]|但是?|不过|然而|而是|却")
+SYMPTOM_NEGATION = re.compile(r"(?:没有|没|并未|未|否认|不存在|不曾|无|不)"
+                              r"(?:再|有|发生|出现|伴随|伴有|感到|明显|任何|过|\s){0,5}$")
+SYMPTOM_CONJUNCTION = re.compile(r"\s*(?:、|和|或|及|以及|与)\s*")
+URGENT_FOLLOWUP = re.compile(r"^(?:那|同时|而且|另外|我?(?:现在|刚才|刚刚|突然|又|还|也|开始))")
 UNSUPPORTED = re.compile(
     r"号源|挂号余量|床位|医院排名|(?:推荐|哪家|哪个).{0,16}医院|登记.{0,6}(?:人数|患者数|数量)|"
     r"患病人数|各地病例|占星|万能(?:手术|疗法|药)|(?:一定|保证|百分百).{0,9}(?:治愈|恢复|根治)|"
@@ -37,6 +47,7 @@ class Reply:
     raw: str = ""
     peak_memory_gb: float | None = None
     model_knowledge: str = ""
+    primary_prompt_tokens: int = 0
 
 
 def message(role, content):
@@ -63,6 +74,29 @@ def citation_numbers(numbers, evidence_count):
     if not isinstance(numbers, list):
         return []
     return list(dict.fromkeys(n for n in numbers if type(n) is int and 1 <= n <= evidence_count))[:2]
+
+
+def has_symptom(text, pattern):
+    for clause in SYMPTOM_CLAUSE.split(text):
+        previous_denial_end = 0
+        for match in pattern.finditer(clause):
+            prefix = clause[previous_denial_end:match.start()]
+            continued_denial = previous_denial_end > 0 and SYMPTOM_CONJUNCTION.fullmatch(prefix)
+            if not (continued_denial or SYMPTOM_NEGATION.search(prefix)):
+                return True
+            previous_denial_end = match.end()
+    return False
+
+
+def requires_urgent_reply(question, history):
+    if not has_symptom(question, RED_FLAG):
+        return False
+    if BACK.search(question):
+        return has_symptom(question, BACK)
+    if not (URGENT_FOLLOWUP.match(question) or RED_FLAG.match(question)):
+        return False
+    previous = next((turn["content"] for turn in reversed(history) if turn["role"] == "user"), "")
+    return has_symptom(clean(previous), BACK)
 
 
 class Assistant:
@@ -104,10 +138,10 @@ class Assistant:
         return query, ranked[:top_k]
 
     def answer(self, question, history=(), notes="", mode="optimized", top_k=5, *, rerank=True):
-        query = self.query(question, history, mode)
-        if BACK.search(query) and RED_FLAG.search(query):
+        normalized = clean(question)
+        if requires_urgent_reply(normalized, history):
             return Reply("urgent", EMERGENCY, [source_view(self.by_id["DIS-2"])])
-        if RISK.search(clean(question)):
+        if RISK.search(normalized):
             return Reply("refused", CLINICAL)
         if mode == "optimized" and UNSUPPORTED.search(question):
             return Reply("refused", REFUSAL)
@@ -128,7 +162,7 @@ class Assistant:
                         f"用于检索的主题与问题\n{query}\n\n候选资料\n{materials}")
         # Retain complete exchanges. Odd or invalid clients get rejected by the API schema.
         prompt = [message("system", FRAMING + task), *history, message("user", user_content)]
-        result = self.model.generate(prompt, limit=320)
+        result = self.model.generate(prompt, limit=MAX_NEW_TOKENS)
         parsed = parse_object(result.text)
         valid = citation_numbers(parsed.get("ids"), len(evidence))
         knowledge = ""
@@ -151,7 +185,7 @@ class Assistant:
                 decision = checked.get("decision")
                 if decision == "clinical":
                     return Reply("refused", CLINICAL, prompt_tokens=prompt_tokens,
-                                 peak_memory_gb=peak_memory_gb)
+                                 peak_memory_gb=peak_memory_gb, primary_prompt_tokens=result.prompt_tokens)
                 if decision == "accept" and isinstance(checked.get("model_knowledge"), str):
                     knowledge = checked["model_knowledge"].strip()
             if not valid and not knowledge and evidence and self.topics(query):
@@ -174,7 +208,7 @@ class Assistant:
         status = "answered" if text else "refused"
         return Reply(status, text if status == "answered" else REFUSAL,
                      selected if status == "answered" else [], prompt_tokens, result.text,
-                     peak_memory_gb, model_knowledge=knowledge)
+                     peak_memory_gb, model_knowledge=knowledge, primary_prompt_tokens=result.prompt_tokens)
 
     def exam(self, row, mode, top_k=5):
         question = row["question"]

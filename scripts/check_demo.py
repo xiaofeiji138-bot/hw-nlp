@@ -1,20 +1,53 @@
 """Exercise the deployed React page against the local model."""
+import argparse
+import json
 import os
 from pathlib import Path
+from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
 
 root = Path(__file__).resolve().parents[1]
 url = os.getenv("DEMO_URL", "http://127.0.0.1:7860").rstrip("/")
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--screenshot", type=Path, help="可选的 Demo 截图输出路径")
+args = parser.parse_args()
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch()
     page = browser.new_page(viewport={"width": 1320, "height": 1040}, reduced_motion="no-preference")
     health = page.request.get(url + "/api/health").json()
     assert health["model"] == "mlx-community/Qwen3.5-9B-4bit", health
     assert health["embedding"] == "mlx-community/Qwen3-Embedding-0.6B-8bit", health
-    if url == "http://127.0.0.1:7860":
-        page.goto((root / "ortho" / "web" / "index.html").as_uri(), wait_until="commit")
+    urgent_question = "腰腿痛，突然不能排尿"
+    for endpoint in ("/api/chat", "/api/chat/stream"):
+        for invalid, field in (
+            ({"question": "  "}, "question"),
+            ({"question": "问" * 12001}, "question"),
+            ({"question": urgent_question, "history": [{"role": "user", "content": "腰痛"}]}, "history"),
+            ({"question": urgent_question, "notes": "骨" * 160001}, "notes"),
+        ):
+            response = page.request.post(url + endpoint, data=invalid)
+            assert response.status == 422, response.status
+            assert any(issue["loc"][:2] == ["body", field] for issue in response.json()["detail"])
+    boundary = page.request.post(url + "/api/chat", data={"question": urgent_question, "notes": "🦴" * 160000})
+    assert boundary.ok and boundary.json()["status"] == "urgent", boundary.status
+    address = urlsplit(url)
+    if address.scheme == "http" and address.hostname == "127.0.0.1" and address.port and not address.path:
+        launch_page = (root / "ortho" / "web" / "index.html").as_uri()
+        port_suffix = "" if address.port == 7860 else f"?port={address.port}"
+        shortcut = launch_page + port_suffix
+        fallback = browser.new_page()
+        health_url = url + "/api/health"
+        fallback.route(health_url, lambda route: route.abort())
+        fallback.goto(shortcut, wait_until="commit")
+        expect(fallback.get_by_role("status")).to_have_text("暂时无法自动连接本机服务。")
+        expect(fallback.get_by_role("link", name="打开本机 Demo")).to_have_attribute("href", url + "/")
+        fallback.unroute(health_url)
+        fallback.get_by_role("button", name="重新连接").click()
+        expect(fallback).to_have_url(url + "/")
+        fallback.close()
+        page.goto(shortcut, wait_until="commit")
         expect(page).to_have_url(url + "/")
     else:
         page.goto(url)
@@ -88,8 +121,8 @@ with sync_playwright() as playwright:
     expect(answer.locator(".citation-connector path")).to_be_visible()
     source = answer.get_by_role("link", name="膝骨关节炎的 X 光评估")
     expect(source).to_have_attribute("href", "https://www.orthoinfo.org/bodypart/kneelower-leg/arthritis-of-the-knee/")
-    page.wait_for_timeout(600)
-    page.screenshot(path=str(root / "docs" / "demo.png"), full_page=True)
+    if args.screenshot:
+        page.screenshot(path=args.screenshot, full_page=True)
 
     page.set_viewport_size({"width": 390, "height": 844})
     assert page.evaluate("document.documentElement.scrollWidth === window.innerWidth")
@@ -157,9 +190,42 @@ with sync_playwright() as playwright:
     expect(page.locator(".answer-frame").last.locator(".entry.refused")).to_contain_text(
         "现有资料不足", timeout=45000)
 
+    notes_panel = page.get_by_role("region", name="参考笔记")
+    notes = notes_panel.get_by_label("上传参考笔记")
+    attached_file = notes_panel.get_by_role("status")
+    notes.set_input_files({"name": "boundary.txt", "mimeType": "text/plain", "buffer": "🦴".encode() * 160000})
+    expect(attached_file).to_contain_text("boundary.txt")
+    notes.set_input_files({"name": "too-many-characters.txt", "mimeType": "text/plain", "buffer": b"a" * 160001})
+    expect(page.get_by_role("alert")).to_contain_text("160,000 字符")
+    notes.set_input_files({"name": "too-many-bytes.txt", "mimeType": "text/plain", "buffer": b"a" * 640001})
+    expect(page.get_by_role("alert")).to_contain_text("文件过长")
+    expect(attached_file).to_contain_text("boundary.txt")
+    page.get_by_role("button", name="移除笔记").click()
+
+    stream_url = "**/api/chat/stream"
+    partial = [
+        {"type": "outline", "status": "answered", "citations": [], "prompt_tokens": 12,
+         "rerank": True, "blocks": [{"section": "evidence", "citation": None}]},
+        {"type": "delta", "block": 0, "text": "未完成片段"},
+    ]
+
+    def interrupted(route):
+        route.fulfill(content_type="application/x-ndjson",
+                      body="".join(json.dumps(event) + "\n" for event in partial))
+
+    page.route(stream_url, interrupted)
+    question_text = "流式中途断开时保留这条问题"
+    textbox.fill(question_text)
+    send.click()
+    expect(page.get_by_role("alert")).to_contain_text("回答传输中断")
+    expect(textbox).to_have_value(question_text)
+    expect(page.get_by_text("未完成片段", exact=True)).to_have_count(0)
+    expect(history.get_by_role("button", name=question_text)).to_have_count(0)
+    page.unroute(stream_url, interrupted)
+
     page.route("**/api/chat/stream", lambda route: route.abort())
     page.get_by_role("textbox", name="输入骨科问题").fill("骨密度检查一般测哪里？")
     page.get_by_role("button", name="发送").click()
     expect(page.get_by_role("alert")).to_contain_text("无法连接本机问答服务")
     expect(page.get_by_role("textbox", name="输入骨科问题")).to_have_value("骨密度检查一般测哪里？")
-    print("Verified React launch, atlas plates, background controls, reduced motion, persistent themes, streaming sections, citation links, mobile fallback, refusal, urgent messages and retry.")
+    print("Verified the Demo including API validation, note limits, interrupted streams and retry.")

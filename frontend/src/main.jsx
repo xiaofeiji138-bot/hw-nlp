@@ -114,7 +114,7 @@ function Notes({ note, onChange }) {
             try {
               if (file.size > 640000) throw new Error("文件过长，请缩短后重试。")
               const text = await file.text()
-              if (text.length > 160000) throw new Error("文件超过 160,000 字符。")
+              if (Array.from(text).length > 160000) throw new Error("文件超过 160,000 字符。")
               if (current === revision.current) onChange({ name: file.name, text })
             } catch (error) {
               if (current === revision.current) setError(error.message || "无法读取笔记。")

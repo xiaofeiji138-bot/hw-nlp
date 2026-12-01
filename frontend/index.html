@@ -6,6 +6,9 @@
     <meta name="color-scheme" content="light dark">
     <title>骨科问答 · 循证工作台</title>
     <script>
+      if (location.protocol === "file:") {
+        location.replace(`../ortho/web/index.html${location.search}`)
+      }
       try {
         document.documentElement.dataset.theme = localStorage.getItem("ortho-theme") || "light"
         document.documentElement.dataset.motion = localStorage.getItem("ortho-motion") || "play"

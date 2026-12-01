@@ -3,13 +3,14 @@ import json
 import os
 import platform
 import time
+from pathlib import Path
 
 from .data import save_json
 from .rag import Assistant, message
-from .settings import CONTEXT_TOKENS, DATA, EMBEDDING_MODEL, EMBEDDING_REVISION, EXPERIMENTS, MODEL, MODEL_REVISION, SOURCES
+from .settings import (CONTEXT_TOKENS, DATA, EMBEDDING_MODEL, EMBEDDING_REVISION, EVALUATION_MODES,
+                       EVALUATION_RUNS, MODEL, MODEL_REVISION, SOURCES)
 from .text import key
 
-MODES = ("baseline", "optimized")
 RANKS = (1, 2, 3, 4, 5, 6, 8, 10)
 
 
@@ -81,21 +82,36 @@ def long_context(assistant):
         notes = unit * max(1, int(790 * 34500 / planned))
     started = time.perf_counter()
     answer = assistant.answer(question, history=history, notes=notes)
+    citations = [cite["id"] for cite in answer.citations]
+    rag_passed = (32768 < answer.primary_prompt_tokens < CONTEXT_TOKENS
+                  and answer.status == "answered" and "OST-1" in citations)
+
+    # This synthetic label is supplied only in the note, so general knowledge cannot recover it.
+    label = "K7M4Q2"
+    probe = assistant.model.generate([
+        message("system", "根据课堂笔记回答。只输出问题所问的登记编号，不要添加其他文字。"),
+        message("user", f"{notes}\n最后一条记录：股骨教学模型的登记编号是 {label}。\n"
+                        "问题：课堂笔记里股骨教学模型的登记编号是什么？"),
+    ], limit=32)
+    note_probe_passed = 32768 < probe.prompt_tokens < CONTEXT_TOKENS and probe.text.strip() == label
     return {
-        "prompt_tokens": answer.prompt_tokens, "context_budget": CONTEXT_TOKENS,
-        "status": answer.status, "citations": [cite["id"] for cite in answer.citations],
-        "peak_memory_gb": answer.peak_memory_gb,
+        "primary_prompt_tokens": answer.primary_prompt_tokens, "total_prompt_tokens": answer.prompt_tokens,
+        "context_budget": CONTEXT_TOKENS, "status": answer.status, "citations": citations,
+        "peak_memory_gb": max(answer.peak_memory_gb or 0, probe.peak_memory_gb),
         "seconds": round(time.perf_counter() - started, 2),
-        "passed": 32768 < answer.prompt_tokens < CONTEXT_TOKENS
-        and answer.status == "answered" and "OST-1" in {cite["id"] for cite in answer.citations},
+        "rag_passed": rag_passed,
+        "note_probe": {"prompt_tokens": probe.prompt_tokens, "expected": label,
+                       "output": probe.text, "passed": note_probe_passed},
+        "passed": rag_passed and note_probe_passed,
     }
 
 
 def main():
     parser = argparse.ArgumentParser(description="复现骨科基准、引用与长上下文对照实验")
     parser.add_argument("--section", choices=["all", "edu", "exam", "long"], default="all")
-    parser.add_argument("--output", default=EXPERIMENTS / "results.json", type=type(EXPERIMENTS))
+    parser.add_argument("--output", type=Path, help="默认写入 .runtime/evaluation/results[-分项].json")
     args = parser.parse_args()
+    output = args.output or EVALUATION_RUNS / ("results.json" if args.section == "all" else f"results-{args.section}.json")
     assistant = Assistant(rerank=False)
     rows = json.loads((SOURCES / "eval-edu.json").read_text(encoding="utf-8"))
     override = bool(os.getenv("ORTHO_MODEL"))
@@ -109,7 +125,7 @@ def main():
     if args.section in ("all", "long"):
         result["long_context"] = long_context(assistant)
         print("long", result["long_context"], flush=True)
-    for mode in MODES:
+    for mode in EVALUATION_MODES:
         scores = result["modes"][mode] = {}
         if args.section in ("all", "edu"):
             replies = educational(assistant, rows, mode)
@@ -130,8 +146,8 @@ def main():
             scores["exam_details"] = predictions
             print(mode, scores["exam"], flush=True)
     result["seconds"] = round(time.perf_counter() - started, 2)
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    save_json(args.output, result)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    save_json(output, result)
 
 
 if __name__ == "__main__":

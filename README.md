@@ -2,9 +2,9 @@
 
 基于本地 Qwen3-Embedding-0.6B、Qwen3-Reranker-0.6B 和 Qwen3.5-9B 的中文骨科健康科普系统。支持多轮追问、长笔记、可展开的原文引用及无法可靠作答时的拒答。
 
-**课程提交**　sx · jxy · 方向 01 NLP
+**课程提交**　SX2616046 · 蒋欣烨 · 方向 01 NLP
 
-[实验报告](sx-jxy-01-NLP.md) · [作业要求](docs/assignment.md) · [Demo 截图](docs/demo.png)
+[实验报告](SX2616046-蒋欣烨-01-NLP.md) · [作业要求](docs/assignment.md) · [Demo 截图](docs/demo.png)
 
 ## 运行环境
 
@@ -22,7 +22,9 @@ python -m ortho.data
 ./scripts/start.sh
 ```
 
-启动服务后，直接打开 `ortho/web/index.html` 会自动进入 [本机 Demo](http://127.0.0.1:7860)。点击常见问题会直接发送，也可以手动输入追问。桌面上悬停或聚焦脚注会高亮来源并显示连线，窄屏可点击脚注跳到下方来源列表。顶部可切换浅色与 X 光深色主题，也可暂停动态背景。
+启动服务后，打开终端打印的地址，默认为 [本机 Demo](http://127.0.0.1:7860/)。也可以双击 `ortho/web/index.html`。服务尚未就绪时，快捷页会显示启动命令和「重新连接」按钮。使用 `PORT=7861 ./scripts/start.sh` 时，访问 `http://127.0.0.1:7861/` 或在快捷页地址后加 `?port=7861`。启动脚本会在前端依赖声明或锁文件变更后重新安装。
+
+点击常见问题会直接发送，也可以手动输入追问。桌面上悬停或聚焦脚注会高亮来源并显示连线，窄屏可点击脚注跳到下方来源列表。顶部可切换浅色与 X 光深色主题，也可暂停动态背景。
 
 侧栏「历史问题」按提问时间倒序列出已完成的问答。点击一条可打开原对话、跳到对应答复并接着追问。新建对话或刷新页面后仍可访问历史。答复的引用和该轮重排设置随问题保存，上传的参考笔记仍只在当前打开的对话中使用。
 
@@ -50,7 +52,7 @@ python -m ortho.ask "骨密度检查一般测哪里？"
 
 # 同一版本的 Qwen 跑基线和优化版，并复测长输入
 python -m ortho.evaluate
-python -m ortho.plot
+python -m ortho.plot --results .runtime/evaluation/results.json
 
 # 保持其余配置相同，对比开启和关闭重排
 python -m ortho.rerank_ablation
@@ -60,7 +62,9 @@ python -m ortho.train --iters 60
 ORTHO_ADAPTER=data/adapters-qwen35-9b python -m ortho.ask "腕管综合征影响哪条神经？"
 ```
 
-可用 `--section edu|exam|long` 单跑评估，用 `--output 路径` 保存独立结果。复现提交的主实验时请使用默认模型，且不设置 `ORTHO_ADAPTER`。图中的人工复核记录对应随代码提交的默认模型输出。
+完整评估默认写入 `.runtime/evaluation/results.json`，`--section edu|exam|long` 分别写入 `results-edu.json`、`results-exam.json` 或 `results-long.json`，也可用 `--output 路径` 指定输出。复现提交的主实验时请使用默认模型，且不设置 `ORTHO_ADAPTER`。长上下文评估分别记录 RAG 主调用和整轮累计输入 tokens，并单独让模型读取长笔记末尾的合成登记编号。
+
+`python -m ortho.plot` 使用已提交的历史结果与配套人工复核。使用 `--results` 绘制新一轮完整评估时，默认只画自动评分指标。完成该轮人工复核后，可用 `--audit 路径` 传入包含 `results_sha256`、`baseline` 和 `optimized` 分组的复核文件。哈希须与本次结果文件匹配，可用 `shasum -a 256 路径` 获取。图表默认输出至 `.runtime/evaluation/evaluation.png`，可用 `--output` 改为其他路径。
 
 `ortho.evaluate` 比较稀疏基线与关闭重排的混合检索。报告保留了早期 39 题实验，并单列当前版本的重排消融。后者使用扩充后的 42 道科普题和 71 道 CMB 单选题，保存逐题结果和延迟。[重排实验数据](experiments/reranker-ablation.json)
 
@@ -68,12 +72,28 @@ ORTHO_ADAPTER=data/adapters-qwen35-9b python -m ortho.ask "腕管综合征影响
 
 | Git 标签 | 代码版本 | 配对实验记录 |
 | --- | --- | --- |
-| [rerank-before](https://github.com/xiaofeiji12345/orthopedics-rag/tree/rerank-before) | `6e97416`，RRF 混合检索 | `modes.without` |
-| [rerank-after](https://github.com/xiaofeiji12345/orthopedics-rag/tree/rerank-after) | `9c2f71f`，加入 Qwen3 二次重排 | `modes.with` |
+| [rerank-before](https://github.com/xiaofeiji138-bot/hw-nlp/tree/rerank-before) | `6e97416`，RRF 混合检索 | `modes.without` |
+| [rerank-after](https://github.com/xiaofeiji138-bot/hw-nlp/tree/rerank-after) | `9c2f71f`，加入 Qwen3 二次重排 | `modes.with` |
 
-开关对照在 `rerank-after` 上用同一套代码跑完。两组原始答复、检索顺序、延迟和输入文件校验和保存在该标签下。当前分支的复跑默认写入 `.runtime/reranker-ablation.json`。[固定实验结果](https://github.com/xiaofeiji12345/orthopedics-rag/blob/rerank-after/experiments/reranker-ablation.json)
+开关对照在 `rerank-after` 上用同一套代码跑完。两组原始答复、检索顺序、延迟和输入文件校验和保存在该标签下。当前分支的复跑默认写入 `.runtime/reranker-ablation.json`。[固定实验结果](https://github.com/xiaofeiji138-bot/hw-nlp/blob/rerank-after/experiments/reranker-ablation.json)
 
 如已下载固定版本 CMB，可用 `python -m ortho.data --source /路径/CMB` 建库。原始数据、SQLite 索引、缓存与模型权重均由脚本获取和构建。
+
+## 回归检查
+
+无需加载模型即可运行 `python -m unittest discover -s tests`，覆盖急症分流、上下文预算和实验归档。
+
+安装 Playwright 及 Chromium 后，在一个终端保持 Demo 运行，在另一个激活了相同虚拟环境的终端执行以下命令。
+
+```bash
+python -m pip install 'playwright==1.65.2'
+python -m playwright install chromium
+python scripts/check_demo.py
+python scripts/check_skeleton.py
+python scripts/check_skeleton_3d.py
+```
+
+可通过 `DEMO_URL=http://127.0.0.1:7861` 指定服务地址。主 Demo 检查默认不写截图，需要截图时加 `--screenshot .runtime/demo.png`。
 
 ## 文件
 
