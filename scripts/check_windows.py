@@ -46,14 +46,22 @@ def check_page(url):
             box.fill(question)
             with page.expect_response("**/api/chat/stream", timeout=120000) as reply:
                 box.press("Enter")
-            events = [json.loads(line) for line in reply.value.text().splitlines()]
-            assert events[-1]["type"] == "done" and any(e["type"] == "delta" for e in events), events[-1]
+            # Chrome can discard a consumed streaming body. Check the rendered result
+            # here and inspect the raw NDJSON independently via the HTTP client.
+            assert reply.value.ok and "ndjson" in reply.value.headers["content-type"]
             if urgent:
-                expect(page.locator(".entry.urgent .confidence")).to_contain_text("请及时就医")
+                expect(page.locator(".entry.urgent .confidence")).to_contain_text("请及时就医", timeout=30000)
                 page.get_by_role("button", name="新建对话").click()
             else:
-                assert events[-1]["prompt_tokens"] > 0 and events[-1]["rerank"]
-            print("Stream completed", events[-1]["status"], events[-1]["prompt_tokens"])
+                meta = page.locator(".entry .token-count").last
+                expect(meta).to_contain_text("模型输入", timeout=150000)
+                expect(meta).to_contain_text("二次重排开")
+                print("Chrome finished", meta.inner_text())
+        response = page.request.post(url + "api/chat/stream", data={"question": "腰腿痛，突然不能排尿"})
+        events = [json.loads(line) for line in response.text().splitlines()]
+        assert [event["type"] for event in events] == ["progress", "outline", "delta", "done"]
+        assert events[-1]["status"] == "urgent"
+        print("Stream completed", events[-1]["status"])
         browser.close()
 
 
