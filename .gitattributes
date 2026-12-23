@@ -1,3 +1,5 @@
 *.bat text eol=crlf
 *.sh text eol=lf
 *.command text eol=lf
+experiments/*.json text eol=lf
+sources/*.json text eol=lf
