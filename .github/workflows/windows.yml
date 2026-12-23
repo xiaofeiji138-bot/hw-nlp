@@ -1,0 +1,36 @@
+name: Windows compatibility
+on:
+  push:
+    branches: [homework/01-nlp, main]
+    paths-ignore: ["**/*.md", "docs/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      ORTHO_DEVICE: cpu
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies and build via Windows launcher
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_ComputerSystem | Select-Object TotalPhysicalMemory
+          Get-PSDrive -PSProvider FileSystem | Select-Object Name,Free
+          python -m venv .venv
+          & '.\启动骨科问答.bat' --setup-only
+      - name: Exercise SQLite retrieval and tiny Qwen models offline
+        env:
+          HF_HUB_OFFLINE: "1"
+        run: .\.venv\Scripts\python.exe -m unittest discover -v -s tests
