@@ -4,7 +4,7 @@
 
 **课程提交**　SX2616046 · 蒋欣烨 · 方向 01 NLP
 
-[实验报告](SX2616046-蒋欣烨-01-NLP.md) · [作业要求](docs/assignment.md) · [Demo 截图](docs/demo.png)
+[实验报告](submissions/SX2616046-蒋欣烨-01-NLP.md) · [作业要求](docs/assignment.md) · [Demo 截图](docs/demo.png)
 
 ## 运行环境
 
