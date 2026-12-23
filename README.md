@@ -31,6 +31,12 @@ Windows 使用固定版本的 [Qwen3.5-9B 文本生成模型](https://huggingfac
 
 首次下载中断后可重新启动。更新证据或需要重建索引时，先停止服务，再运行 `.\.venv\Scripts\python.exe -m ortho.data`。下文的 Python 命令在 Windows 上可用 `.\.venv\Scripts\python.exe` 替换 `python`。
 
+### Windows 验证范围
+
+[Windows Server 2025 CPU 测试记录](https://github.com/xiaofeiji138-bot/hw-nlp/actions/runs/51350768938)覆盖了批处理启动、前端编译、10 项自动化测试和 Chrome 页面交互。验证使用 Python 3.12 预建虚拟环境，用真实的 Qwen3-Embedding-0.6B 和 Qwen3-Reranker-0.6B 在 29 段科普证据上建库和检索。浏览器从 `index.html` 进入工作台，发送急症和普通问题，并检查页面结果及流式事件顺序。
+
+生成环节使用小型随机权重验证 Qwen3.5 接口。测试未覆盖完整 9B 权重、全量 CMB 建库、CUDA 或 Windows 桌面双击操作。要重跑包含真实检索模型的测试，可在 [Windows compatibility](https://github.com/xiaofeiji138-bot/hw-nlp/actions/workflows/windows.yml) 中选择 **Run workflow**。
+
 ## Mac 安装与启动
 
 ```bash
