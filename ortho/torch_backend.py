@@ -27,6 +27,10 @@ def device():
 def load(path, task):
     target = device()
     dtype = torch.float16 if target.type == "cuda" and not torch.cuda.is_bf16_supported() else torch.bfloat16
+    # Use portable FP32 CPU kernels for the smaller models on Windows hosts
+    # without native bfloat16 support. Keep the 9B memory budget unchanged.
+    if target.type == "cpu" and task != "chat":
+        dtype = torch.float32
     cls = {"embed": AutoModel, "rank": AutoModelForCausalLM, "chat": Qwen3_5ForCausalLM}[task]
     tokenizer = AutoTokenizer.from_pretrained(path)
     model = cls.from_pretrained(path, dtype=dtype).to(target).eval()

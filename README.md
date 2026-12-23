@@ -18,7 +18,7 @@
 2. 下载并解压完整仓库，或用 Git 克隆。双击根目录的 **`启动骨科问答.bat`**。首次运行会创建虚拟环境、安装依赖、构建网页、下载 CMB 和模型、生成向量库。需要能访问 PyPI、npm、GitHub 和 Hugging Face。
 3. 等待浏览器自动打开 [本机问答](http://127.0.0.1:7860/)。使用期间保持终端窗口打开，按 Ctrl+C 停止。后续仍双击同一个文件。服务运行时，也可直接双击 `index.html` 进入。
 
-Windows 使用固定版本的 [Qwen3.5-9B 文本生成模型](https://huggingface.co/docs/transformers/model_doc/qwen3_5)、Qwen3-Embedding-0.6B 和 Qwen3-Reranker-0.6B，单独构建 `data/ortho-qwen3-torch.sqlite`。权重采用 BF16（不支持 BF16 的 CUDA 设备使用 FP16）。既有 MLX 量化实验的数据和耗时不能代表 Windows 实测。可选的 MLX QLoRA 训练只适用于 Mac。
+Windows 使用固定版本的 [Qwen3.5-9B 文本生成模型](https://huggingface.co/docs/transformers/model_doc/qwen3_5)、Qwen3-Embedding-0.6B 和 Qwen3-Reranker-0.6B，单独构建 `data/ortho-qwen3-torch.sqlite`。CPU 模式下生成模型采用 BF16，两个 0.6B 模型采用 FP32。CUDA 模式优先采用 BF16，不支持时使用 FP16。既有 MLX 量化实验的数据和耗时不能代表 Windows 实测。可选的 MLX QLoRA 训练只适用于 Mac。
 
 默认在 PyTorch 可用 CUDA 且空闲显存至少 22 GiB 时使用 GPU，否则使用 CPU。需要 GPU 加速时，在项目的虚拟环境中安装与驱动匹配的 [CUDA 版 PyTorch](https://pytorch.org/get-started/locally/)（保留 requirements.txt 的 torch 版本）。可在 PowerShell 中设置 `$env:ORTHO_DEVICE="cpu"` 或 `"cuda"` 后运行 `.\启动骨科问答.bat`。强制选择显存不足的设备可能导致内存错误。
 

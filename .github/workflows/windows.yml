@@ -12,6 +12,8 @@ jobs:
     timeout-minutes: 20
     env:
       ORTHO_DEVICE: cpu
+      PYTHONFAULTHANDLER: "1"
+      PYTHONUNBUFFERED: "1"
       PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v6
@@ -20,13 +22,15 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
+          cache: pip
       - uses: actions/setup-node@v6
         with:
           node-version: "22"
       - name: Install dependencies and build via Windows launcher
         shell: pwsh
         run: |
-          Get-CimInstance Win32_ComputerSystem | Select-Object TotalPhysicalMemory
+          Get-CimInstance Win32_Processor | Format-List Name
+          Get-CimInstance Win32_ComputerSystem | Format-List TotalPhysicalMemory
           Get-PSDrive -PSProvider FileSystem | Select-Object Name,Free
           python -m venv .venv
           & '.\启动骨科问答.bat' --setup-only
