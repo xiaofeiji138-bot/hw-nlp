@@ -44,8 +44,11 @@ with sync_playwright() as playwright:
         expect(fallback.get_by_role("status")).to_have_text("暂时无法自动连接本机服务。")
         expect(fallback.get_by_role("link", name="打开本机 Demo")).to_have_attribute("href", url + "/")
         fallback.unroute(health_url)
-        fallback.get_by_role("button", name="重新连接").click()
-        expect(fallback).to_have_url(url + "/")
+        expect(fallback).to_have_url(url + "/", timeout=8000)
+        for entry in ("index.html", "frontend/index.html", "ortho/web/app/index.html"):
+            fallback.goto((root / entry).as_uri() + port_suffix, wait_until="commit")
+            expect(fallback).to_have_url(url + "/")
+            expect(fallback.get_by_role("textbox", name="输入骨科问题")).to_be_visible()
         fallback.close()
         page.goto(shortcut, wait_until="commit")
         expect(page).to_have_url(url + "/")

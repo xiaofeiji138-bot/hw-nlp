@@ -7,7 +7,10 @@
     <title>骨科问答 · 循证工作台</title>
     <script>
       if (location.protocol === "file:") {
-        location.replace(`../ortho/web/index.html${location.search}`)
+        // Vite 输出位于 ortho/web/app，源码入口位于 frontend。
+        const shortcut = location.pathname.endsWith("/web/app/index.html")
+          ? "../index.html" : "../ortho/web/index.html"
+        location.replace(shortcut + location.search + location.hash)
       }
       try {
         document.documentElement.dataset.theme = localStorage.getItem("ortho-theme") || "light"

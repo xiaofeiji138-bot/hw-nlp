@@ -15,7 +15,7 @@
     <p><a id="open-demo" href="http://127.0.0.1:7860/">打开本机 Demo</a></p>
     <p id="status" role="status"></p>
     <section id="start-help">
-      <p>如果服务尚未启动，请在项目目录运行：</p>
+      <p>Mac 上请双击项目根目录的「启动骨科问答.command」，保持终端窗口打开。也可以在项目目录运行以下命令。启动后本页会自动连接。</p>
       <pre id="start-command">./scripts/start.sh</pre>
       <button id="retry" type="button">重新连接</button>
     </section>
@@ -30,19 +30,25 @@
     document.querySelector("#open-demo").href = demo;
     if (port !== 7860) document.querySelector("#start-command").textContent = `PORT=${port} ./scripts/start.sh`;
 
+    let retryTimer;
+    const retry = document.querySelector("#retry");
+    help.hidden = true;
     async function connect() {
-      help.hidden = true;
+      clearTimeout(retryTimer);
+      retry.disabled = true;
       status.textContent = "正在连接本机服务…";
       try {
         await fetch(`${demo}api/health`, { mode: "no-cors", cache: "no-store", signal: AbortSignal.timeout(2500) });
-        location.replace(demo);
+        location.replace(demo + location.hash);
       } catch {
         status.textContent = "暂时无法自动连接本机服务。";
         help.hidden = false;
+        retry.disabled = false;
+        retryTimer = setTimeout(connect, 3000);
       }
     }
 
-    document.querySelector("#retry").addEventListener("click", connect);
+    retry.addEventListener("click", connect);
     connect();
   </script>
 </body>
