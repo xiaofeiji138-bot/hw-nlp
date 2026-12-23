@@ -15,7 +15,7 @@
     <p><a id="open-demo" href="http://127.0.0.1:7860/">打开本机 Demo</a></p>
     <p id="status" role="status"></p>
     <section id="start-help">
-      <p>Mac 上请双击项目根目录的「启动骨科问答.command」，保持终端窗口打开。也可以在项目目录运行以下命令。启动后本页会自动连接。</p>
+      <p>请在项目根目录双击「启动骨科问答.bat」（Windows）或「启动骨科问答.command」（Mac），保持终端窗口打开。也可在项目目录运行下方命令。启动后本页会自动连接。</p>
       <pre id="start-command">./scripts/start.sh</pre>
       <button id="retry" type="button">重新连接</button>
     </section>
@@ -28,7 +28,10 @@
     const status = document.querySelector("#status");
     const help = document.querySelector("#start-help");
     document.querySelector("#open-demo").href = demo;
-    if (port !== 7860) document.querySelector("#start-command").textContent = `PORT=${port} ./scripts/start.sh`;
+    const windows = /Windows/i.test(navigator.userAgent);
+    document.querySelector("#start-command").textContent = windows
+      ? (port === 7860 ? "" : `set "PORT=${port}" && `) + "启动骨科问答.bat"
+      : (port === 7860 ? "" : `PORT=${port} `) + "./scripts/start.sh";
 
     let retryTimer;
     const retry = document.querySelector("#retry");

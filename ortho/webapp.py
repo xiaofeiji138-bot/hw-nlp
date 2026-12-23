@@ -62,7 +62,7 @@ app.mount("/assets", StaticFiles(directory=WEB), name="assets")
 def home():
     entry = WEB / "app" / "index.html"
     if not entry.is_file():
-        raise HTTPException(status_code=503, detail="前端尚未构建，请运行 ./scripts/start.sh。")
+        raise HTTPException(status_code=503, detail="前端尚未构建，请运行启动骨科问答.bat（Windows）或 ./scripts/start.sh（Mac）。")
     return FileResponse(entry, headers={"Cache-Control": "no-cache"})
 
 

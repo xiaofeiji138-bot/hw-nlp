@@ -1,7 +1,7 @@
 import numpy as np
 
-from .llm import MLX_LOCK, snapshot
-from .settings import EMBEDDING_MODEL, EMBEDDING_REVISION
+from .llm import INFERENCE_LOCK, snapshot
+from .settings import BACKEND, EMBEDDING_MODEL, EMBEDDING_REVISION
 
 DIMENSIONS = 1024
 TOKEN_LIMIT = 512
@@ -11,22 +11,29 @@ TASK = "Given a Chinese orthopedics question, retrieve passages that can answer 
 
 class Encoder:
     def __init__(self):
+        if BACKEND == "torch":
+            from .torch_backend import load
+            self.backbone, self.tokenizer = load(snapshot(EMBEDDING_MODEL, EMBEDDING_REVISION), "embed")
+            return
         from mlx_lm import load
 
-        with MLX_LOCK:
+        with INFERENCE_LOCK:
             model, self.tokenizer = load(snapshot(EMBEDDING_MODEL, EMBEDDING_REVISION))
         self.backbone = model.model
 
     def batch(self, texts):
+        tokens = [self.tokenizer.encode(text, truncation=True, max_length=TOKEN_LIMIT) for text in texts]
+        if BACKEND == "torch":
+            from .torch_backend import embed
+            return embed(self.backbone, tokens, self.tokenizer.pad_token_id)
         import mlx.core as mx
 
-        tokens = [self.tokenizer.encode(text, truncation=True, max_length=TOKEN_LIMIT) for text in texts]
         lengths = [len(row) for row in tokens]
         width = max(lengths)
         padding = self.tokenizer.pad_token_id
         token_ids = mx.array([row + [padding] * (width - len(row)) for row in tokens])
         last = mx.array(lengths) - 1
-        with MLX_LOCK:
+        with INFERENCE_LOCK:
             # Causal attention prevents right padding from affecting the last real token.
             hidden = self.backbone(token_ids)
             vectors = hidden[mx.arange(len(texts)), last].astype(mx.float32)

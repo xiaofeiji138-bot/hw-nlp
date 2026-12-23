@@ -7,7 +7,7 @@ import sys
 from .data import evidence
 from .llm import model_path
 from .rag import FRAMING, message, selection_instruction
-from .settings import DATA
+from .settings import BACKEND, DATA
 
 
 def examples():
@@ -44,6 +44,8 @@ def main():
     parser = argparse.ArgumentParser(description="可选 MLX QLoRA 引用选择微调")
     parser.add_argument("--iters", type=int, default=60)
     args = parser.parse_args()
+    if BACKEND != "mlx":
+        raise SystemExit("可选的 QLoRA 训练需要 Apple 芯片 Mac 和 MLX。")
     directory = DATA / "sft"
     directory.mkdir(parents=True, exist_ok=True)
     for filename, rows in zip(("train.jsonl", "valid.jsonl"), examples()):

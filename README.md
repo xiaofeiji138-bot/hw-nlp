@@ -8,11 +8,30 @@
 
 ## 运行环境
 
-- Apple 芯片 Mac，Python 3.12，Node.js 20.19+ 或 22.12+，Git。实验使用 Apple M5 和 16 GB 内存。
-- 首次运行需下载 CMB-Exam、约 7 GB 的模型文件和前端 npm 依赖。前端资源由本机编译和提供。之后可在本机离线运行。
+- 支持 Apple 芯片 Mac（MLX）和 Windows x64（PyTorch）。需要 Python 3.12、Node.js 22.12+ 和 Git。报告中的实验使用 Apple M5 和 16 GB 内存。
+- 首次运行需下载 CMB-Exam、模型文件（Mac 约 7 GB，Windows 约 21 GB）和前端 npm 依赖。前端资源由本机编译和提供。之后可在本机离线运行。
 - Demo 使用 FastAPI。已完成的问答保存在当前浏览器的 IndexedDB。适用范围为课程科普演示，个体诊断和治疗请咨询医生。
 
-## 安装与启动
+## Windows 安装与启动
+
+1. 安装 64 位 Python 3.12（包含 Python Launcher）、Node.js 22 LTS 和 Git for Windows。建议预留 35 GB 磁盘空间和 32 GB 以上系统内存。CPU 全量建库和生成可能较慢，长笔记需要额外内存。
+2. 下载并解压完整仓库，或用 Git 克隆。双击根目录的 **`启动骨科问答.bat`**。首次运行会创建虚拟环境、安装依赖、构建网页、下载 CMB 和模型、生成向量库。需要能访问 PyPI、npm、GitHub 和 Hugging Face。
+3. 等待浏览器自动打开 [本机问答](http://127.0.0.1:7860/)。使用期间保持终端窗口打开，按 Ctrl+C 停止。后续仍双击同一个文件。服务运行时，也可直接双击 `index.html` 进入。
+
+Windows 使用固定版本的 [Qwen3.5-9B 文本生成模型](https://huggingface.co/docs/transformers/model_doc/qwen3_5)、Qwen3-Embedding-0.6B 和 Qwen3-Reranker-0.6B，单独构建 `data/ortho-qwen3-torch.sqlite`。权重采用 BF16（不支持 BF16 的 CUDA 设备使用 FP16）。既有 MLX 量化实验的数据和耗时不能代表 Windows 实测。可选的 MLX QLoRA 训练只适用于 Mac。
+
+默认在 PyTorch 可用 CUDA 且空闲显存至少 22 GiB 时使用 GPU，否则使用 CPU。需要 GPU 加速时，在项目的虚拟环境中安装与驱动匹配的 [CUDA 版 PyTorch](https://pytorch.org/get-started/locally/)（保留 requirements.txt 的 torch 版本）。可在 PowerShell 中设置 `$env:ORTHO_DEVICE="cpu"` 或 `"cuda"` 后运行 `.\启动骨科问答.bat`。强制选择显存不足的设备可能导致内存错误。
+
+只安装依赖、编译网页并测试模型接口，可在 PowerShell 中运行以下命令。测试使用小型随机权重，验证建库、检索、重排和生成，不下载完整模型。
+
+```powershell
+.\启动骨科问答.bat --setup-only
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+```
+
+首次下载中断后可重新启动。更新证据或需要重建索引时，先停止服务，再运行 `.\.venv\Scripts\python.exe -m ortho.data`。下文的 Python 命令在 Windows 上可用 `.\.venv\Scripts\python.exe` 替换 `python`。
+
+## Mac 安装与启动
 
 ```bash
 python3.12 -m venv .venv
@@ -25,6 +44,8 @@ python -m ortho.data
 完成首次安装后，Mac 上可以直接双击项目根目录的 `启动骨科问答.command` 启动服务并打开网页。使用期间保持终端窗口打开，按 Control+C 可停止服务。服务已运行时，双击根目录的 `index.html` 即可直接进入问答。
 
 手动启动服务后，打开终端打印的地址，默认为 [本机 Demo](http://127.0.0.1:7860/)。也可以双击 `ortho/web/index.html`。服务尚未就绪时，快捷页会显示启动命令和「重新连接」按钮。使用 `PORT=7861 ./scripts/start.sh` 时，访问 `http://127.0.0.1:7861/` 或在快捷页地址后加 `?port=7861`。启动脚本会在前端依赖声明或锁文件变更后重新安装。
+
+## 网页使用
 
 点击常见问题会直接发送，也可以手动输入追问。桌面上悬停或聚焦脚注会高亮来源并显示连线，窄屏可点击脚注跳到下方来源列表。顶部可切换浅色与 X 光深色主题，也可暂停动态背景。
 
@@ -40,7 +61,7 @@ python -m ortho.data
 
 页面调用 `POST /api/chat/stream`。检索和选证完成后，服务先发送章节和引用索引，再发送 NDJSON 文本片段。知识库证据附带出处。对资料未覆盖的通用科普问题，模型可以补充，并用单独的模型校核步骤筛掉不确定或不适合回答的内容。网页把通过校核的补充标为「模型知识」，并在回答完成后显示本轮模型输入的 token 数。`POST /api/chat` 可一次性返回完整 JSON，`model_knowledge` 字段提供无知识库引文的补充正文。
 
-从早期作业版本升级或更新 `sources/evidence.json` 后，运行 `python -m ortho.data` 重建 `data/ortho-qwen3.sqlite`，然后重启 Demo。
+从早期作业版本升级或更新 `sources/evidence.json` 后，运行 `python -m ortho.data` 重建当前平台的索引（Mac 为 `data/ortho-qwen3.sqlite`），然后重启 Demo。
 
 重排对候选段落实时打分，现有 Qwen3 向量索引可以直接使用。升级后首次启动会下载约 335 MB 的重排权重。
 
@@ -114,6 +135,6 @@ python scripts/check_skeleton_3d.py
 
 - 原始医学考试训练及官方测试集。[CMB-Exam 代码与数据](https://github.com/FreedomIntelligence/CMB/tree/6c8ece46097dae736c6805dd3b831e1a38c08971)
 - 科普知识摘要逐条附原始链接。[AAOS OrthoInfo](https://www.orthoinfo.org/) · [NIH NIAMS](https://www.niams.nih.gov/) · [OpenStax《解剖学与生理学》](https://openstax.org/books/anatomy-and-physiology-2e/pages/7-1-divisions-of-the-skeletal-system)
-- 问答生成使用 Qwen3.5-9B 的 MLX 4-bit 版本。[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3.5-9B) · [量化权重](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit)
-- 语义检索使用 Qwen3-Embedding-0.6B 的 MLX 8-bit 版本。[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) · [量化权重](https://huggingface.co/mlx-community/Qwen3-Embedding-0.6B-8bit)
-- 二次重排使用 Qwen3-Reranker-0.6B 的 MLX 4-bit 版本。[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) · [固定权重](https://huggingface.co/mlx-community/Qwen3-Reranker-0.6B-4bit/tree/5f324548f1d20c2b5a450f126fc6ef2fb1126524)
+- Mac 问答生成使用 Qwen3.5-9B 的 MLX 4-bit 版本。[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3.5-9B) · [量化权重](https://huggingface.co/mlx-community/Qwen3.5-9B-4bit)
+- Mac 语义检索使用 Qwen3-Embedding-0.6B 的 MLX 8-bit 版本。[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) · [量化权重](https://huggingface.co/mlx-community/Qwen3-Embedding-0.6B-8bit)
+- Mac 二次重排使用 Qwen3-Reranker-0.6B 的 MLX 4-bit 版本。[Qwen 模型卡](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) · [固定权重](https://huggingface.co/mlx-community/Qwen3-Reranker-0.6B-4bit/tree/5f324548f1d20c2b5a450f126fc6ef2fb1126524)

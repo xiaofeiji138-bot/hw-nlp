@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -9,6 +10,9 @@ from playwright.sync_api import expect, sync_playwright
 
 
 root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(root))
+from ortho.settings import MODEL, EMBEDDING_MODEL
+
 url = os.getenv("DEMO_URL", "http://127.0.0.1:7860").rstrip("/")
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--screenshot", type=Path, help="可选的 Demo 截图输出路径")
@@ -17,8 +21,8 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch()
     page = browser.new_page(viewport={"width": 1320, "height": 1040}, reduced_motion="no-preference")
     health = page.request.get(url + "/api/health").json()
-    assert health["model"] == "mlx-community/Qwen3.5-9B-4bit", health
-    assert health["embedding"] == "mlx-community/Qwen3-Embedding-0.6B-8bit", health
+    assert health["model"] == MODEL, health
+    assert health["embedding"] == EMBEDDING_MODEL, health
     urgent_question = "腰腿痛，突然不能排尿"
     for endpoint in ("/api/chat", "/api/chat/stream"):
         for invalid, field in (

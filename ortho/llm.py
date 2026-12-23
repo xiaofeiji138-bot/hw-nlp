@@ -2,9 +2,9 @@ import os
 from dataclasses import dataclass
 from threading import Lock
 
-from .settings import CONTEXT_TOKENS, MAX_NEW_TOKENS, MODEL, MODEL_REVISION
+from .settings import BACKEND, CONTEXT_TOKENS, MAX_NEW_TOKENS, MODEL, MODEL_REVISION
 
-MLX_LOCK = Lock()
+INFERENCE_LOCK = Lock()
 
 
 @dataclass(frozen=True)
@@ -28,11 +28,21 @@ def model_path():
 
 class Model:
     def __init__(self):
+        if BACKEND == "torch":
+            if os.getenv("ORTHO_ADAPTER"):
+                raise ValueError("MLX 适配器不能直接用于 PyTorch")
+            from .torch_backend import load
+            self.model, self.tokenizer = load(model_path(), "chat")
+            return
         from mlx_lm import load
 
         self.model, self.tokenizer = load(model_path(), adapter_path=os.getenv("ORTHO_ADAPTER"))
 
     def tokenize(self, messages):
+        if BACKEND == "torch":
+            return self.tokenizer.apply_chat_template(
+                messages, add_generation_prompt=True, enable_thinking=False, tokenize=True, return_dict=False,
+            )
         return self.tokenizer.apply_chat_template(
             messages, add_generation_prompt=True, enable_thinking=False,
         )
@@ -47,13 +57,16 @@ class Model:
         return prompt
 
     def generate(self, messages, limit=MAX_NEW_TOKENS):
+        if BACKEND == "torch":
+            from .torch_backend import generate
+            return generate(self.model, self.tokenizer, self.fit_prompt(messages, limit), limit)
         import mlx.core as mx
         from mlx_lm import stream_generate
         from mlx_lm.sample_utils import make_sampler
 
         prompt = self.fit_prompt(messages, limit)
         content = []
-        with MLX_LOCK:
+        with INFERENCE_LOCK:
             mx.reset_peak_memory()
             for response in stream_generate(
                 self.model, self.tokenizer, prompt, max_tokens=limit, sampler=make_sampler(temp=0),
